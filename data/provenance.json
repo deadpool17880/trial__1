@@ -1,0 +1,89 @@
+{
+  "layers": {
+    "elevation": "supplied (synthetic benchmark data)",
+    "fuel_density": "supplied (synthetic benchmark data)",
+    "fuel_moisture": "supplied (synthetic benchmark data)",
+    "land_cover": "supplied (synthetic benchmark data)",
+    "weather": "supplied (synthetic benchmark data)",
+    "thermal_packets": "supplied (synthetic benchmark data)",
+    "calibration_truth": "supplied (synthetic benchmark data)",
+    "roads": "synthetic, added by us",
+    "wui": "synthetic, added by us",
+    "water": "absent: all False",
+    "live_fuel": "assumed by land cover"
+  },
+  "cleaning": {
+    "terrain": {
+      "duplicates_removed": 90,
+      "feet_converted": 180,
+      "fuel_density_imputed": 70,
+      "fuel_moisture_imputed": 130
+    },
+    "thermal": {
+      "duplicates_removed": 1354,
+      "invalid_readings_dropped": 5012
+    },
+    "weather": {
+      "duplicates_removed": 171,
+      "wind_ms_invalid": 174,
+      "wind_from_deg_invalid": 186,
+      "humidity_pct_invalid": 156
+    }
+  },
+  "sha256": {
+    "calibration_truth.csv": "714e413e4e30ccad68e75dfad3582c51ed493f14183b1fc38169b50d390a41fa",
+    "checkpoints.csv": "822e009f9234b89cec03f8d5c046615c6830458cf98e1792b0cfb9ce3937db77",
+    "core_reference/historical_transitions.csv": "6d9e1701bd7a789b891dc5e61c5715a72f71d27877876ae40f7bffce459e3744",
+    "core_reference/resources.csv": "97c6b4686413ea65eed007c21b7bf5c688ba43d4c2e9709f4e134b7fab1e3d7b",
+    "core_reference/terrain.csv": "8429997840ac8ef97a2fe3c2a8e53d4553e62d5b45076f6bb939e1f9296e73ca",
+    "core_reference/weather.csv": "0754c27a5d2428b8646ae12b848071268e60338eb886f53a8ae46dabf18233ab",
+    "scenario_catalog.csv": "540100748f91166cc35e2cc0b4a731c93c2ec1f11d9a56a948f528502fc9f166",
+    "sensor_sources.csv": "89c02ed44e4312fccf2f9d032e92047094d2f8caa26d962314a6f44cbb246975",
+    "thermal_packets.csv": "1ab771d23b1eb62fd5d2da2c8622960797a455d2cf562829a221edbd40bf8071",
+    "weather_packets.csv": "038e5ea616394e53b2ee4a2889aa9b0b0474c5372277e16fe5e4cb5815347464"
+  },
+  "cal01_fit": {
+    "fit_steps": [
+      18,
+      30,
+      42
+    ],
+    "held_out_steps": [
+      54,
+      66
+    ],
+    "by_step": {
+      "18": {
+        "truth_ha": 170.0,
+        "sim_ha": 253.39999999999998,
+        "iou": 0.5391335611635704
+      },
+      "30": {
+        "truth_ha": 569.0,
+        "sim_ha": 687.4000000000001,
+        "iou": 0.6226452371747441
+      },
+      "42": {
+        "truth_ha": 1211.0,
+        "sim_ha": 1323.1999999999998,
+        "iou": 0.6825731757128637
+      },
+      "54": {
+        "truth_ha": 2060.0,
+        "sim_ha": 2115.8,
+        "iou": 0.7153091088636683
+      },
+      "66": {
+        "truth_ha": 2920.0,
+        "sim_ha": 2823.2000000000003,
+        "iou": 0.8123377124663065
+      }
+    }
+  },
+  "stamp": {
+    "fireline": "0.2.0",
+    "python": "3.12.3",
+    "numpy": "2.5.4",
+    "git_commit": "unknown"
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "seed": 42,
+  "min_lag_min": 30,
+  "members": 384,
+  "temper": 0.1,
+  "fit_steps": [
+    18,
+    30,
+    42
+  ],
+  "held_out_steps": [
+    54,
+    66
+  ],
+  "cal01_held_out": {
+    "30min": {
+      "ours": {
+        "brier": 0.056049507961662484,
+        "log_loss": 0.21633917658178586,
+        "pr_auc": 0.16036830979665415,
+        "wui_false_alarm_rate": 0.0,
+        "n": 7780,
+        "positives": 468,
+        "wui_quiet_cells": 103
+      },
+      "ensemble_only": {
+        "brier": 0.05601692255798,
+        "log_loss": 0.21757333972048407,
+        "pr_auc": 0.15022877363390005,
+        "wui_false_alarm_rate": 0.0,
+        "n": 7780,
+        "positives": 468,
+        "wui_quiet_cells": 103
+      },
+      "no_sensor_ensemble": {
+        "brier": 0.05519747460209085,
+        "log_loss": 0.20952312227338254,
+        "pr_auc": 0.12222258072684182,
+        "wui_false_alarm_rate": 0.0,
+        "n": 7780,
+        "positives": 468,
+        "wui_quiet_cells": 103
+      },
+      "extrapolation": {
+        "brier": 0.05717682276356484,
+        "log_loss": 0.2346983320616631,
+        "pr_auc": 0.05150795832040456,
+        "wui_false_alarm_rate": 0.0,
+        "n": 7780,
+        "positives": 468,
+        "wui_quiet_cells": 103
+      },
+      "constant_rate": {
+        "brier": 0.057082956062668215,
+        "log_loss": 0.23390933594697547,
+        "pr_auc": 0.060154241645244216,
+        "wui_false_alarm_rate": 0.0,
+        "n": 7780,
+        "positives": 468,
+        "wui_quiet_cells": 103
+      },
+      "persistence": {
+        "brier": 0.060034933161953734,
+        "log_loss": 0.41647109627285395,
+        "pr_auc": 0.060154241645244216,
+        "wui_false_alarm_rate": 0.0,
+        "n": 7780,
+        "positives": 468,
+        "wui_quiet_cells": 103
+      }
+    },
+    "60min": {
+      "ours": {
+        "brier": 0.08787058174542609,
+        "log_loss": 0.2960377023674148,
+        "pr_auc": 0.30176271203824323,
+        "wui_false_alarm_rate": 0.0,
+        "n": 7780,
+        "positives": 831,
+        "wui_quiet_cells": 100
+      },
+      "ensemble_only": {
+        "brier": 0.088224848472708,
+        "log_loss": 0.2985808462991468,
+        "pr_auc": 0.28817063466398235,
+        "wui_false_alarm_rate": 0.0,
+        "n": 7780,
+        "positives": 831,
+        "wui_quiet_cells": 100
+      },
+      "no_sensor_ensemble": {
+        "brier": 0.08985009989433694,
+        "log_loss": 0.2974949556577934,
+        "pr_auc": 0.2269292544100663,
+        "wui_false_alarm_rate": 0.0,
+        "n": 7780,
+        "positives": 831,
+        "wui_quiet_cells": 100
+      },
+      "extrapolation": {
+        "brier": 0.09700899054211488,
+        "log_loss": 0.3495854342810015,
+        "pr_auc": 0.08766575648560036,
+        "wui_false_alarm_rate": 0.0,
+        "n": 7780,
+        "positives": 831,
+        "wui_quiet_cells": 100
+      },
+      "constant_rate": {
+        "brier": 0.09648901643192954,
+        "log_loss": 0.34684041997365134,
+        "pr_auc": 0.10681233933161954,
+        "wui_false_alarm_rate": 0.0,
+        "n": 7780,
+        "positives": 831,
+        "wui_quiet_cells": 100
+      },
+      "persistence": {
+        "brier": 0.10659971465295631,
+        "log_loss": 0.7387271354308776,
+        "pr_auc": 0.10681233933161954,
+        "wui_false_alarm_rate": 0.0,
+        "n": 7780,
+        "positives": 831,
+        "wui_quiet_cells": 100
+      }
+    }
+  },
+  "simulated_sectors": {
+    "scores": {
+      "30min": {
+        "ours": {
+          "brier": 0.027946768656900847,
+          "log_loss": 0.10021191426634682,
+          "pr_auc": 0.2889806505947966,
+          "wui_false_alarm_rate": 0.0,
+          "n": 77800,
+          "positives": 2722,
+          "wui_quiet_cells": 1002
+        },
+        "ensemble_only": {
+          "brier": 0.02792627505526726,
+          "log_loss": 0.10022002914344658,
+          "pr_auc": 0.28651663971180374,
+          "wui_false_alarm_rate": 0.0,
+          "n": 77800,
+          "positives": 2722,
+          "wui_quiet_cells": 1002
+        },
+        "no_sensor_ensemble": {
+          "brier": 0.032338314606000534,
+          "log_loss": 0.12887467733448776,
+          "pr_auc": 0.11816690277210337,
+          "wui_false_alarm_rate": 0.0,
+          "n": 77800,
+          "positives": 2722,
+          "wui_quiet_cells": 1002
+        },
+        "extrapolation": {
+          "brier": 0.03386335298542331,
+          "log_loss": 0.15096164055127329,
+          "pr_auc": 0.03690490343933443,
+          "wui_false_alarm_rate": 0.0,
+          "n": 77800,
+          "positives": 2722,
+          "wui_quiet_cells": 1002
+        },
+        "constant_rate": {
+          "brier": 0.0337661924017666,
+          "log_loss": 0.1517169743721735,
+          "pr_auc": 0.03498714652956298,
+          "wui_false_alarm_rate": 0.0,
+          "n": 77800,
+          "positives": 2722,
+          "wui_quiet_cells": 1002
+        },
+        "persistence": {
+          "brier": 0.034918172236503855,
+          "log_loss": 0.24264814181791983,
+          "pr_auc": 0.03498714652956298,
+          "wui_false_alarm_rate": 0.0,
+          "n": 77800,
+          "positives": 2722,
+          "wui_quiet_cells": 1002
+        }
+      },
+      "60min": {
+        "ours": {
+          "brier": 0.04517364894354123,
+          "log_loss": 0.15125682961958842,
+          "pr_auc": 0.48819598980192086,
+          "wui_false_alarm_rate": 0.006263048016701462,
+          "n": 77800,
+          "positives": 5361,
+          "wui_quiet_cells": 958
+        },
+        "ensemble_only": {
+          "brier": 0.04513955943490469,
+          "log_loss": 0.15164732187138846,
+          "pr_auc": 0.48705711313937455,
+          "wui_false_alarm_rate": 0.005219206680584551,
+          "n": 77800,
+          "positives": 5361,
+          "wui_quiet_cells": 958
+        },
+        "no_sensor_ensemble": {
+          "brier": 0.05933715875452926,
+          "log_loss": 0.20801561590059509,
+          "pr_auc": 0.213646198404423,
+          "wui_false_alarm_rate": 0.005219206680584551,
+          "n": 77800,
+          "positives": 5361,
+          "wui_quiet_cells": 958
+        },
+        "extrapolation": {
+          "brier": 0.06444081682491627,
+          "log_loss": 0.25023126677524987,
+          "pr_auc": 0.0684677755766642,
+          "wui_false_alarm_rate": 0.0,
+          "n": 77800,
+          "positives": 5361,
+          "wui_quiet_cells": 958
+        },
+        "constant_rate": {
+          "brier": 0.06418379103218774,
+          "log_loss": 0.25098705503553304,
+          "pr_auc": 0.06890745501285347,
+          "wui_false_alarm_rate": 0.0,
+          "n": 77800,
+          "positives": 5361,
+          "wui_quiet_cells": 958
+        },
+        "persistence": {
+          "brier": 0.06877064010282777,
+          "log_loss": 0.4769273945281194,
+          "pr_auc": 0.06890745501285347,
+          "wui_false_alarm_rate": 0.0,
+          "n": 77800,
+          "positives": 5361,
+          "wui_quiet_cells": 958
+        }
+      }
+    },
+    "per_sector": [
+      {
+        "weather": "BLIND01",
+        "base_rate": 0.55,
+        "brier_60min": {
+          "ours": 0.036125199241762246,
+          "ensemble_only": 0.03645426066329525,
+          "no_sensor_ensemble": 0.05320955761869689,
+          "extrapolation": 0.05011033186297401,
+          "constant_rate": 0.05001944500239251,
+          "persistence": 0.05218434190231363
+        }
+      },
+      {
+        "weather": "BLIND01",
+        "base_rate": 0.95,
+        "brier_60min": {
+          "ours": 0.05226135446985403,
+          "ensemble_only": 0.051556848452284955,
+          "no_sensor_ensemble": 0.06710588837622797,
+          "extrapolation": 0.07735044754516965,
+          "constant_rate": 0.0770116713112985,
+          "persistence": 0.08379195115681234
+        }
+      },
+      {
+        "weather": "BLIND02",
+        "base_rate": 0.55,
+        "brier_60min": {
+          "ours": 0.040725407400429826,
+          "ensemble_only": 0.040832444901594905,
+          "no_sensor_ensemble": 0.049472089054802014,
+          "extrapolation": 0.04682497197559937,
+          "constant_rate": 0.04660159816457649,
+          "persistence": 0.048182079691516715
+        }
+      },
+      {
+        "weather": "BLIND02",
+        "base_rate": 0.95,
+        "brier_60min": {
+          "ours": 0.051582634662118806,
+          "ensemble_only": 0.05171468372244367,
+          "no_sensor_ensemble": 0.0675610999683902,
+          "extrapolation": 0.08347751591592203,
+          "constant_rate": 0.08310244965048345,
+          "persistence": 0.09092418766066837
+        }
+      }
+    ]
+  },
+  "blind01_blind02": "no truth supplied: predictions written, not scored",
+  "stamp": {
+    "fireline": "0.2.0",
+    "python": "3.12.3",
+    "numpy": "2.5.4",
+    "git_commit": "unknown"
+  }
+}

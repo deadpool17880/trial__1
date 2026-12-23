@@ -1,0 +1,379 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71
+  ],
+  "budget_hours": 24.0,
+  "cases": {
+    "standard": {
+      "ignition": [
+        31,
+        31
+      ],
+      "strategies": {
+        "none": {
+          "burned_ha": {
+            "mean": 1009.4333333333333,
+            "median": 1017.0,
+            "p10": 847.0,
+            "p90": 1135.7,
+            "min": 779.0,
+            "max": 1233.0
+          },
+          "contained_runs": 0,
+          "contain_min": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "crew_hours": 0.0,
+          "cost": 0.0,
+          "distance_km": 0.0
+        },
+        "naive": {
+          "burned_ha": {
+            "mean": 986.5,
+            "median": 995.5,
+            "p10": 830.8,
+            "p90": 1127.6,
+            "min": 725.0,
+            "max": 1214.0
+          },
+          "contained_runs": 0,
+          "contain_min": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "crew_hours": 24.300000000000004,
+          "cost": 96.95555555555555,
+          "distance_km": 58.81160167528342
+        },
+        "ours": {
+          "burned_ha": {
+            "mean": 819.9,
+            "median": 789.5,
+            "p10": 633.5,
+            "p90": 1013.1,
+            "min": 433.0,
+            "max": 1091.0
+          },
+          "contained_runs": 0,
+          "contain_min": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "crew_hours": 24.32222222222222,
+          "cost": 95.2,
+          "distance_km": 60.71534434075
+        }
+      },
+      "ours_vs": {
+        "none": {
+          "mean_diff_ha": -189.53333333333333,
+          "ci95": [
+            -224.835,
+            -155.83333333333334
+          ],
+          "p_value": 4.999750012499375e-05,
+          "cohen_dz": -1.9200509895676865,
+          "seeds_ours_better": 30
+        },
+        "naive": {
+          "mean_diff_ha": -166.6,
+          "ci95": [
+            -202.93333333333334,
+            -130.69916666666674
+          ],
+          "p_value": 4.999750012499375e-05,
+          "cohen_dz": -1.614366592778779,
+          "seeds_ours_better": 29
+        }
+      }
+    },
+    "stress": {
+      "ignition": [
+        42,
+        19
+      ],
+      "strategies": {
+        "none": {
+          "burned_ha": {
+            "mean": 1131.7,
+            "median": 1142.5,
+            "p10": 1023.4,
+            "p90": 1243.7,
+            "min": 961.0,
+            "max": 1324.0
+          },
+          "contained_runs": 0,
+          "contain_min": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "crew_hours": 0.0,
+          "cost": 0.0,
+          "distance_km": 0.0
+        },
+        "naive": {
+          "burned_ha": {
+            "mean": 1044.4333333333334,
+            "median": 1022.5,
+            "p10": 915.5,
+            "p90": 1185.2,
+            "min": 826.0,
+            "max": 1263.0
+          },
+          "contained_runs": 0,
+          "contain_min": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "crew_hours": 24.30555555555555,
+          "cost": 98.15555555555557,
+          "distance_km": 58.12786359037035
+        },
+        "ours": {
+          "burned_ha": {
+            "mean": 1045.2,
+            "median": 1030.0,
+            "p10": 940.8,
+            "p90": 1169.3,
+            "min": 856.0,
+            "max": 1240.0
+          },
+          "contained_runs": 0,
+          "contain_min": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "crew_hours": 24.372222222222224,
+          "cost": 94.72777777777777,
+          "distance_km": 58.802036508380716
+        }
+      },
+      "ours_vs": {
+        "none": {
+          "mean_diff_ha": -86.5,
+          "ci95": [
+            -108.46916666666667,
+            -67.2658333333334
+          ],
+          "p_value": 4.999750012499375e-05,
+          "cohen_dz": -1.4851846759923677,
+          "seeds_ours_better": 30
+        },
+        "naive": {
+          "mean_diff_ha": 0.7666666666666667,
+          "ci95": [
+            -18.166666666666668,
+            18.466666666666665
+          ],
+          "p_value": 0.9376531173441328,
+          "cohen_dz": 0.014730880536510152,
+          "seeds_ours_better": 13
+        }
+      }
+    }
+  },
+  "stamp": {
+    "fireline": "0.2.0",
+    "python": "3.12.3",
+    "numpy": "2.5.4",
+    "git_commit": "unknown"
+  }
+}
