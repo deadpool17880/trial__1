@@ -12,6 +12,7 @@ from .control.runner import STRATEGIES, run
 from .io.clean import cell_index, load_terrain
 from .meta import run_stamp
 from .models.features import box_mean
+from .models.metrics import interval
 from .physics.config import SpreadConfig
 from .physics.engine import Simulation
 from .physics.terrain import Terrain
@@ -67,8 +68,14 @@ def paired(ours: list[float], other: list[float], seed: int) -> dict[str, float]
 
 
 def benchmark(seed: int, seeds: int = 30) -> dict:
-    """Run every case and strategy."""
-    out: dict = {"seeds": list(range(seed, seed + seeds)), "budget_hours": BUDGET_HOURS, "cases": {}}
+    """Run every case and strategy on identical seeds (common random numbers)."""
+    out: dict = {
+        "seeds": list(range(seed, seed + seeds)),
+        "budget_hours": BUDGET_HOURS,
+        "protocol": "identical seed list for every strategy; same terrain, ignition and weather shift",
+        "identical_seeds": True,
+        "cases": {},
+    }
     for name, (terrain, ignition, schedule) in cases().items():
         runs = {
             s: [run(Simulation(terrain, [ignition], k, schedule), s, budget_hours=BUDGET_HOURS)
@@ -76,19 +83,41 @@ def benchmark(seed: int, seeds: int = 30) -> dict:
             for s in STRATEGIES
         }
         burned = {s: [r.burned_ha for r in v] for s, v in runs.items()}
+        closed = {s: [r.contained_min for r in v if r.contained_min is not None]
+                  for s, v in runs.items()}
+        none_mean = float(np.mean(burned["none"]))
+        none_priority = float(np.mean([r.priority_burned for r in runs["none"]]))
+        strategies: dict = {}
+        for s, v in runs.items():
+            line_m = float(np.mean([r.line_m for r in v]))
+            saved_ha = none_mean - float(np.mean(burned[s]))
+            priority_burned = float(np.mean([r.priority_burned for r in v]))
+            strategies[s] = {
+                "burned_ha": summary(burned[s]),
+                "burned_ha_ci95": interval(burned[s], seed=0),
+                "per_seed_ha": [float(x) for x in burned[s]],
+                "contained_runs": len(closed[s]),
+                "median_contain_min": float(np.median(closed[s])) if closed[s] else None,
+                "ring_held": float(np.mean([r.ring_held for r in v])),
+                "contain_min": [r.contained_min for r in v],
+                "crew_hours": float(np.mean([r.crew_hours for r in v])),
+                "cost": float(np.mean([r.cost for r in v])),
+                "distance_km": float(np.mean([r.distance_km for r in v])),
+                "travel_m": float(np.mean([r.travel_m for r in v])),
+                "line_m": line_m,
+                "water_m": float(np.mean([r.water_m for r in v])),
+                "refills": float(np.mean([r.refills for r in v])),
+                "rotations": float(np.mean([r.rotations for r in v])),
+                "units_used": float(np.mean([r.units_used for r in v])),
+                "priority_burned": priority_burned,
+                "priority_cells_saved": none_priority - priority_burned,
+                "ha_saved_per_line_m": float(saved_ha / line_m) if line_m > 0 else 0.0,
+                "ha_saved_per_100m_firebreak": (100.0 * saved_ha / line_m) if line_m > 0 else 0.0,
+            }
         out["cases"][name] = {
             "ignition": list(ignition),
-            "strategies": {
-                s: {
-                    "burned_ha": summary(burned[s]),
-                    "contained_runs": sum(r.contained_min is not None for r in v),
-                    "contain_min": [r.contained_min for r in v],
-                    "crew_hours": float(np.mean([r.crew_hours for r in v])),
-                    "cost": float(np.mean([r.cost for r in v])),
-                    "distance_km": float(np.mean([r.distance_km for r in v])),
-                }
-                for s, v in runs.items()
-            },
+            "priority_cells": int(runs["none"][0].priority_cells),
+            "strategies": strategies,
             "ours_vs": {s: paired(burned["ours"], burned[s], seed) for s in ("none", "naive")},
         }
     return out
@@ -106,9 +135,17 @@ def main() -> None:
         print(f"\n{name} (ignition {tuple(case['ignition'])})")
         for s, v in case["strategies"].items():
             b = v["burned_ha"]
+            closed = ("-" if v["median_contain_min"] is None
+                      else f"{v['median_contain_min']:.0f}min")
+            held = "-" if v["ring_held"] < 0 else f"{v['ring_held'] * 100:.0f}%"
             print(f"{s:6s} " + " ".join(f"{k} {x:.0f}" for k, x in b.items())
-                  + f" | contained {v['contained_runs']} hrs {v['crew_hours']:.1f}"
-                  + f" cost {v['cost']:.0f} km {v['distance_km']:.1f}")
+                  + f" | held {v['contained_runs']}/{len(result['seeds'])} at {closed}"
+                  + f" ring {held}"
+                  + f" hrs {v['crew_hours']:.1f} travel {v['travel_m'] / 1000:.1f} km"
+                  + f" line {v['line_m']:.0f} m refills {v['refills']:.1f}"
+                  + f" saved/100m {v['ha_saved_per_100m_firebreak']:.1f} ha"
+                  + f" priority saved {v['priority_cells_saved']:.1f}"
+                  + f" CI {v['burned_ha_ci95'][0]:.0f}-{v['burned_ha_ci95'][1]:.0f}")
         for s, t in case["ours_vs"].items():
             print(f"ours - {s}: {t['mean_diff_ha']:.0f} ha CI {np.round(t['ci95']).tolist()} "
                   f"p {t['p_value']:.5f} dz {t['cohen_dz']:.2f} better {t['seeds_ours_better']}")

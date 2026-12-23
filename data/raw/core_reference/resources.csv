@@ -1,7 +1,7 @@
-unit_id,start_cell,speed_m_per_min,capacity_cells,cooldown_min
-U1,C0000,90,8,30
-U2,C0063,80,10,40
-U3,C4032,70,12,45
-U4,C4095,100,6,25
-U5,C0032,60,14,50
-U6,C2048,85,9,35
+unit_id,crew_type,start_cell,hub_cell,road_speed_m_per_min,offroad_speed_m_per_min,capacity_cells,cooldown_min,refill_min
+U1,aerial,C0000,C0640,90,90,8,30,10
+U2,hand,C0063,C0703,80,53,10,40,0
+U3,dozer,C4032,C2098,70,35,12,45,0
+U4,aerial,C4095,C4082,100,100,6,25,10
+U5,dozer,C0032,C0672,60,30,14,50,0
+U6,hand,C2048,C0640,85,57,9,35,0

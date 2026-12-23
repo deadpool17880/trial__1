@@ -1,5 +1,10 @@
 """Benchmark statistics and budget."""
 
+import json
+from pathlib import Path
+
+import pytest
+
 from fireline.bench import canyon_cell, paired
 from fireline.control.runner import run
 from fireline.io.clean import cell_index, load_terrain
@@ -16,6 +21,30 @@ def test_paired_test_detects_a_consistent_gap_only() -> None:
 def test_canyon_ignition_is_burnable() -> None:
     terrain = load_terrain({})
     assert not terrain.barriers(SpreadConfig())[canyon_cell(terrain)]
+
+
+def test_benchmark_file_reports_the_required_metrics() -> None:
+    bench = json.loads(Path("data/benchmark.json").read_text())
+    assert bench["identical_seeds"] is True
+    for case in bench["cases"].values():
+        for strategy in case["strategies"].values():
+            for key in ("burned_ha", "median_contain_min", "ring_held",
+                        "priority_cells_saved", "ha_saved_per_100m_firebreak"):
+                assert key in strategy
+            assert set(strategy["burned_ha"]) == {"mean", "median", "p10", "p90", "min", "max"}
+            if strategy["line_m"]:
+                expect = 100 * (case["strategies"]["none"]["burned_ha"]["mean"]
+                                - strategy["burned_ha"]["mean"]) / strategy["line_m"]
+                assert strategy["ha_saved_per_100m_firebreak"] == pytest.approx(expect)
+
+
+def test_seed_intervals_bracket_the_mean() -> None:
+    bench = json.loads(Path("data/benchmark.json").read_text())
+    for case in bench["cases"].values():
+        for strategy in case["strategies"].values():
+            low, high = strategy["burned_ha_ci95"]
+            assert low < high
+            assert low <= strategy["burned_ha"]["mean"] <= high
 
 
 def test_smaller_budget_uses_fewer_hours() -> None:

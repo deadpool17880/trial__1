@@ -8,7 +8,7 @@ import numpy as np
 
 from ..io.clean import load_terrain
 from ..meta import run_stamp
-from .metrics import report
+from .metrics import paired_intervals, report
 from .net import WEIGHTS, predict, train
 from .regimes import REGIMES, dataset
 
@@ -33,12 +33,18 @@ def main() -> None:
         results["regimes"][regime] = {
             "30min": report(t30, p30), "60min": report(t60, p60),
             "distance_only_30min": report(t30, d30), "distance_only_60min": report(t60, d60),
+            "ci95_60min": paired_intervals(t60, p60, d60, seed),
         }
     Path("data/model_report.json").write_text(json.dumps(results, indent=2))
     for name, r in results["regimes"].items():
-        for key, v in r.items():
+        for key in ("30min", "60min", "distance_only_30min", "distance_only_60min"):
+            v = r[key]
             print(f"{name:12s} {key:20s} auc {v['auc']:.3f} brier {v['brier']:.4f} "
                   f"rel {v['reliability']:.4f} base {v['base_rate']:.3f} n {v['n']}")
+        ci = r["ci95_60min"]
+        print(f"{name:12s} {'60min interval':20s} auc {ci['auc_ci95'][0]:.3f}-{ci['auc_ci95'][1]:.3f} "
+              f"auc gain {ci['auc_gain_ci95'][0]:.3f}-{ci['auc_gain_ci95'][1]:.3f} "
+              f"brier gain {ci['brier_gain_ci95'][0]:.4f}-{ci['brier_gain_ci95'][1]:.4f}")
 
 
 if __name__ == "__main__":

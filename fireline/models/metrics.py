@@ -12,8 +12,63 @@ def auc(y: np.ndarray, p: np.ndarray) -> float:
     return float(total / (positive * (len(y) - positive)))
 
 
+def ece(y: np.ndarray, p: np.ndarray, bins: int = 10) -> float:
+    """Expected calibration error: bin share times |mean forecast - observed rate|."""
+    y = y.astype(float)
+    index = np.minimum((p * bins).astype(int), bins - 1)
+    total = 0.0
+    for b in range(bins):
+        mask = index == b
+        if mask.any():
+            total += mask.mean() * abs(float(p[mask].mean() - y[mask].mean()))
+    return float(total)
+
+
+def interval(values, seed: int = 0, draws: int = 2000) -> list[float]:
+    """95% percentile bootstrap interval of the mean of ``values``."""
+    a = np.asarray(values, dtype=float)
+    rng = np.random.default_rng(seed)
+    boot = a[rng.integers(0, len(a), (draws, len(a)))].mean(axis=1)
+    return [float(v) for v in np.percentile(boot, [2.5, 97.5])]
+
+
+def paired_intervals(
+    y: np.ndarray, p: np.ndarray, q: np.ndarray, seed: int = 0,
+    draws: int = 1000, sample: int = 8000,
+) -> dict:
+    """95% bootstrap intervals for AUC and Brier, and for the paired gaps against ``q``.
+
+    Each draw resamples ``min(n, sample)`` cells, so a 74 500-cell regime stays fast.
+    A positive Brier gain means ``p`` has the lower Brier. Resamples with only one
+    class are dropped, because AUC is undefined there.
+    """
+    y = y.astype(float)
+    p, q = np.asarray(p, dtype=float), np.asarray(q, dtype=float)
+    rng = np.random.default_rng(seed)
+    size = min(len(y), sample)
+    rows = []
+    for _ in range(draws):
+        i = rng.integers(0, len(y), size)
+        yy = y[i]
+        if 0 < yy.sum() < len(yy):
+            rows.append((auc(yy, p[i]), float(np.mean((p[i] - yy) ** 2)),
+                         auc(yy, q[i]), float(np.mean((q[i] - yy) ** 2))))
+    a = np.array(rows)
+
+    def ci(column: np.ndarray) -> list[float]:
+        return [float(v) for v in np.percentile(column, [2.5, 97.5])]
+
+    return {
+        "draws": len(a),
+        "auc_ci95": ci(a[:, 0]),
+        "brier_ci95": ci(a[:, 1]),
+        "auc_gain_ci95": ci(a[:, 0] - a[:, 2]),
+        "brier_gain_ci95": ci(a[:, 3] - a[:, 1]),
+    }
+
+
 def report(y: np.ndarray, p: np.ndarray) -> dict:
-    """Scores plus a ten-bin reliability curve."""
+    """Scores plus a ten-bin reliability curve and its ECE."""
     y = y.astype(float)
     bins = np.minimum((p * 10).astype(int), 9)
     curve, reliability, resolution = [], 0.0, 0.0
@@ -29,6 +84,7 @@ def report(y: np.ndarray, p: np.ndarray) -> dict:
         "base_rate": float(y.mean()),
         "auc": auc(y, p),
         "brier": float(np.mean((p - y) ** 2)),
+        "ece": ece(y, p),
         "reliability": float(reliability),
         "resolution": float(resolution),
         "curve": curve,

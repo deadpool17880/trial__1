@@ -112,6 +112,43 @@ def test_ignition_on_barrier_is_rejected() -> None:
         Simulation(make_flat(water=water), [(5, 5)], 1)
 
 
+def test_burned_cells_never_return_to_burning(flat) -> None:
+    sim = Simulation(flat, [(32, 32)], 5)
+    for _ in range(36):
+        burned = sim.state == 2
+        sim.step()
+        assert (sim.state[burned] == 2).all(), "a burned cell was re-ignited"
+
+
+def test_spot_probability_is_a_probability_in_extreme_weather(flat) -> None:
+    from fireline.physics.spotting import spot_probability
+
+    dry = np.zeros((GRID, GRID))
+    wet = np.full((GRID, GRID), 0.9)
+    for weather in (Weather(0.0, 0.0, 0.0), Weather(120.0, 359.0, 100.0)):
+        for moisture in (dry, wet):
+            p = spot_probability(weather, moisture, sim_config())
+            assert np.isfinite(p).all() and (p >= 0).all() and (p <= 1).all()
+
+
+def test_random_draws_do_not_leak_between_two_simulations(flat) -> None:
+    a = Simulation(flat, [(32, 20)], 11)
+    b = Simulation(flat, [(10, 10)], 12)
+    for _ in range(20):
+        a.step()
+        b.step()
+    solo_a = run(Simulation(flat, [(32, 20)], 11), 20)
+    solo_b = run(Simulation(flat, [(10, 10)], 12), 20)
+    assert np.array_equal(a.state, solo_a.state)
+    assert np.array_equal(b.state, solo_b.state)
+
+
+def sim_config():
+    from fireline.physics.config import SpreadConfig
+
+    return SpreadConfig()
+
+
 def test_default_fire_does_not_fizzle() -> None:
     """Guard: a benchmark is meaningless if the uncontrolled fire dies on its own."""
     sizes = [

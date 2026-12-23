@@ -4,12 +4,15 @@ BIN = .venv/bin
 
 LAG ?= 20
 
-.PHONY: blackout bench setup train data run test
+.PHONY: setup data train bench run test check blackout band results eval
 
 setup:
 	$(PY) -m venv .venv
-	$(BIN)/pip install -r requirements.txt
-	$(BIN)/pip install --no-deps --no-build-isolation -e .
+	$(BIN)/python -m pip install --upgrade pip
+	$(BIN)/python -m pip install -r requirements.txt
+	$(BIN)/python -m pip install --no-deps --no-build-isolation -e .
+	@echo "Setup done. If this machine has no network, copy a wheel cache and run:"
+	@echo "  $(BIN)/python -m pip install --no-index --find-links <wheel-dir> -r requirements.txt"
 
 data:
 	$(BIN)/python -m fireline.io.build
@@ -26,6 +29,10 @@ run:
 test:
 	$(BIN)/python -m pytest -q
 
+check: test
+	$(BIN)/python -m fireline --steps 2
+	$(BIN)/python -m fireline.api.server --help
+
 blackout:
 	$(BIN)/python -m fireline.blackout.run --seed $(SEED) --lag-min $(LAG)
 
@@ -34,3 +41,6 @@ band:
 
 results:
 	$(BIN)/python -m fireline.report
+
+eval:
+	$(BIN)/python -m fireline.artifacts.eval_summary

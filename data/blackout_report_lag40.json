@@ -21,7 +21,11 @@
         "wui_false_alarm_rate": 0.0,
         "n": 7780,
         "positives": 468,
-        "wui_quiet_cells": 103
+        "wui_quiet_cells": 103,
+        "brier_ci95": [
+          0.052580233742951475,
+          0.06111796326943933
+        ]
       },
       "ensemble_only": {
         "brier": 0.05703953465814915,
@@ -30,7 +34,11 @@
         "wui_false_alarm_rate": 0.0,
         "n": 7780,
         "positives": 468,
-        "wui_quiet_cells": 103
+        "wui_quiet_cells": 103,
+        "brier_ci95": [
+          0.05271331412464559,
+          0.061243354366655046
+        ]
       },
       "no_sensor_ensemble": {
         "brier": 0.055388961980148615,
@@ -39,7 +47,11 @@
         "wui_false_alarm_rate": 0.0,
         "n": 7780,
         "positives": 468,
-        "wui_quiet_cells": 103
+        "wui_quiet_cells": 103,
+        "brier_ci95": [
+          0.050933020350563914,
+          0.05969254754958813
+        ]
       },
       "extrapolation": {
         "brier": 0.057209321084879354,
@@ -48,7 +60,11 @@
         "wui_false_alarm_rate": 0.0,
         "n": 7780,
         "positives": 468,
-        "wui_quiet_cells": 103
+        "wui_quiet_cells": 103,
+        "brier_ci95": [
+          0.05262443563073976,
+          0.06171764872032396
+        ]
       },
       "constant_rate": {
         "brier": 0.057082956062668215,
@@ -57,7 +73,11 @@
         "wui_false_alarm_rate": 0.0,
         "n": 7780,
         "positives": 468,
-        "wui_quiet_cells": 103
+        "wui_quiet_cells": 103,
+        "brier_ci95": [
+          0.052438656363177176,
+          0.061611147186226047
+        ]
       },
       "persistence": {
         "brier": 0.060034933161953734,
@@ -66,7 +86,11 @@
         "wui_false_alarm_rate": 0.0,
         "n": 7780,
         "positives": 468,
-        "wui_quiet_cells": 103
+        "wui_quiet_cells": 103,
+        "brier_ci95": [
+          0.055141388174807196,
+          0.06504177377892029
+        ]
       }
     },
     "60min": {
@@ -77,7 +101,11 @@
         "wui_false_alarm_rate": 0.0,
         "n": 7780,
         "positives": 831,
-        "wui_quiet_cells": 100
+        "wui_quiet_cells": 100,
+        "brier_ci95": [
+          0.09126233583385206,
+          0.10135005470162563
+        ]
       },
       "ensemble_only": {
         "brier": 0.09806293559100206,
@@ -86,7 +114,11 @@
         "wui_false_alarm_rate": 0.0,
         "n": 7780,
         "positives": 831,
-        "wui_quiet_cells": 100
+        "wui_quiet_cells": 100,
+        "brier_ci95": [
+          0.09323783069895157,
+          0.10324439762266545
+        ]
       },
       "no_sensor_ensemble": {
         "brier": 0.09007435076472177,
@@ -95,7 +127,11 @@
         "wui_false_alarm_rate": 0.0,
         "n": 7780,
         "positives": 831,
-        "wui_quiet_cells": 100
+        "wui_quiet_cells": 100,
+        "brier_ci95": [
+          0.08514527557755631,
+          0.09532131862403226
+        ]
       },
       "extrapolation": {
         "brier": 0.09695713991950475,
@@ -104,7 +140,11 @@
         "wui_false_alarm_rate": 0.0,
         "n": 7780,
         "positives": 831,
-        "wui_quiet_cells": 100
+        "wui_quiet_cells": 100,
+        "brier_ci95": [
+          0.09165665780529504,
+          0.10270540943112333
+        ]
       },
       "constant_rate": {
         "brier": 0.09648901643192954,
@@ -113,7 +153,11 @@
         "wui_false_alarm_rate": 0.0,
         "n": 7780,
         "positives": 831,
-        "wui_quiet_cells": 100
+        "wui_quiet_cells": 100,
+        "brier_ci95": [
+          0.0911212492426546,
+          0.10240452632201467
+        ]
       },
       "persistence": {
         "brier": 0.10659971465295631,
@@ -122,7 +166,11 @@
         "wui_false_alarm_rate": 0.0,
         "n": 7780,
         "positives": 831,
-        "wui_quiet_cells": 100
+        "wui_quiet_cells": 100,
+        "brier_ci95": [
+          0.10051413881748072,
+          0.11375321336760925
+        ]
       }
     }
   },
@@ -136,7 +184,11 @@
           "wui_false_alarm_rate": 0.0,
           "n": 77800,
           "positives": 2722,
-          "wui_quiet_cells": 1002
+          "wui_quiet_cells": 1002,
+          "brier_ci95": [
+            0.028480288199842375,
+            0.030335150092248252
+          ]
         },
         "ensemble_only": {
           "brier": 0.029410962313773093,
@@ -145,7 +197,11 @@
           "wui_false_alarm_rate": 0.0,
           "n": 77800,
           "positives": 2722,
-          "wui_quiet_cells": 1002
+          "wui_quiet_cells": 1002,
+          "brier_ci95": [
+            0.028485352106872898,
+            0.030369737521674326
+          ]
         },
         "no_sensor_ensemble": {
           "brier": 0.032737269215901386,
@@ -154,7 +210,11 @@
           "wui_false_alarm_rate": 0.0,
           "n": 77800,
           "positives": 2722,
-          "wui_quiet_cells": 1002
+          "wui_quiet_cells": 1002,
+          "brier_ci95": [
+            0.03160158758212681,
+            0.03385463097404702
+          ]
         },
         "extrapolation": {
           "brier": 0.03388177159003886,
@@ -163,7 +223,11 @@
           "wui_false_alarm_rate": 0.0,
           "n": 77800,
           "positives": 2722,
-          "wui_quiet_cells": 1002
+          "wui_quiet_cells": 1002,
+          "brier_ci95": [
+            0.03265674725951838,
+            0.035096355033619596
+          ]
         },
         "constant_rate": {
           "brier": 0.0337661924017666,
@@ -172,7 +236,11 @@
           "wui_false_alarm_rate": 0.0,
           "n": 77800,
           "positives": 2722,
-          "wui_quiet_cells": 1002
+          "wui_quiet_cells": 1002,
+          "brier_ci95": [
+            0.03251580385170586,
+            0.03499306111034233
+          ]
         },
         "persistence": {
           "brier": 0.034918172236503855,
@@ -181,7 +249,11 @@
           "wui_false_alarm_rate": 0.0,
           "n": 77800,
           "positives": 2722,
-          "wui_quiet_cells": 1002
+          "wui_quiet_cells": 1002,
+          "brier_ci95": [
+            0.033637532133676096,
+            0.036311375321336756
+          ]
         }
       },
       "60min": {
@@ -192,7 +264,11 @@
           "wui_false_alarm_rate": 0.007306889352818371,
           "n": 77800,
           "positives": 5361,
-          "wui_quiet_cells": 958
+          "wui_quiet_cells": 958,
+          "brier_ci95": [
+            0.04905212373667727,
+            0.05109585455691185
+          ]
         },
         "ensemble_only": {
           "brier": 0.04982801135547617,
@@ -201,7 +277,11 @@
           "wui_false_alarm_rate": 0.006263048016701462,
           "n": 77800,
           "positives": 5361,
-          "wui_quiet_cells": 958
+          "wui_quiet_cells": 958,
+          "brier_ci95": [
+            0.048827016381959305,
+            0.05088178298470933
+          ]
         },
         "no_sensor_ensemble": {
           "brier": 0.06096729057490494,
@@ -210,7 +290,11 @@
           "wui_false_alarm_rate": 0.005219206680584551,
           "n": 77800,
           "positives": 5361,
-          "wui_quiet_cells": 958
+          "wui_quiet_cells": 958,
+          "brier_ci95": [
+            0.05965422487378201,
+            0.062320582715695
+          ]
         },
         "extrapolation": {
           "brier": 0.06441860621478247,
@@ -219,7 +303,11 @@
           "wui_false_alarm_rate": 0.0,
           "n": 77800,
           "positives": 5361,
-          "wui_quiet_cells": 958
+          "wui_quiet_cells": 958,
+          "brier_ci95": [
+            0.06289078634639272,
+            0.06589111931665259
+          ]
         },
         "constant_rate": {
           "brier": 0.06418379103218774,
@@ -228,7 +316,11 @@
           "wui_false_alarm_rate": 0.0,
           "n": 77800,
           "positives": 5361,
-          "wui_quiet_cells": 958
+          "wui_quiet_cells": 958,
+          "brier_ci95": [
+            0.06259509817801327,
+            0.06571771772313133
+          ]
         },
         "persistence": {
           "brier": 0.06877064010282777,
@@ -237,7 +329,11 @@
           "wui_false_alarm_rate": 0.0,
           "n": 77800,
           "positives": 5361,
-          "wui_quiet_cells": 958
+          "wui_quiet_cells": 958,
+          "brier_ci95": [
+            0.06704338046272494,
+            0.07070726221079691
+          ]
         }
       }
     },
@@ -293,10 +389,24 @@
     ]
   },
   "blind01_blind02": "no truth supplied: predictions written, not scored",
+  "dispatch": {
+    "target_share": 0.05,
+    "cal01_held_out": {
+      "54": {
+        "targets": 194,
+        "confidence": 0.46234965324401855
+      },
+      "66": {
+        "targets": 194,
+        "confidence": 0.47983190417289734
+      }
+    },
+    "note": "top-risk cells an incident commander would defend first"
+  },
   "stamp": {
     "fireline": "0.2.0",
     "python": "3.12.3",
-    "numpy": "2.5.4",
-    "git_commit": "unknown"
+    "numpy": "2.5.5",
+    "git_commit": "eb4319eee0ffb07bd2be42d80ebfa2bbe462c0ed"
   }
 }

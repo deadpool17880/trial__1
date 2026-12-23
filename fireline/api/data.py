@@ -84,9 +84,13 @@ def summary() -> dict:
     terrain = cases()["standard"][0]
     bench = read("benchmark")
     table = {
-        case: [[s, *(f"{v['burned_ha'][k]:.0f}" for k in ("mean", "median", "p10", "p90",
-                                                          "min", "max")),
-                v["contained_runs"], f"{v['crew_hours']:.1f}"]
+        case: [[s, *(f"{v['burned_ha'][k]:.0f}" for k in ("mean", "median", "p10", "p90")),
+                f"{v['contained_runs']}/{len(bench['seeds'])}",
+                "-" if v["median_contain_min"] is None else f"{v['median_contain_min']:.0f}",
+                f"{v['crew_hours']:.1f}",
+                f"{v['travel_m'] / 1000:.1f}",
+                f"{v['line_m']:.0f}",
+                f"{v['refills']:.1f}"]
                for s, v in c["strategies"].items()]
         for case, c in bench["cases"].items()
     }
@@ -112,7 +116,7 @@ def brief(case: str, seed: int) -> dict:
         "versions": run_stamp(), "benchmark_versions": bench["stamp"],
         "caveats": [
             "Supplied data is synthetic benchmark data; roads and homes were added by us.",
-            "No strategy contained the fire in the benchmark runs unless the metrics say so.",
+            "Containment is claimed only where contained_runs is above zero in the metrics.",
             "Stress case: our planner is not better than attacking the nearest flame.",
             "BLIND01/02 have no truth and are not scored.",
         ],

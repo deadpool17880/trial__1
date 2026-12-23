@@ -6,7 +6,14 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qsl, urlparse
 
-from . import data
+if __package__ in (None, ""):
+    # Allow ``python fireline/api/server.py`` as well as ``python -m fireline.api.server``.
+    import sys
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from fireline.api import data
+else:
+    from . import data
 
 PAGE = Path(__file__).resolve().parents[1] / "ui" / "index.html"
 
@@ -53,15 +60,22 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(body)
 
 
+def serve(host: str = "127.0.0.1", port: int = 8000) -> ThreadingHTTPServer:
+    """Bind a local-only server. Port 0 picks a free port (used by the tests)."""
+    server = ThreadingHTTPServer((host, port), Handler)
+    print(f"Open http://{host}:{server.server_address[1]}/")
+    return server
+
+
 def main() -> None:
     """Serve on localhost."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--port", type=int, default=8000)
+    parser.add_argument("--host", default="127.0.0.1")
     args = parser.parse_args()
-    page_url = f"http://127.0.0.1:{args.port}/?seed={args.seed}"
-    print(f"Open {page_url}")
-    ThreadingHTTPServer(("127.0.0.1", args.port), Handler).serve_forever()
+    print(f"Seed {args.seed}")
+    serve(args.host, args.port).serve_forever()
 
 
 if __name__ == "__main__":

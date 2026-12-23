@@ -11,10 +11,12 @@ from ..io.calibrate import FIT_STEPS, HELD_STEPS
 from ..io.clean import cell_index, load_terrain
 from ..io.layers import synthetic_wui
 from ..meta import run_stamp
+from ..models.metrics import interval
 from ..physics.config import BLACKOUT_STEPS, SpreadConfig
+from .dispatch import confidence, targets
 from .filter import MEMBERS, TEMPER
 from .packets import MIN_LAG_STEPS, Feed, sensor_model, supplied_feed, truth_tables
-from .predict import HORIZONS, MODELS, base_rates, calibrate, probabilities, raw_features
+from .predict import HORIZONS, base_rates, calibrate, probabilities, raw_features
 from .score import scores
 from .simworld import SECTORS, simulate_sector
 
@@ -28,17 +30,20 @@ def evaluate(
     predictions: dict[str, np.ndarray], truth: dict[int, dict[str, np.ndarray]],
     steps: tuple[int, ...],
 ) -> dict[str, dict[str, dict[str, float]]]:
-    """Scores per horizon and model, pooled over ``steps``."""
+    """Scores per horizon and model, pooled over ``steps``, with a Brier interval."""
     wui = synthetic_wui()
     out: dict = {}
     for h, horizon in enumerate(HORIZONS):
         y = np.concatenate([truth[t][f"new_affected_{horizon}"][truth[t]["burnable"]]
                             for t in steps])
         homes = np.concatenate([wui[truth[t]["burnable"]] for t in steps])
-        out[f"{horizon * 10}min"] = {
-            name: scores(y, np.concatenate([p[t, h][truth[t]["burnable"]] for t in steps]), homes)
-            for name, p in predictions.items()
-        }
+        table = {}
+        for name, p in predictions.items():
+            prob = np.concatenate([p[t, h][truth[t]["burnable"]] for t in steps])
+            table[name] = scores(y, prob, homes) | {
+                "brier_ci95": interval((prob - y) ** 2, seed=0),
+            }
+        out[f"{horizon * 10}min"] = table
     return out
 
 
@@ -121,12 +126,23 @@ def main() -> None:
     start = time.time()
     model = Blackout(args.seed, args.lag_min // 10)
     write_blind(model)
+    share = 0.05
+    dispatch = {}
+    for t in HELD_STEPS:
+        p60 = model.cal01["ours"][t, 1]
+        chosen = targets(p60, model.burnable, share)
+        dispatch[str(t)] = {
+            "targets": int(chosen.sum()),
+            "confidence": confidence(p60, chosen),
+        }
     report = {
         "seed": args.seed, "min_lag_min": args.lag_min, "members": MEMBERS, "temper": TEMPER,
         "fit_steps": FIT_STEPS, "held_out_steps": HELD_STEPS,
         "cal01_held_out": evaluate(model.cal01, model.truth, HELD_STEPS),
         "simulated_sectors": pooled_sim(model),
         "blind01_blind02": "no truth supplied: predictions written, not scored",
+        "dispatch": {"target_share": share, "cal01_held_out": dispatch,
+                     "note": "top-risk cells an incident commander would defend first"},
         "stamp": run_stamp(),
     }
     suffix = "" if args.lag_min == 20 else f"_lag{args.lag_min}"

@@ -66,6 +66,33 @@ class Simulation:
         """Burning plus burned area; one cell is one hectare."""
         return float((self.state != UNBURNED).sum())
 
+    def contained(self) -> bool:
+        """True when the fire cannot reach unburned ground.
+
+        Standard meaning: a closed line of control line, water or non-burnable
+        barrier separates every burning cell from the open edge of the map. The
+        fire may still burn inside that perimeter.
+        """
+        solid = self.barrier | self.line | (self.wet > 0)
+        open_cells = ~solid
+        seen = np.zeros_like(open_cells)
+        seen[0, :] |= open_cells[0, :]
+        seen[-1, :] |= open_cells[-1, :]
+        seen[:, 0] |= open_cells[:, 0]
+        seen[:, -1] |= open_cells[:, -1]
+        if (seen & (self.state == BURNING)).any():
+            return False
+        while True:
+            grown = seen.copy()
+            for d_row, d_col in NEIGHBOURS:
+                grown |= shift_grid(seen, d_row, d_col, fill=False)
+            grown &= open_cells
+            if (grown & (self.state == BURNING)).any():
+                return False
+            if grown.sum() == seen.sum():
+                return True
+            seen = grown
+
     def step(self) -> None:
         """Advance ten minutes."""
         cfg = self.config

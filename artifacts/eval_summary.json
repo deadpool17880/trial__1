@@ -1,0 +1,305 @@
+{
+  "stamp": {
+    "fireline": "0.2.0",
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "git_commit": "eb4319eee0ffb07bd2be42d80ebfa2bbe462c0ed"
+  },
+  "seed": 42,
+  "tests": {
+    "passed": 124,
+    "failed": 0,
+    "errors": 0
+  },
+  "benchmark": {
+    "standard": {
+      "burned_ha": {
+        "none": 1009.4333333333333,
+        "naive": 965.3,
+        "ours": 838.3666666666667
+      },
+      "ours_vs": {
+        "none": {
+          "mean_diff_ha": -171.06666666666666,
+          "ci95": [
+            -192.50083333333333,
+            -149.0
+          ],
+          "p_value": 4.999750012499375e-05,
+          "cohen_dz": -2.77067304984876,
+          "seeds_ours_better": 30
+        },
+        "naive": {
+          "mean_diff_ha": -126.93333333333334,
+          "ci95": [
+            -149.63333333333333,
+            -103.1
+          ],
+          "p_value": 4.999750012499375e-05,
+          "cohen_dz": -1.9267752111400727,
+          "seeds_ours_better": 29
+        }
+      },
+      "ours": {
+        "travel_m": 50727.11804490081,
+        "line_m": 5113.333333333333,
+        "water_m": 3073.3333333333335,
+        "refills": 4.0,
+        "rotations": 6.433333333333334,
+        "units_used": 6.0,
+        "priority_burned": 3.466666666666667,
+        "crew_hours": 24.316666666666666,
+        "ha_saved_per_line_m": 0.03345501955671446
+      },
+      "priority_cells": 61,
+      "contained_runs": {
+        "none": 0,
+        "naive": 0,
+        "ours": 0
+      },
+      "seeds": 30
+    },
+    "stress": {
+      "burned_ha": {
+        "none": 1131.7,
+        "naive": 1027.0666666666666,
+        "ours": 1005.5333333333333
+      },
+      "ours_vs": {
+        "none": {
+          "mean_diff_ha": -126.16666666666667,
+          "ci95": [
+            -152.70166666666665,
+            -102.56666666666666
+          ],
+          "p_value": 4.999750012499375e-05,
+          "cohen_dz": -1.7810865365955455,
+          "seeds_ours_better": 30
+        },
+        "naive": {
+          "mean_diff_ha": -21.533333333333335,
+          "ci95": [
+            -44.700833333333335,
+            0.6666666666666666
+          ],
+          "p_value": 0.07914604269786511,
+          "cohen_dz": -0.33184524194174864,
+          "seeds_ours_better": 17
+        }
+      },
+      "ours": {
+        "travel_m": 52848.16951690928,
+        "line_m": 4190.0,
+        "water_m": 2930.0,
+        "refills": 4.0,
+        "rotations": 5.433333333333334,
+        "units_used": 6.0,
+        "priority_burned": 9.3,
+        "crew_hours": 24.17777777777778,
+        "ha_saved_per_line_m": 0.030111376292760558
+      },
+      "priority_cells": 61,
+      "contained_runs": {
+        "none": 0,
+        "naive": 0,
+        "ours": 0
+      },
+      "seeds": 30
+    }
+  },
+  "dispatch": {
+    "target_share": 0.05,
+    "lag_min": [
+      20,
+      30
+    ],
+    "held_out_steps": [
+      54,
+      66
+    ],
+    "seeds": 3,
+    "per_step": {
+      "54": {
+        "jaccard_mean": 0.23243958243958243,
+        "retasked_cells_mean": 121.66666666666667,
+        "confidence_change_mean": 0.01969197392463684,
+        "jaccard_range": [
+          0.15476190476190477,
+          0.3108108108108108
+        ],
+        "retasked_cells_range": [
+          102.0,
+          142.0
+        ],
+        "confidence_change_range": [
+          -0.10492163896560669,
+          0.1675862967967987
+        ]
+      },
+      "66": {
+        "jaccard_mean": 0.3500061485711304,
+        "retasked_cells_mean": 95.66666666666667,
+        "confidence_change_mean": 0.0079000194867452,
+        "jaccard_range": [
+          0.1901840490797546,
+          0.4641509433962264
+        ],
+        "retasked_cells_range": [
+          71.0,
+          132.0
+        ],
+        "confidence_change_range": [
+          -0.011578261852264404,
+          0.033363938331604004
+        ]
+      }
+    },
+    "mean_jaccard": 0.2912228655053564,
+    "mean_retasked_cells": 108.66666666666667,
+    "jaccard_range": [
+      0.15476190476190477,
+      0.4641509433962264
+    ],
+    "cal01_note": "CAL01 held-out steps only: 2 steps, 3 seeds"
+  },
+  "rows": [
+    {
+      "item": "pytest passed",
+      "before": 55,
+      "after": 124
+    },
+    {
+      "item": "pytest failed",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "item": "resource sheet columns",
+      "before": 3,
+      "after": 9
+    },
+    {
+      "item": "resource sheet validation",
+      "before": "none",
+      "after": "ValueError on bad rows"
+    },
+    {
+      "item": "missing weights.npz",
+      "before": "silent fallback model",
+      "after": "FileNotFoundError"
+    },
+    {
+      "item": "travel cost",
+      "before": "distance only",
+      "after": "road/offroad speed plus ghat factor"
+    },
+    {
+      "item": "hub refill loop",
+      "before": "not modelled",
+      "after": "aerial and dozer crews refill and re-task"
+    },
+    {
+      "item": "standard none burned ha",
+      "before": 1009,
+      "after": 1009
+    },
+    {
+      "item": "standard naive burned ha",
+      "before": 948,
+      "after": 965
+    },
+    {
+      "item": "standard ours burned ha",
+      "before": 773,
+      "after": 838
+    },
+    {
+      "item": "standard ours - none ha",
+      "before": -236,
+      "after": -171
+    },
+    {
+      "item": "standard ours - none p",
+      "before": "5e-05",
+      "after": "5e-05"
+    },
+    {
+      "item": "standard ours - naive ha",
+      "before": -174,
+      "after": -127
+    },
+    {
+      "item": "standard ours - naive p",
+      "before": "5e-05",
+      "after": "5e-05"
+    },
+    {
+      "item": "standard contained runs (ours)",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "item": "standard line saved per metre (ha)",
+      "before": "-",
+      "after": 0.0335
+    },
+    {
+      "item": "stress none burned ha",
+      "before": 1132,
+      "after": 1132
+    },
+    {
+      "item": "stress naive burned ha",
+      "before": 960,
+      "after": 1027
+    },
+    {
+      "item": "stress ours burned ha",
+      "before": 977,
+      "after": 1006
+    },
+    {
+      "item": "stress ours - none ha",
+      "before": -155,
+      "after": -126
+    },
+    {
+      "item": "stress ours - none p",
+      "before": "5e-05",
+      "after": "5e-05"
+    },
+    {
+      "item": "stress ours - naive ha",
+      "before": 17,
+      "after": -22
+    },
+    {
+      "item": "stress ours - naive p",
+      "before": "0.19",
+      "after": "0.079"
+    },
+    {
+      "item": "stress contained runs (ours)",
+      "before": 0,
+      "after": 0
+    },
+    {
+      "item": "stress line saved per metre (ha)",
+      "before": "-",
+      "after": 0.0301
+    },
+    {
+      "item": "blackout dispatch effect",
+      "before": "not measured",
+      "after": "Jaccard 0.29 at lag 20 vs 30, range 0.15-0.46 over 3 seeds"
+    }
+  ],
+  "blockers": [
+    "All data is synthetic. Nothing here is validated against a real fire.",
+    "The six supplied units do not contain the fire: 0 held in standard, 0 held in stress.",
+    "The stress margin over the naive plan is not significant (the CI includes zero): -22 ha, CI -45 to 1.",
+    "BLIND01 and BLIND02 have no truth supplied, so they are unscored.",
+    "Blackout Brier intervals are bootstrap over held-out cells, not over filter seeds.",
+    "The dispatch probe covers 2 CAL01 held-out steps over 3 seeds."
+  ]
+}

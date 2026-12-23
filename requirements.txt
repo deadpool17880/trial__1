@@ -1,4 +1,6 @@
-numpy==2.5.4
+# Pinned to the versions the test suite and reports were built with (Python 3.12, Linux x86_64).
+# Setup needs the network once. After that the code, data and UI run fully offline.
+numpy==2.5.5
+pandas==3.1.2
 pytest==9.2.0
 setuptools==80.9.0
-pandas==3.0.6

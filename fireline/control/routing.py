@@ -10,8 +10,17 @@ from ..physics.spread import NEIGHBOURS
 from .crews import Cell
 
 
+def ghat_cost(here: Cell, nxt: Cell, elevation: np.ndarray | None) -> float:
+    """Uphill travel on a ghat step costs up to 1.5x; downhill costs nothing extra."""
+    if elevation is None:
+        return 1.0
+    rise = float(elevation[nxt] - elevation[here])
+    return 1.0 + 0.5 * min(1.0, max(0.0, rise) / 100.0)
+
+
 def route(
-    start: Cell, goal: Cell, roads: np.ndarray, blocked: np.ndarray, penalty: float
+    start: Cell, goal: Cell, roads: np.ndarray, blocked: np.ndarray, penalty: float,
+    elevation: np.ndarray | None = None,
 ) -> list[Cell] | None:
     """Cheapest path excluding ``start``, or None if unreachable."""
     if start == goal:
@@ -30,7 +39,8 @@ def route(
             nxt = (cell[0] + d_row, cell[1] + d_col)
             if not (0 <= nxt[0] < GRID and 0 <= nxt[1] < GRID) or blocked[nxt]:
                 continue
-            new = cost[cell] + math.hypot(d_row, d_col) * (1.0 if roads[nxt] else penalty)
+            step = 1.0 if roads[nxt] else penalty * ghat_cost(cell, nxt, elevation)
+            new = cost[cell] + math.hypot(d_row, d_col) * step
             if new < cost.get(nxt, math.inf):
                 cost[nxt], parent[nxt] = new, cell
                 d_r, d_c = abs(goal[0] - nxt[0]), abs(goal[1] - nxt[1])

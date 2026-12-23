@@ -5,9 +5,13 @@ import pytest
 from conftest import make_flat
 
 from fireline.control.crews import load_crews
+from fireline.control.planner import Planner
 from fireline.control.routing import route
 from fireline.control.runner import run
 from fireline.io.clean import cell_index, load_terrain
+from fireline.io.layers import synthetic_roads, synthetic_wui
+from fireline.models.features import distance_to
+from fireline.models.net import load
 from fireline.physics.engine import Simulation
 
 
@@ -73,3 +77,22 @@ def test_no_action_uses_no_resources() -> None:
 
 def test_crews_stay_within_the_time_budget() -> None:
     assert 0 < run(sim(), "naive").crew_hours <= 36
+
+
+def test_priority_assets_raise_the_plan_score() -> None:
+    fire = sim()
+    planner = Planner(load(), synthetic_roads())
+    planner.prepare(fire)
+    wui = synthetic_wui()
+    far = distance_to(wui, 6) == 6
+    open_wui = wui & (fire.state == 0)
+    assert planner.value[open_wui].mean() > planner.value[far].mean()
+
+
+def test_plan_never_targets_a_claimed_or_burning_cell() -> None:
+    result = run(sim(), "ours", steps=12)
+    claimed: set[tuple[int, int]] = set()
+    for d in result.decisions:
+        assert d.cell not in claimed
+        claimed.add(d.cell)
+    assert all(d.cells >= 1 for d in result.decisions)

@@ -1,9 +1,11 @@
+# Python build and test leftovers
 __pycache__/
 *.py[cod]
+*.egg-info/
 .pytest_cache/
 .venv/
-venv/
-*.egg-info/
-dist/
-build/
+.venv*/
+
+# Editor and OS noise
 .DS_Store
+*.swp

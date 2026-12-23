@@ -12,6 +12,16 @@
     "water": "absent: all False",
     "live_fuel": "assumed by land cover"
   },
+  "caveats": [
+    "No native rasters or vectors: no GeoTIFF DEM, no ESA WorldCover raster, no OSM extract, no shapefile.",
+    "Every layer is a 64 x 64 CSV grid of 100 m cells; the real landscape is finer than that.",
+    "Weather is a coarse ERA5-like / Open-Meteo-like grid, snapped to one cell; the sub-cell gradient is lost.",
+    "Thermal detections are VIIRS/MODIS-like coarse pixels (375-1000 m) mapped to one 100 m cell, so hotspots are not resolved.",
+    "ESA WorldCover cannot separate Shola (montane evergreen) from other forest: one 'forest' class covers both.",
+    "Roads and homes (WUI) are synthetic. Water is absent, so all cells are burnable there.",
+    "The grid has no real-world projection. Cell ids are row-major; row 0 is the south edge.",
+    "The supplied resource sheet gave unit ids only. Crew types, hubs, speeds and refill times are our assumptions."
+  ],
   "cleaning": {
     "terrain": {
       "duplicates_removed": 90,
@@ -30,11 +40,65 @@
       "humidity_pct_invalid": 156
     }
   },
+  "raw_audit": {
+    "rows": {
+      "terrain": 4186,
+      "weather": 1571,
+      "weather_packets": 4087,
+      "thermal_packets": 60533,
+      "calibration_truth": 20480,
+      "historical_transitions": 12120,
+      "resources": 6
+    },
+    "duplicate_rows": {
+      "terrain": 90,
+      "weather": 35,
+      "weather_packets": 171,
+      "thermal_packets": 1354,
+      "historical_transitions": 120
+    },
+    "missing_values": {
+      "weather": 75,
+      "historical_transitions": 303,
+      "calibration_truth": 0
+    },
+    "nodata_sentinels": {
+      "terrain_fuel": 71
+    },
+    "masked_by_cleaner": {
+      "wind_from_deg_outside_0_360": 194,
+      "humidity_outside_0_100": 160,
+      "thermal_outside_0_1": 2819
+    },
+    "unit_mixes": {
+      "terrain_elevation": [
+        "ft",
+        "m"
+      ],
+      "weather_speed": [
+        "km/h",
+        "m/s"
+      ],
+      "thermal": [
+        "fraction",
+        "pct"
+      ]
+    },
+    "resources": {
+      "units": 6,
+      "crew_types": [
+        "aerial",
+        "dozer",
+        "hand"
+      ],
+      "note": "the supplied sheet gave unit ids only; types and rates are assumed"
+    }
+  },
   "sha256": {
     "calibration_truth.csv": "714e413e4e30ccad68e75dfad3582c51ed493f14183b1fc38169b50d390a41fa",
     "checkpoints.csv": "822e009f9234b89cec03f8d5c046615c6830458cf98e1792b0cfb9ce3937db77",
     "core_reference/historical_transitions.csv": "6d9e1701bd7a789b891dc5e61c5715a72f71d27877876ae40f7bffce459e3744",
-    "core_reference/resources.csv": "97c6b4686413ea65eed007c21b7bf5c688ba43d4c2e9709f4e134b7fab1e3d7b",
+    "core_reference/resources.csv": "18c239468b570780033bd51849916a31eca75d1804be5949b114966643343d93",
     "core_reference/terrain.csv": "8429997840ac8ef97a2fe3c2a8e53d4553e62d5b45076f6bb939e1f9296e73ca",
     "core_reference/weather.csv": "0754c27a5d2428b8646ae12b848071268e60338eb886f53a8ae46dabf18233ab",
     "scenario_catalog.csv": "540100748f91166cc35e2cc0b4a731c93c2ec1f11d9a56a948f528502fc9f166",
@@ -83,7 +147,7 @@
   "stamp": {
     "fireline": "0.2.0",
     "python": "3.12.3",
-    "numpy": "2.5.4",
-    "git_commit": "unknown"
+    "numpy": "2.5.5",
+    "git_commit": "949c6a72c47c93d40f1a8ff693152c1c267d6f63"
   }
 }

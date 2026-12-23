@@ -5,6 +5,7 @@ import pytest
 
 from fireline.blackout.ensemble import NEVER, Ensemble
 from fireline.blackout.filter import ParticleFilter
+from fireline.blackout.run import evaluate
 from fireline.blackout.packets import Feed, sensor_model, supplied_feed
 from fireline.blackout.score import apply_logistic, average_precision, fit_logistic
 from fireline.io.clean import cell_index, load_terrain
@@ -91,6 +92,23 @@ def test_average_precision_on_a_known_ranking() -> None:
     y = np.array([1.0, 0.0, 1.0, 0.0])
     assert average_precision(y, np.array([0.9, 0.8, 0.7, 0.1])) == pytest.approx(5 / 6)
     assert average_precision(y, np.zeros(4)) == pytest.approx(0.5)
+
+
+def test_evaluate_adds_a_brier_interval_that_brackets_the_score() -> None:
+    rng = np.random.default_rng(4)
+    shape = (64, 64)
+    burnable = np.ones(shape, dtype=bool)
+    truth = {54: {"burnable": burnable,
+                  "new_affected_3": (rng.random(shape) < 0.3).astype(float),
+                  "new_affected_6": (rng.random(shape) < 0.4).astype(float)}}
+    p = rng.random(shape)
+    grids = np.zeros((72, 2, *shape))
+    grids[:, 0] = grids[:, 1] = p
+    out = evaluate({"ours": grids}, truth, (54,))
+    for horizon in ("30min", "60min"):
+        row = out[horizon]["ours"]
+        low, high = row["brier_ci95"]
+        assert 0 <= low <= row["brier"] <= high <= 1
 
 
 def test_logistic_calibration_recovers_the_base_rate() -> None:

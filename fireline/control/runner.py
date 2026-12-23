@@ -1,12 +1,11 @@
 """Run one scenario under none, naive or ours, with identical crew mechanics."""
 
-from dataclasses import dataclass
-
 from collections.abc import Callable
+from dataclasses import dataclass
 
 import numpy as np
 
-from ..io.layers import synthetic_roads
+from ..io.layers import synthetic_roads, synthetic_wui
 from ..models.net import load
 from ..physics.config import BENCH_STEPS
 from ..physics.engine import Simulation
@@ -20,14 +19,23 @@ STRATEGIES = ("none", "naive", "ours")
 
 @dataclass
 class Result:
-    """Outcome of one run."""
+    """Outcome of one run, with travel, line and refill accounting."""
 
     burned_ha: float
     contained_min: int | None
+    ring_held: float
     crew_hours: float
     cost: float
     distance_km: float
     decisions: list[Decision]
+    travel_m: float = 0.0
+    line_m: float = 0.0
+    water_m: float = 0.0
+    refills: int = 0
+    rotations: int = 0
+    units_used: int = 0
+    priority_cells: int = 0
+    priority_burned: int = 0
 
 
 def mask(cells: list[Cell]) -> np.ndarray:
@@ -36,6 +44,12 @@ def mask(cells: list[Cell]) -> np.ndarray:
     for cell in cells:
         grid[cell] = True
     return grid
+
+
+def ghat_factor(sim: Simulation, here: Cell, nxt: Cell) -> float:
+    """Extra travel cost for a steep ghat step: up to 1.5x off road, never downhill bonus."""
+    rise = float(sim.terrain.elevation[nxt] - sim.terrain.elevation[here])
+    return 1.0 + 0.5 * min(1.0, max(0.0, rise) / 100.0)
 
 
 def naive_task(sim: Simulation, crew: Crew, claimed: np.ndarray) -> list[Cell]:
@@ -54,7 +68,11 @@ def naive_task(sim: Simulation, crew: Crew, claimed: np.ndarray) -> list[Cell]:
 
 
 def advance(sim: Simulation, crew: Crew, roads: np.ndarray) -> None:
-    """Move, work or rest one crew for ten minutes."""
+    """Move, work or rest one crew for ten minutes.
+
+    Travel is priced per step: road speed on a road cell, off-road speed elsewhere,
+    plus up to 1.5x on a steep uphill ghat step.
+    """
     if crew.state in ("refilling", "rotating"):
         crew.rest()
         return
@@ -62,11 +80,12 @@ def advance(sim: Simulation, crew: Crew, roads: np.ndarray) -> None:
         return
     crew.busy_steps += 1
     if crew.state in ("travelling", "returning"):
-        crew.progress_m += crew.speed_m_per_min * 10
+        crew.progress_m += crew.road_speed_m_per_min * 10
         while crew.path:
             nxt = crew.path[0]
             length = 100 * np.hypot(nxt[0] - crew.position[0], nxt[1] - crew.position[1])
-            need = length * (1.0 if roads[nxt] else crew.kind.offroad_penalty)
+            slowdown = 1.0 if roads[nxt] else crew.road_speed_m_per_min / crew.offroad_speed_m_per_min
+            need = length * slowdown * ghat_factor(sim, crew.position, nxt)
             if crew.progress_m < need:
                 return
             crew.progress_m -= need
@@ -78,34 +97,46 @@ def advance(sim: Simulation, crew: Crew, roads: np.ndarray) -> None:
         else:
             crew.state = "cutting"
         return
+    # Drop cells the fire reached first, so no step is spent on lost ground.
+    crew.task = [c for c in crew.task if sim.state[c] == 0 and not sim.line[c]]
     for _ in range(crew.kind.cells_per_step):
         if not crew.task or crew.load <= 0:
             break
         cell = crew.task.pop(0)
         crew.position = cell
         if crew.kind.name == "aerial":
-            sim.drop_water(mask([cell]), WATER_STEPS)
+            # Water is a load that runs out and is resupplied.
+            crew.water_cells += sim.drop_water(mask([cell]), WATER_STEPS)
+            crew.load -= 1
         else:
-            sim.build_line(mask([cell]))
-        # Fatigue: steep ground uses twice the capacity.
-        crew.load -= 2 if sim.terrain.slope_deg()[cell] > 20 else 1
+            cut = sim.build_line(mask([cell]))
+            crew.line_cells += cut
+            # A tank of fuel or water is a finite load for every crew type too.
+            crew.load -= 1
 
 
 def run(
     sim: Simulation, strategy: str, steps: int = BENCH_STEPS, budget_hours: float = 36.0,
     on_step: Callable[[Simulation], None] | None = None,
+    priority_mask: np.ndarray | None = None,
 ) -> Result:
-    """Simulate ``steps`` steps. Contained means no burning cell remains."""
+    """Simulate ``steps`` steps. Contained means a closed line holds the fire in."""
     if strategy not in STRATEGIES:
         raise ValueError(f"unknown strategy {strategy}")
     roads = synthetic_roads()
+    priority = synthetic_wui() if priority_mask is None else priority_mask
     crews = [] if strategy == "none" else load_crews()
-    planner = Planner(load(), roads) if strategy == "ours" else None
+    planner = Planner(load(), roads, priority) if strategy == "ours" else None
     decisions: list[Decision] = []
     contained = None
+    radius = None
+    ring_version = -1
     for step in range(steps):
-        if contained is None and not (sim.state == 1).any():
-            contained = step * 10
+        if contained is None:
+            if not (sim.state == 1).any() or sim.contained():
+                contained = step * 10
+        elif (sim.state == 1).any() and not sim.contained():
+            contained = None  # the line was breached after we declared it held
         blocked = (sim.state == 1) | sim.terrain.water
         claimed = mask([c for crew in crews for c in crew.task])
         ready = False
@@ -116,44 +147,79 @@ def run(
             continue
         for crew in crews:
             if crew.state == "idle" and contained is None:
+                phase = "attack"
                 if planner:
                     if not ready:
                         planner.prepare(sim)
                         ready = True
-                    found = planner.choose(sim, crew, claimed)
+                    if radius is None:
+                        radius = planner.suggest_radius(sim, crews)
+                    if planner.ring_version != ring_version:
+                        planner.assign_arcs(sim, radius, crews)
+                        ring_version = planner.ring_version
+                    found = planner.close(sim, crew, claimed, radius)
+                    phase = "close"
+                    if found is None:
+                        found, phase = planner.choose(sim, crew, claimed), "attack"
                     task, info = found if found else ([], {})
                 else:
                     task, info = naive_task(sim, crew, claimed), {}
+                # Deconfliction: never send two crews to the same cell.
+                task = [c for c in task if not claimed[c]]
                 path = route(crew.position, task[0], roads, blocked,
-                             crew.kind.offroad_penalty) if task else None
+                             crew.road_speed_m_per_min / crew.offroad_speed_m_per_min,
+                             sim.terrain.elevation) if task else None
                 if path is not None:
                     crew.assign(path, task)
                     claimed |= mask(task)
                     if info:
                         row, col = task[0]
+                        verb = "close line" if phase == "close" else "anchor line"
                         text = (
-                            f"{crew.unit_id} ({crew.kind.name}) -> cell ({row}, {col}), risk "
-                            f"{info['risk']:.2f}, slope {info['slope']:.0f} deg, anchor: "
+                            f"{crew.unit_id} ({crew.kind.name}) {verb} -> cell ({row}, {col}), "
+                            f"risk {info['risk']:.2f}, slope {info['slope']:.0f} deg, anchor: "
                             f"{info['anchor']}, {info['wui']} WUI cells within 400 m"
                         )
                         decisions.append(Decision(
-                            step, crew.unit_id, crew.kind.name, (row, col), len(task),
+                            step, crew.unit_id, crew.kind.name, phase, (row, col), len(task),
                             info["risk"], info["slope"], info["anchor"], info["wui"], text))
             elif crew.state == "cutting" and (not crew.task or crew.load <= 0):
-                if crew.load <= 2 or contained is not None:
+                if contained is not None:
                     crew.send_home(route(crew.position, crew.base, roads, blocked,
-                                         crew.kind.offroad_penalty) or [])
+                                         crew.road_speed_m_per_min / crew.offroad_speed_m_per_min,
+                                         sim.terrain.elevation) or [])
+                elif crew.refill_min > 0:
+                    # Hub loop: fly or drive to the road hub, refill, then re-task.
+                    crew.send_home(route(crew.position, crew.hub, roads, blocked,
+                                         crew.road_speed_m_per_min / crew.offroad_speed_m_per_min,
+                                         sim.terrain.elevation) or [])
+                elif crew.load <= 0:
+                    crew.stage()
                 else:
-                    crew.task, crew.state = [], "idle"
+                    crew.task, crew.state = [], "idle"  # next order, same line
             advance(sim, crew, roads)
         sim.step()
         if on_step:
             on_step(sim)
+    held = -1.0
+    if planner is not None and radius is not None and planner.origin is not None:
+        ring = planner.ring(sim, radius)
+        blocked_ring = ring & (sim.line | sim.barrier | (sim.wet > 0))
+        held = float(blocked_ring.sum() / max(1, int(ring.sum())))
     return Result(
         burned_ha=sim.affected_ha(),
         contained_min=contained,
+        ring_held=held,
         crew_hours=sum(c.busy_steps for c in crews) / 6,
         cost=sum(c.busy_steps * c.kind.cost_per_hour for c in crews) / 6,
         distance_km=sum(c.distance_m for c in crews) / 1000,
         decisions=decisions,
+        travel_m=float(sum(c.distance_m for c in crews)),
+        line_m=100.0 * sum(c.line_cells for c in crews),
+        water_m=100.0 * sum(c.water_cells for c in crews),
+        refills=sum(c.refills for c in crews),
+        rotations=sum(c.rotations for c in crews),
+        units_used=sum(1 for c in crews if c.busy_steps),
+        priority_cells=int(priority.sum()),
+        priority_burned=int((priority & (sim.state != 0)).sum()),
     )

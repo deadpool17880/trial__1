@@ -52,13 +52,26 @@ def train(
 
 
 def predict(params: list[np.ndarray], x: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """(P within 30 min, P within 60 min) for each row."""
-    out = sigmoid(forward(params, x)[1])
+    """(P within 30 min, P within 60 min) for each row.
+
+    Inputs are clipped to a finite box, so an extreme wind or slope value can
+    saturate a probability but cannot produce a NaN or an Inf.
+    """
+    out = sigmoid(forward(params, np.clip(np.nan_to_num(np.asarray(x, dtype=float),
+                                                        nan=0.0, posinf=0.0, neginf=0.0),
+                                          -1e6, 1e6))[1])
     p30 = out[:, 0]
     return p30, p30 + (1 - p30) * out[:, 1]
 
 
 def load(path: Path = WEIGHTS) -> list[np.ndarray]:
-    """Read saved parameters."""
+    """Read saved parameters. No fallback model: a missing file is a hard error."""
+    if not Path(path).exists():
+        raise FileNotFoundError(
+            f"weights not found at {path}; run `make train` to rebuild them"
+        )
     with np.load(path) as data:
-        return [data[f"p{i}"] for i in range(6)]
+        params = [data[f"p{i}"] for i in range(6)]
+    if not all(np.isfinite(p).all() for p in params):
+        raise ValueError(f"weights at {path} contain non-finite values; retrain with `make train`")
+    return params
