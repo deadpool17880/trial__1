@@ -21,3 +21,6 @@ pythonpath = ["."]
 [tool.setuptools.package-data]
 "fireline.models" = ["weights.npz"]
 "fireline.ui" = ["index.html"]
+
+[tool.vercel]
+entrypoint = "fireline.api.server:Handler"
