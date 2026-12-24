@@ -27,7 +27,13 @@ CLASSES = ["animal_call", "chainsaw", "gunshot", "background"]
 def load_audio(path: str, sr: int = 22050) -> Tuple[np.ndarray, int]:
     if not LIBROSA_OK:
         raise RuntimeError("librosa not installed")
-    y, sr = librosa.load(path, sr=sr, mono=True)
+    # soundfile first: it never touches the audioread path that imports aifc.
+    import soundfile
+
+    y, native = soundfile.read(path, dtype="float32", always_2d=True)
+    y = y.mean(axis=1)
+    if native != sr:
+        y = librosa.resample(y, orig_sr=native, target_sr=sr)
     return y, sr
 
 
@@ -43,11 +49,27 @@ def features(y: np.ndarray, sr: int) -> np.ndarray:
     return np.concatenate([mfcc_mean, [spec_centroid, zcr, rms, rolloff]])
 
 
+def backend_error() -> Optional[str]:
+    """Why audio features cannot run here, or None.
+
+    librosa imports lazily, so ``import librosa`` can succeed while its first use
+    fails (for example on Python 3.13, which removed ``aifc``).
+    """
+    if not LIBROSA_OK:
+        return "librosa missing"
+    try:
+        features(np.zeros(2048, dtype=np.float32), 22050)
+    except ImportError as error:
+        return f"audio backend unavailable: {error}"
+    return None
+
+
 def classify_array(y: np.ndarray, sr: int = 22050, threshold: float = 0.5) -> Dict[str, Any]:
     """Heuristic classifier returning label + confidence + latency_ms."""
     t0 = time.perf_counter()
-    if not LIBROSA_OK:
-        return {"label": "unknown", "confidence": 0.0, "latency_ms": 0.0, "reason": "librosa missing"}
+    reason = backend_error()
+    if reason:
+        return {"label": "unknown", "confidence": 0.0, "latency_ms": 0.0, "reason": reason}
     f = features(y, sr)
     # Heuristic scoring based on spectral features (deterministic, no training).
     zcr = float(f[-3])

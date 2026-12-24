@@ -12,6 +12,15 @@
     "water": "absent: all False",
     "live_fuel": "assumed by land cover"
   },
+  "flags": {
+    "synthetic_data": true,
+    "no_geotiff_dem": true,
+    "no_crs": true,
+    "no_osm_roads": true,
+    "no_water_layer": true,
+    "shola_not_separated": true,
+    "coarse_weather": true
+  },
   "caveats": [
     "No native rasters or vectors: no GeoTIFF DEM, no ESA WorldCover raster, no OSM extract, no shapefile.",
     "Every layer is a 64 x 64 CSV grid of 100 m cells; the real landscape is finer than that.",
@@ -147,7 +156,7 @@
   "stamp": {
     "fireline": "0.2.0",
     "python": "3.12.3",
-    "numpy": "2.5.5",
-    "git_commit": "949c6a72c47c93d40f1a8ff693152c1c267d6f63"
+    "numpy": "2.5.4",
+    "git_commit": "unknown"
   }
 }

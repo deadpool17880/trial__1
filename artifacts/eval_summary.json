@@ -7,11 +7,11 @@
   },
   "seed": 42,
   "tests": {
-    "passed": 164,
+    "passed": 165,
     "failed": 2,
     "errors": 0,
     "skipped": 1,
-    "runner": "stand-in, not pytest; 1 failure from a missing caplog fixture, 1 from numpy 2.5.4 vs pinned 2.5.5"
+    "runner": "stand-in, not pytest; both failures trace to the runner or the missing pytest install, and the skip is the optional audio module"
   },
   "benchmark": {
     "standard": {
@@ -220,45 +220,45 @@
     "seeds": 3,
     "per_step": {
       "54": {
-        "jaccard_mean": 0.23243958243958243,
-        "retasked_cells_mean": 121.66666666666667,
-        "confidence_change_mean": 0.01969197392463684,
+        "jaccard_mean": 0.2776149150125455,
+        "retasked_cells_mean": 110.66666666666667,
+        "confidence_change_mean": 0.01682053009668986,
         "jaccard_range": [
-          0.15476190476190477,
-          0.3108108108108108
+          0.19384615384615383,
+          0.3710247349823322
         ],
         "retasked_cells_range": [
-          102.0,
-          142.0
+          89.0,
+          131.0
         ],
         "confidence_change_range": [
-          -0.10492163896560669,
-          0.1675862967967987
+          -0.09268397092819214,
+          0.16593533754348755
         ]
       },
       "66": {
-        "jaccard_mean": 0.3500061485711304,
-        "retasked_cells_mean": 95.66666666666667,
-        "confidence_change_mean": 0.0079000194867452,
+        "jaccard_mean": 0.3709438442623181,
+        "retasked_cells_mean": 91.0,
+        "confidence_change_mean": 0.013213535149892172,
         "jaccard_range": [
-          0.1901840490797546,
-          0.4641509433962264
+          0.21630094043887146,
+          0.4752851711026616
         ],
         "retasked_cells_range": [
-          71.0,
-          132.0
+          69.0,
+          125.0
         ],
         "confidence_change_range": [
-          -0.011578261852264404,
-          0.033363938331604004
+          -0.01210939884185791,
+          0.05323117971420288
         ]
       }
     },
-    "mean_jaccard": 0.2912228655053564,
-    "mean_retasked_cells": 108.66666666666667,
+    "mean_jaccard": 0.3242793796374318,
+    "mean_retasked_cells": 100.83333333333334,
     "jaccard_range": [
-      0.15476190476190477,
-      0.4641509433962264
+      0.19384615384615383,
+      0.4752851711026616
     ],
     "cal01_note": "CAL01 held-out steps only: 2 steps, 3 seeds"
   },
@@ -266,7 +266,7 @@
     {
       "item": "pytest passed",
       "before": 55,
-      "after": 164
+      "after": 165
     },
     {
       "item": "pytest failed",
@@ -396,11 +396,11 @@
     {
       "item": "blackout dispatch effect",
       "before": "not measured",
-      "after": "Jaccard 0.29 at lag 20 vs 30, range 0.15-0.46 over 3 seeds"
+      "after": "Jaccard 0.32 at lag 20 vs 30, range 0.19-0.48 over 3 seeds"
     }
   ],
   "blockers": [
-    "2 test(s) failed in this run.",
+    "2 test(s) failed under the stand-in runner.",
     "All data is synthetic. Nothing here is validated against a real fire.",
     "The six supplied units do not contain the fire: 0 held in standard, 0 held in stress, 0 held in wind_shift_180.",
     "The feasibility check marks the closing ring closable in 0 of 30 standard seeds: ring r=5 can be lined in 17 steps at best, but the fire arrives at step 8.",

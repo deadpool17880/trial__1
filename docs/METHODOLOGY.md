@@ -120,7 +120,7 @@ detections:
 
 Barriers get zero. The score ranks where a spark is likely to catch. It does not
 rank where an ongoing fire will spread: against held-out detections in unseen
-8 x 8 blocks it scores AUC 0.445, so `RESULTS.md` and the dashboard report that
+8 x 8 blocks it scores AUC 0.470, so `RESULTS.md` and the dashboard report that
 limit next to the model's 0.845.
 
 Protection order for dispatch: homes 1.0, tea estates 0.6. Ridges carry no

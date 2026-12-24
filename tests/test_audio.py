@@ -8,7 +8,10 @@ import soundfile as sf
 from pathlib import Path
 import tempfile
 
-from bonus.mission02.audio import classify_array, CLASSES
+from bonus.mission02.audio import backend_error, classify_array, CLASSES
+
+if backend_error():
+    pytest.skip(backend_error(), allow_module_level=True)
 
 
 def _tone(freq, dur=1.0, sr=22050, amp=0.3):

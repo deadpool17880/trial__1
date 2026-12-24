@@ -7,7 +7,7 @@ normalised to [0, 1] and combined with fixed weights that are documented here:
     fuel      0.20   fuel load gives the spark something to eat
     slope     0.15   steeper ground dries and preheats faster
     access    0.20   near a road or a settlement, where people start fires
-    prior     0.20   thermal detections seen before the cutoff, blurred 5 x 5
+    prior     0.20   thermal detections before the cutoff, as 375-1000 m footprints
 
 No weight is fitted, so the score cannot leak from the detections it is scored
 against. Barriers get zero. The score says where fire has been seen and where
@@ -25,10 +25,11 @@ from pathlib import Path
 
 import numpy as np
 
+from .footprint import footprint
 from .io.clean import cell_index, load_terrain
 from .io.layers import synthetic_priority, synthetic_roads
 from .meta import run_stamp
-from .models.features import box_mean, distance_to
+from .models.features import distance_to
 from .models.metrics import auc
 from .physics.config import GRID, SpreadConfig
 from .physics.spread import dead_moisture
@@ -166,7 +167,7 @@ def ignition_risk(
     model = _unit(model_risk(terrain, conditions, fit))
     reach = synthetic_roads() | (synthetic_priority() > 0)
     access = _unit(np.exp(-distance_to(reach, 12) / 5.0))
-    prior = _unit(box_mean(detection_counts(cutoff=cutoff, blocks=prior_blocks), 2))
+    prior = _unit(footprint(detection_counts(cutoff=cutoff, blocks=prior_blocks), terrain))
     layers = {"model": model, "access": access, "prior": prior}
     risk = sum(WEIGHTS[name] * layer for name, layer in layers.items())
     risk[terrain.barriers(config)] = 0.0
@@ -232,7 +233,7 @@ def main() -> None:
     result = report() | {"transition": fit_transition(), "method": {
         "model": "logistic fit on the supplied transition table, scenarios split",
         "access": "distance to a road or a priority cell",
-        "prior": "thermal detections blurred 5 x 5", "weights": WEIGHTS}} | {
+        "prior": "thermal detections as 375-1000 m footprints, weighted by fuel and slope", "weights": WEIGHTS}} | {
         "cells": top_cells(risk),
         "grid": np.rint(risk * 1000).astype(int).ravel().tolist(),
         "layers": {name: np.rint(layer * 1000).astype(int).ravel().tolist()

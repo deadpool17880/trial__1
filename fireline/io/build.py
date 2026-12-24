@@ -27,6 +27,19 @@ def caveats() -> list[str]:
     ]
 
 
+def missing_layers() -> dict[str, bool]:
+    """Machine-readable flags for what the supplied archive does not contain."""
+    return {
+        "synthetic_data": True,
+        "no_geotiff_dem": True,
+        "no_crs": True,
+        "no_osm_roads": True,
+        "no_water_layer": True,
+        "shola_not_separated": True,
+        "coarse_weather": True,
+    }
+
+
 def validate_supplied() -> dict:
     """Run the strict validators over the raw tables and return the audit counts."""
     truth = pd.read_csv(RAW / "calibration_truth.csv")
@@ -56,6 +69,7 @@ def main() -> None:
     audit = validate_supplied()
     result = {
         "layers": layers,
+        "flags": missing_layers(),
         "caveats": caveats(),
         "cleaning": reports,
         "raw_audit": audit,

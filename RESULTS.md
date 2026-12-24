@@ -85,7 +85,7 @@ Read it as a sensitivity sweep, not as a set of real regimes: a lower base rate 
 
 | model | Brier | Brier 95% CI | log loss | PR-AUC | WUI false alarm |
 | --- | --- | --- | --- | --- | --- |
-| ours | 0.0540 | 0.0500 to 0.0581 | 0.2202 | 0.197 | 0.000 |
+| ours | 0.0535 | 0.0496 to 0.0576 | 0.2168 | 0.209 | 0.000 |
 | ensemble_only | 0.0542 | 0.0503 to 0.0584 | 0.2223 | 0.187 | 0.000 |
 | no_sensor_ensemble | 0.0552 | 0.0508 to 0.0595 | 0.2095 | 0.117 | 0.000 |
 | extrapolation | 0.0573 | 0.0527 to 0.0617 | 0.2362 | 0.053 | 0.000 |
@@ -98,7 +98,7 @@ Read it as a sensitivity sweep, not as a set of real regimes: a lower base rate 
 
 | model | Brier | Brier 95% CI | log loss | PR-AUC | WUI false alarm |
 | --- | --- | --- | --- | --- | --- |
-| ours | 0.0889 | 0.0842 to 0.0936 | 0.3229 | 0.317 | 0.000 |
+| ours | 0.0876 | 0.0831 to 0.0923 | 0.3154 | 0.323 | 0.000 |
 | ensemble_only | 0.0904 | 0.0858 to 0.0951 | 0.3274 | 0.287 | 0.000 |
 | no_sensor_ensemble | 0.0894 | 0.0845 to 0.0946 | 0.2966 | 0.226 | 0.000 |
 | extrapolation | 0.0972 | 0.0920 to 0.1029 | 0.3516 | 0.091 | 0.000 |
@@ -111,7 +111,7 @@ Read it as a sensitivity sweep, not as a set of real regimes: a lower base rate 
 
 | model | Brier | Brier 95% CI | log loss | PR-AUC | WUI false alarm |
 | --- | --- | --- | --- | --- | --- |
-| ours | 0.0276 | 0.0267 to 0.0284 | 0.0990 | 0.320 | 0.001 |
+| ours | 0.0278 | 0.0269 to 0.0286 | 0.0994 | 0.317 | 0.004 |
 | ensemble_only | 0.0275 | 0.0267 to 0.0284 | 0.0991 | 0.319 | 0.000 |
 | no_sensor_ensemble | 0.0324 | 0.0313 to 0.0335 | 0.1290 | 0.116 | 0.000 |
 | extrapolation | 0.0339 | 0.0326 to 0.0351 | 0.1501 | 0.040 | 0.000 |
@@ -124,7 +124,7 @@ Read it as a sensitivity sweep, not as a set of real regimes: a lower base rate 
 
 | model | Brier | Brier 95% CI | log loss | PR-AUC | WUI false alarm |
 | --- | --- | --- | --- | --- | --- |
-| ours | 0.0446 | 0.0437 to 0.0456 | 0.1502 | 0.519 | 0.011 |
+| ours | 0.0449 | 0.0440 to 0.0459 | 0.1511 | 0.516 | 0.011 |
 | ensemble_only | 0.0443 | 0.0434 to 0.0453 | 0.1500 | 0.522 | 0.008 |
 | no_sensor_ensemble | 0.0593 | 0.0580 to 0.0606 | 0.2075 | 0.214 | 0.005 |
 | extrapolation | 0.0645 | 0.0630 to 0.0659 | 0.2494 | 0.073 | 0.000 |
@@ -137,13 +137,13 @@ Read it as a sensitivity sweep, not as a set of real regimes: a lower base rate 
 
 | horizon | model | Brier | log loss | PR-AUC |
 | --- | --- | --- | --- | --- |
-| 30min | ours | 0.0560 | 0.2163 | 0.160 |
+| 30min | ours | 0.0565 | 0.2144 | 0.164 |
 | 30min | ensemble_only | 0.0560 | 0.2176 | 0.150 |
 | 30min | no_sensor_ensemble | 0.0552 | 0.2095 | 0.122 |
 | 30min | extrapolation | 0.0572 | 0.2347 | 0.052 |
 | 30min | constant_rate | 0.0571 | 0.2339 | 0.060 |
 | 30min | persistence | 0.0600 | 0.4165 | 0.060 |
-| 60min | ours | 0.0879 | 0.2960 | 0.302 |
+| 60min | ours | 0.0880 | 0.2922 | 0.309 |
 | 60min | ensemble_only | 0.0882 | 0.2986 | 0.288 |
 | 60min | no_sensor_ensemble | 0.0899 | 0.2975 | 0.227 |
 | 60min | extrapolation | 0.0970 | 0.3496 | 0.088 |
@@ -156,13 +156,13 @@ Read it as a sensitivity sweep, not as a set of real regimes: a lower base rate 
 
 | horizon | model | Brier | log loss | PR-AUC |
 | --- | --- | --- | --- | --- |
-| 30min | ours | 0.0569 | 0.2361 | 0.120 |
+| 30min | ours | 0.0559 | 0.2297 | 0.137 |
 | 30min | ensemble_only | 0.0570 | 0.2380 | 0.118 |
 | 30min | no_sensor_ensemble | 0.0554 | 0.2114 | 0.120 |
 | 30min | extrapolation | 0.0572 | 0.2351 | 0.052 |
 | 30min | constant_rate | 0.0571 | 0.2339 | 0.060 |
 | 30min | persistence | 0.0600 | 0.4165 | 0.060 |
-| 60min | ours | 0.0961 | 0.3544 | 0.220 |
+| 60min | ours | 0.0933 | 0.3424 | 0.247 |
 | 60min | ensemble_only | 0.0981 | 0.3590 | 0.193 |
 | 60min | no_sensor_ensemble | 0.0901 | 0.3005 | 0.231 |
 | 60min | extrapolation | 0.0970 | 0.3493 | 0.089 |

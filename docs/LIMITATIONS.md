@@ -4,6 +4,18 @@ Short list. Every item is measured or is a known gap in the supplied data.
 
 ## Data
 
+Flags, also in `data/provenance.json` under `flags`:
+
+| flag | meaning |
+| --- | --- |
+| `synthetic_data` | every supplied layer is synthetic |
+| `no_geotiff_dem` | elevation is a 64 x 64 CSV grid, not a DEM raster |
+| `no_crs` | no projection; cells have no real-world location |
+| `no_osm_roads` | roads are made up by us |
+| `no_water_layer` | no water is modelled |
+| `shola_not_separated` | Shola and other forest share one class |
+| `coarse_weather` | weather is far coarser than the terrain grid |
+
 - All supplied layers are synthetic. No result here is validated against a real
   fire.
 - There is no water layer, no projection (CRS) and no source raster to re-derive
@@ -14,6 +26,11 @@ Short list. Every item is measured or is a known gap in the supplied data.
   cannot separate them.
 - Roads and homes (WUI) were added by us. The supplied data has neither.
 - Crew types, speeds outside the sheet, and refill behaviour are assumptions.
+
+- The ignition prior and one blackout feature spread detections over 375-1000 m
+  footprints. The particle filter, the distance feature and the baselines still use
+  the exact cell. Packets carry no pixel size, so all sources are treated alike.
+- The ignition prior counts every thermal packet, hot or not.
 
 ## Simulation
 
@@ -46,7 +63,7 @@ Short list. Every item is measured or is a known gap in the supplied data.
 
 - The ignition index is a screening tool. Its model part scores AUC 0.845 on
   held-out scenarios of the supplied transition table, but on held-out fire
-  detections the combined index scores AUC 0.445. It ranks sparks, not spread.
+  detections the combined index scores AUC 0.470. It ranks sparks, not spread.
 - Tea estates and ridges are assumed blocks; the supplied data has no crop or
   building layer. Homes are also assumed.
 - Protecting tea estates costs burned area: the stress case rose from 891 to

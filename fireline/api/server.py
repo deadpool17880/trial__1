@@ -44,12 +44,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
         url = urlparse(self.path)
         status, kind = 200, "application/json"
-        if url.path in ("/", "", "/index.html"):
+        if url.path == "/":
             body, kind = PAGE.read_bytes(), "text/html; charset=utf-8"
-        elif url.path == "/favicon.ico":
-            self.send_response(204)
-            self.end_headers()
-            return
         else:
             try:
                 body = json.dumps(route(url.path, dict(parse_qsl(url.query)))).encode()
@@ -57,7 +53,6 @@ class Handler(BaseHTTPRequestHandler):
                 status, body = 400, json.dumps({"error": str(error)}).encode()
         self.send_response(status)
         self.send_header("Content-Type", kind)
-        self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
 

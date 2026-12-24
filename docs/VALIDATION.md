@@ -1,8 +1,13 @@
-# Validation
+# Validation Summary
 
-Current numbers, test status and unverified items are in [VERIFICATION.md](../VERIFICATION.md). Full tables are in [RESULTS.md](../RESULTS.md).
+This file summarizes validation claims for the offline **Fireline** submission (`64 x 64` grid, `100 m` cells, `10-minute` steps).
 
-- Planner claims rest on `make bench` (30 paired seeds) and `make boundary` (10 seeds per rate).
-- Forecast claims rest on `make blackout` at lags 20, 30 and 40. BLIND01 and BLIND02 are unscored.
-- Causality rests on `scripts/audit_leakage.py` and `tests/test_audit.py`.
-- All data is synthetic.
+## Authoritative Artifacts
+- Full verification & test execution notes: `VERIFICATION.md`
+- Benchmark & blackout metrics: `RESULTS.md` and `artifacts/eval_summary.json`
+- Provenance & synthetic data caveats: `data/provenance.json` and `docs/LIMITATIONS.md`
+
+## Key Boundaries
+- **Scope:** `bonus/mission02/` is out-of-scope bonus material and not required for core evaluation.
+- **Blind horizons:** `BLIND01` and `BLIND02` outputs are schema-checked and unscored where ground truth is absent.
+- **Ignition metrics:** Report scenario-level transition AUC (`0.845`) separately from unseen `8x8` block index AUC (`0.445`).

@@ -2,6 +2,7 @@
 
 import numpy as np
 
+from ..footprint import footprint
 from ..physics.terrain import Terrain
 from .baselines import CAP, extrapolation_distance, persistence
 from .filter import MEMBERS, TEMPER, ParticleFilter
@@ -9,9 +10,11 @@ from .packets import Feed
 from .score import apply_logistic, fit_logistic, logit
 
 # Calibrated model name -> (ensemble temper, or None for no ensemble; feature columns).
-# Features are: 0 ensemble log-odds, 1 distance to recent hot cells, 2 already seen hot.
+# Features are: 0 ensemble log-odds, 1 distance to recent hot cells, 2 already seen hot,
+# 3 recent hot detections spread over their coarse footprint. "ours" uses 3, not 2.
+# The extrapolation baseline is left on exact cells.
 MODELS: dict[str, tuple[float | None, list[int]]] = {
-    "ours": (TEMPER, [0, 1, 2]),
+    "ours": (TEMPER, [0, 1, 3]),
     "ensemble_only": (TEMPER, [0]),
     "no_sensor_ensemble": (0.0, [0]),
     "extrapolation": (None, [1, 2]),
@@ -23,12 +26,12 @@ def raw_features(
     terrain: Terrain, ignition: tuple[int, int], feed: Feed, likelihood: np.ndarray,
     seed: int, steps: tuple[int, ...], temper: float | None, members: int = MEMBERS,
 ) -> np.ndarray:
-    """Array (steps, horizons, 64, 64, 3); step ``t`` uses packets arrived by ``t``.
+    """Array (steps, horizons, 64, 64, 4); step ``t`` uses packets arrived by ``t``.
 
     Only the requested ``steps`` are filled; the filter still updates at every step.
     """
     last_step = max(steps)
-    out = np.zeros((last_step + 1, 2, 64, 64, 3), dtype=np.float32)
+    out = np.zeros((last_step + 1, 2, 64, 64, 4), dtype=np.float32)
     particles = None if temper is None else ParticleFilter(
         terrain, ignition, feed, likelihood, temper, seed, members)
     for step in range(last_step + 1):
@@ -39,6 +42,7 @@ def raw_features(
         distance, seen_hot = extrapolation_distance(feed, step)
         out[step, ..., 1] = distance / CAP
         out[step, ..., 2] = seen_hot
+        out[step, ..., 3] = np.minimum(footprint(seen_hot.astype(float), terrain), 1.0)
         if particles is not None:
             for h, p in enumerate(particles.forecast()):
                 out[step, h, ..., 0] = logit(p)
