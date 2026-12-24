@@ -194,9 +194,17 @@ def report(seed: int = 42, cutoff: int = 42) -> dict:
     p = risk[open_cells]
     cut = np.quantile(p, 0.9)
     return {
+        "task": "spark_ranking",
+        "scope": "ranks where a spark is likely to catch; not a spread forecast",
+        "scoring_note": (
+            "0.845 is the scenario-level transition model AUC (fit_transition); "
+            "0.445 is this held-out 8x8 block index AUC. They are separate metrics."
+        ),
         "held_out_cells": int(len(held)),
         "held_out_detections": int((later[held[:, 0], held[:, 1]]).sum()),
         "auc": float(auc(y, p)),
+        "block_index_auc": float(auc(y, p)),
+        "scenario_level_auc": None,
         "top10_capture": float((p[y] >= cut).sum() / max(1, int(y.sum()))),
         "top10_share": 0.10,
         "weights": WEIGHTS,
@@ -225,6 +233,8 @@ def main() -> None:
         "layers": {name: np.rint(layer * 1000).astype(int).ravel().tolist()
                    for name, layer in layers.items()},
     }
+    result["scenario_level_auc"] = result["transition"]["auc"]
+    result["block_index_auc"] = result["auc"]
     (DATA / "ignition_risk.json").write_text(json.dumps(result, indent=2))
     print(f"held-out detections {result['held_out_cells']} cells, "
           f"AUC {result['auc']:.3f}, top-10% capture {result['top10_capture']:.3f}")

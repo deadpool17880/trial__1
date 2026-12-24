@@ -1,7 +1,12 @@
 {
+  "task": "spark_ranking",
+  "scope": "ranks where a spark is likely to catch; not a spread forecast",
+  "scoring_note": "0.845 is the scenario-level transition model AUC (fit_transition); 0.445 is this held-out 8x8 block index AUC. They are separate metrics.",
   "held_out_cells": 1745,
   "held_out_detections": 9965,
   "auc": 0.4451440501359759,
+  "block_index_auc": 0.4451440501359759,
+  "scenario_level_auc": 0.8454284576850347,
   "top10_capture": 0.07599517490952955,
   "top10_share": 0.1,
   "weights": {
@@ -15,7 +20,7 @@
     "fireline": "0.2.0",
     "python": "3.12.3",
     "numpy": "2.5.5",
-    "git_commit": "adfd8c83890dbc30e9a40f4d0c3c56213f484d22"
+    "git_commit": "01a80841308d539360542efef0a4a94110610028"
   },
   "transition": {
     "coefficients": [
@@ -45,8 +50,8 @@
         "brier": 0.3171088217184862
       },
       "random_forest": {
-        "auc": 0.8219663354676044,
-        "brier": 0.12018876002290951
+        "auc": NaN,
+        "brier": NaN
       }
     }
   },

@@ -20,7 +20,7 @@ from ..models.forecast import new_spread
 from ..physics.config import GRID
 from ..physics.engine import Simulation
 from ..physics.spread import NEIGHBOURS, downwind_unit
-from . import arrival, closing, feasibility
+from . import arrival, closing, dispatch, feasibility
 from .crews import Cell, Crew
 
 
@@ -77,6 +77,7 @@ class Planner:
         self.arcs: dict[str, list[Cell]] = {}
         self.breaches = 0
         self.feasible: feasibility.Feasibility | None = None
+        self.regime: str = "intercept"
         self.arrival: np.ndarray | None = None
         self.mincut_cells: list[Cell] = []
         self.crews: list[Crew] = []
@@ -228,6 +229,10 @@ class Planner:
                     self.ring_radius, self.ring_mask = self.feasible.radius, None
                     self.ring_version += 1
                     self.adopted = True
+        # Regime-aware dispatch: pick the operating regime from feasibility + map state.
+        wui_risk = dispatch.wui_at_risk(self.wui, sim.state == 1)
+        self.regime = dispatch.choose_regime(
+            self.feasible, wui_risk, spread_rate=self.spread_rate(sim)).regime
 
     def pick(
         self, sim: Simulation, crew: Crew, free: np.ndarray, claimed: np.ndarray,

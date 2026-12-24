@@ -14,8 +14,8 @@ from typing import Any, Dict, List, Optional
 
 import urllib.request
 
-DEFAULT_DIR = Path(__file__).resolve().parents[1] / "data" / "weights"
-MANIFEST = Path(__file__).resolve().parents[1] / "mission02" / "weights_manifest.json"
+DEFAULT_DIR = Path(__file__).resolve().parents[2] / "data" / "weights"
+MANIFEST = Path(__file__).resolve().parents[2] / "bonus" / "mission02" / "weights_manifest.json"
 
 
 def load_manifest(path: Optional[Path] = None) -> List[Dict[str, Any]]:

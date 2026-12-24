@@ -4,7 +4,7 @@ BIN = .venv/bin
 
 LAG ?= 20
 
-.PHONY: setup data train bench boundary risk run test check blackout band results eval
+.PHONY: setup data train bench boundary risk run test check audit blackout band results eval
 
 setup:
 	$(PY) -m venv .venv
@@ -35,9 +35,12 @@ run:
 test:
 	$(BIN)/python -m pytest -q
 
-check: test
+check: test audit
 	$(BIN)/python -m fireline --steps 2
 	$(BIN)/python -m fireline.api.server --help
+
+audit:
+	$(PY) scripts/audit_leakage.py
 
 blackout:
 	$(BIN)/python -m fireline.blackout.run --seed $(SEED) --lag-min $(LAG)

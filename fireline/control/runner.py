@@ -10,6 +10,7 @@ from ..models.net import load
 from ..physics.config import BENCH_STEPS
 from ..physics.engine import Simulation
 from .crews import Cell, Crew, load_crews
+from .dispatch import arc_span_for
 from .planner import Decision, Planner
 from .routing import route
 
@@ -165,19 +166,34 @@ def run(
                     if radius is None:
                         radius = (planner.plan_ring(sim, crews, steps) if use_feasibility
                                   else planner.suggest_radius(sim, crews))
+                    # Regime-aware dispatch: set arc span from the chosen regime.
+                    planner.arc_span_deg = arc_span_for(planner.regime)
                     if planner.arc_key != arc_key:
                         planner.assign_arcs(sim, radius, crews)
                         arc_key = planner.arc_key
+                    # Ordered list of phases to try, chosen by regime.
+                    effective_regime = "containment" if planner_mode == "ring" else planner.regime
+                    if effective_regime == "containment":
+                        order = [("close", "close"), ("choose", "attack")]
+                    elif planner.regime == "intercept":
+                        order = [("intercept", "intercept"), ("close", "close"), ("choose", "attack")]
+                    elif planner.regime == "wui_triage":
+                        order = [("choose", "attack"), ("close", "close"), ("intercept", "intercept")]
+                    else:  # flank
+                        order = [("close", "close"), ("intercept", "intercept"), ("choose", "attack")]
                     found, phase = None, "close"
-                    if planner_mode == "auto" and planner.feasible is not None \
-                            and not planner.feasible.feasible:
-                        # A ring the crews cannot close is not worth driving to:
-                        # cut where the forecast fire arrives after the crew can.
-                        found, phase = planner.intercept(sim, crew, claimed), "intercept"
-                    if found is None:
-                        found, phase = planner.close(sim, crew, claimed, radius), "close"
-                    if found is None:
-                        found, phase = planner.choose(sim, crew, claimed), "attack"
+                    for method, ph in order:
+                        if found is not None:
+                            break
+                        fn = getattr(planner, method, None)
+                        if fn is None:
+                            continue
+                        if method == "close":
+                            found, phase = fn(sim, crew, claimed, radius), ph
+                        elif method == "intercept":
+                            found, phase = fn(sim, crew, claimed), ph
+                        else:
+                            found, phase = fn(sim, crew, claimed), ph
                     task, info = found if found else ([], {})
                 else:
                     task, info = naive_task(sim, crew, claimed), {}

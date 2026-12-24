@@ -29,4 +29,4 @@
 - `PYTHONPATH=. pytest -q` (expect 148+ passed)
 - `PYTHONPATH=. python scripts/firms_ingest.py` (source=fixture)
 - `PYTHONPATH=. python scripts/ca_crosscheck.py`
-- `PYTHONPATH=. python -m mission02.weights` (if added)
+- `PYTHONPATH=. python -m bonus.mission02.weights` (if added)

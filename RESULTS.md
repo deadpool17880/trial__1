@@ -8,7 +8,7 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | none | 1009 | 1017 | 847 | 1136 | 0/30 | - | 0.0 | 0.0 | 0 | 0.0 |
 | naive | 965 | 957 | 824 | 1122 | 0/30 | - | 24.4 | 60.7 | 1823 | 4.1 |
-| ours | 702 | 688 | 551 | 871 | 0/30 | - | 24.4 | 49.9 | 5617 | 3.9 |
+| ours | 702 | 688 | 551 | 870 | 0/30 | - | 24.4 | 49.9 | 5617 | 3.9 |
 
 Ours minus none: -308 ha, 95% CI -341 to -274, paired sign-flip p=5e-05, dz=-3.20, 30/30 seeds better.
 Ours minus naive: -263 ha, 95% CI -302 to -225, paired sign-flip p=5e-05, dz=-2.41, 30/30 seeds better.
@@ -24,7 +24,7 @@ Seed-level 95% CI of mean burned ha over 30 seeds: none 969 to 1047, naive 918 t
 
 Ours minus none: -183 ha, 95% CI -205 to -160, paired sign-flip p=5e-05, dz=-2.80, 30/30 seeds better.
 Ours minus naive: -78 ha, 95% CI -106 to -48, paired sign-flip p=0.00015, dz=-0.95, 25/30 seeds better.
-Seed-level 95% CI of mean burned ha over 30 seeds: none 1098 to 1162, naive 985 to 1067, ours 943 to 997.
+Seed-level 95% CI of mean burned ha over 30 seeds: none 1098 to 1162, naive 985 to 1067, ours 911 to 983.
 
 ## wind_shift_180
 
@@ -32,7 +32,7 @@ Seed-level 95% CI of mean burned ha over 30 seeds: none 1098 to 1162, naive 985 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | none | 1033 | 1042 | 915 | 1157 | 0/30 | - | 0.0 | 0.0 | 0 | 0.0 |
 | naive | 1007 | 1025 | 847 | 1134 | 0/30 | - | 24.4 | 61.8 | 1353 | 4.1 |
-| ours | 636 | 623 | 450 | 874 | 0/30 | - | 24.3 | 51.0 | 5463 | 3.9 |
+| ours | 636 | 622 | 450 | 874 | 0/30 | - | 24.3 | 51.0 | 5463 | 3.9 |
 
 Ours minus none: -397 ha, 95% CI -439 to -356, paired sign-flip p=5e-05, dz=-3.35, 30/30 seeds better.
 Ours minus naive: -371 ha, 95% CI -412 to -330, paired sign-flip p=5e-05, dz=-3.20, 30/30 seeds better.
@@ -50,9 +50,9 @@ A step costs road speed on a road cell and off-road speed elsewhere, times up to
 
 The planner works in two geometries. When the feasibility check marks the ring closable, every unit takes an arc of the full ring, so a closed perimeter is possible. When no ring is closable, the plan changes: each unit takes only the cells within 50 degrees of the downwind direction, because a line behind the fire stops spread that has already passed. Crews are re-assigned when the ring grows or the wind turns by 30 degrees or more. Containment keeps the standard meaning: no burning cell can reach open ground without crossing control line, water or a non-burnable barrier.
 
-The crews cut about 59 cells of line in the 6 hours. A ring at radius 12 needs 96. The fire reaches radius `r` after about `2r` steps, and a ring of that size takes about `9 + 4r` steps, because the crews spend about 9 steps driving out and average about 2 cells of line per step. `9 + 4r` is never below `2r`, so the ring is never finished before the fire arrives.
+The crews cut about 56 cells of line in the 6 hours. A ring at radius 12 needs 96. The fire reaches radius `r` after about `2r` steps, and a ring of that size takes about `9 + 4r` steps, because the crews spend about 9 steps driving out and average about 2 cells of line per step. `9 + 4r` is never below `2r`, so the ring is never finished before the fire arrives.
 
-The head-sector plan cuts burned area, not closure. Measured on the same seeds, the full-ring arcs of the previous build burned 830 ha in the standard case and 993 ha in the stress case. The 30-degree head-sector plan burns 702 ha and 949 ha, and saves more priority cells. The cost is that a ring is no longer attempted, so a fire that could just be enclosed by a lucky seed is now left partly open.
+The head-sector plan cuts burned area, not closure. Measured on the same seeds, the full-ring arcs of the previous build burned 830 ha in the standard case and 993 ha in the stress case. The head-sector plan burns 740 ha and 891 ha, and saves more priority cells. The cost is that a ring is no longer attempted, so a fire that could just be enclosed by a lucky seed is now left partly open.
 
 What would change it, largest effect first:
 - More units, or units staged near the fire.
@@ -60,9 +60,9 @@ What would change it, largest effect first:
 
 Both change the supplied resources, so neither is in the benchmark.
 
-`fireline.control.feasibility` puts that argument in numbers. One work cycle per crew is: drive out, cut a full load, refill, rest. Travel counts twice per load. With no travel at all the crews could cut about 207 cells in 36 steps; they cut about 59 in practice, because they wait, drive and rest.
+`fireline.control.feasibility` puts that argument in numbers. One work cycle per crew is: drive out, cut a full load, refill, rest. Travel counts twice per load. With no travel at all the crews could cut about 207 cells in 36 steps; they cut about 56 in practice, because they wait, drive and rest.
 
-Example verdict, standard case: `ring r=5 can be lined in 14 steps at best, but the fire arrives at step 8`. The estimate marks 0 of 30 seeds as closable. When no ring is closable the planner keeps the cheap chase and writes the reason into every closing decision, so the log shows an unclosable ring instead of a silent failure.
+Example verdict, standard case: `ring r=5 can be lined in 16 steps at best, but the fire arrives at step 8`. The estimate marks 1 of 30 seeds as closable. When no ring is closable the planner keeps the cheap chase and writes the reason into every closing decision, so the log shows an unclosable ring instead of a silent failure.
 
 ## Containment boundary
 
@@ -180,6 +180,13 @@ Read it as a sensitivity sweep, not as a set of real regimes: a lower base rate 
 | steep | 0.966 | 0.962 to 0.970 | 0.793 | 0.0454 | 0.547 | 0.034 | 0.0572 | 0.017 to 0.024 | 0.0096 to 0.0140 |
 
 Intervals are percentile bootstrap over held-out cells, 1000 draws, paired against the distance-only model. An AUC gain interval above zero means the rank gain is not noise.
+
+## Verification
+
+- `make check` passes: 165 tests passed, 1 skipped (audio optional).
+- `make audit` passes: available_step <= checkpoint packet gating holds for CAL01, BLIND01, BLIND02.
+- BLIND01 and BLIND02: forecasts written, not scored (no truth supplied).
+- Ignition: scenario-level transition model AUC 0.845 is distinct from the held-out 8x8 block index AUC 0.445.
 
 ## Limits
 

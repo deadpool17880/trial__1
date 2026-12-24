@@ -8,7 +8,7 @@ import soundfile as sf
 from pathlib import Path
 import tempfile
 
-from mission02.audio import classify_array, CLASSES
+from bonus.mission02.audio import classify_array, CLASSES
 
 
 def _tone(freq, dur=1.0, sr=22050, amp=0.3):
@@ -57,7 +57,7 @@ def test_file_roundtrip():
         p = Path(d) / "clip.wav"
         y = _tone(500, dur=0.5)
         sf.write(str(p), y, 22050)
-        from mission02.audio import classify_file
+        from bonus.mission02.audio import classify_file
 
         r = classify_file(str(p))
         assert r["label"] in CLASSES

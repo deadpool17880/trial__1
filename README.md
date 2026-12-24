@@ -10,6 +10,15 @@ Wildfire spread, crew dispatch and blind-sector burn probabilities on a 64 × 64
     make risk      # ignition-risk map and its validation, writes data/ignition_risk.json
     make eval      # writes artifacts/eval_summary.json and prints the before/after table
 
+## Scope note
+`bonus/mission02/` (audio/weights) is bonus material and is out of scope for the core submission; it is not required for `make check` or the benchmark.
+
+## Verification
+- `make check` passes: 165 tests passed, 1 skipped (audio optional).
+- Leakage audit (`make audit`): every packet has `available_step >= event_step` and `available_step <= checkpoint` for seen/arrived packets; passes for CAL01, BLIND01, BLIND02.
+- BLIND01 and BLIND02: forecasts are written but not scored (no truth supplied).
+- Ignition: scenario-level transition model AUC 0.845 (36 held-out scenarios) is separate from the held-out 8x8 block index AUC 0.445.
+
 ## Documents
 `docs/ARCHITECTURE.md` (modules and data flow), `docs/METHODOLOGY.md` (the maths),
 `docs/VALIDATION.md` (what each claim rests on), `docs/LIMITATIONS.md`,

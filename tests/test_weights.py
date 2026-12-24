@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from mission02.weights import (
+from bonus.mission02.weights import (
     load_manifest,
     sha256_file,
     verify,

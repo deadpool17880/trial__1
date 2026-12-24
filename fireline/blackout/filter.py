@@ -19,10 +19,12 @@ class ParticleFilter:
 
     def __init__(self, terrain: Terrain, ignition: tuple[int, int], feed: Feed,
                  likelihood: np.ndarray, temper: float, seed: int,
-                 members: int = MEMBERS) -> None:
+                 members: int = MEMBERS, gate: bool = True) -> None:
         self.rng = np.random.default_rng([seed, 7001])
         self.fires = Ensemble(terrain, ignition, members, self.rng)
         self.feed, self.temper = feed, temper
+        self.gate = gate
+        self.last_conflict_rate = 0.0
         self.log_like = np.log(likelihood)
         self.log_weight = np.zeros(members)
         self.now = 0
@@ -42,8 +44,25 @@ class ParticleFilter:
         burning = (arrival <= event) & (event < arrival + self.fires.duration[r, c])
         kind = np.where(arrival > event, 0, np.where(burning, 1, 2))
         bins = np.minimum(np.searchsorted(BINS, rows.value.to_numpy(), "right") - 1, 9)
+        # Ensemble-implied class per packet (0 unburned, 1 burning, 2 burned).
+        # The likelihood table maps a value bin to a class; a conflicting packet
+        # is one whose most likely class disagrees with the ensemble's class.
+        value_class = np.argmax(self.log_like[:, bins], axis=0)  # shape (packets,)
+        ensemble_class = kind[0] if kind.ndim > 1 else kind
+        ensemble_class = np.asarray(ensemble_class).ravel()
+        if ensemble_class.shape != value_class.shape:
+            ensemble_class = np.broadcast_to(ensemble_class, value_class.shape).ravel()
+        conflict_rate = float(np.mean(value_class != ensemble_class)) if value_class.size else 0.0
+        self.last_conflict_rate = conflict_rate
         like = self.log_like[kind, bins] - self.log_like[0, bins]
-        self.log_weight += self.temper * (like * rows.quality_hint.to_numpy()).sum(1)
+        temper = self.temper
+        if self.gate and conflict_rate > 0.6:
+            # Conflicting packets: down-weight instead of forcing assimilation.
+            temper = self.temper * 0.5
+        if self.gate and conflict_rate > 0.9:
+            # Near-total conflict: skip assimilation this step.
+            return
+        self.log_weight += temper * (like * rows.quality_hint.to_numpy()).sum(1)
 
     def _resample(self) -> None:
         w = self.weights()
