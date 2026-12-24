@@ -11,7 +11,7 @@ cover 72 steps (12 hours), which matches the supplied checkpoints.
 | `fireline/io` | Read, validate and clean the supplied CSVs. `schemas.py` holds the contract, `clean.py` the repairs and the finiteness guard, `bulid.py` the provenance audit, `layers.py` the synthetic roads and homes, `calibrate.py` the CAL01 fit and held-out steps. |
 | `fireline/physics` | `config.py` constants, `terrain.py` layers and barriers, `weather.py` shift schedule, `spread.py` probability factors, `spotting.py` embers, `engine.py` the cellular automaton. |
 | `fireline/models` | `features.py` per-cell features, `net.py` the two-head MLP, `train.py` training and held-out scoring, `forecast.py` grid inference, `regimes.py` scenario generators, `metrics.py` scores and bootstrap intervals. |
-| `fireline/control` | `crews.py` units and state machine, `routing.py` A*, `planner.py` dispatch, `closing.py` front geometry, `feasibility.py` ring verdict, `arrival.py` predicted arrival time, `runner.py` the episode loop. |
+| `fireline/control` | `crews.py` units and state machine, `routing.py` A*, `planner.py` dispatch, `closing.py` front geometry, `feasibility.py` ring verdict, `arrival.py` predicted arrival time, `mincut.py` optimal firebreak placement, `runner.py` the episode loop. |
 | `fireline/blackout` | `packets.py` delayed feeds, `ensemble.py` vectorised fires, `filter.py` particle filter, `predict.py` calibration, `baselines.py` reference models, `score.py` metrics, `simworld.py` synthetic sectors, `run.py` the report, `band.py` seed range, `dispatch.py` target picks. |
 | `fireline/api` | `server.py` routes, `data.py` payloads. |
 | `fireline/ui` | One HTML page, no build step. |

@@ -1,5 +1,8 @@
 """Offline audio classification smoke tests (synthetic clips)."""
 
+import pytest
+pytest.importorskip("soundfile")
+
 import numpy as np
 import soundfile as sf
 from pathlib import Path

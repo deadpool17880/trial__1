@@ -68,6 +68,29 @@ def fit_transition(seed: int = 42) -> dict:
     train = np.array([g in train_ids for g in groups])
     beta = fit_logistic(x[train], y[train])
     p = apply_logistic(beta, x[~train])
+    # Honest baselines: distance-only and, when available, a random forest on
+    # the same split. scikit-learn is optional; the project's core dependencies
+    # are numpy and pandas only.
+    rf_available = True
+    try:
+        from sklearn.ensemble import RandomForestClassifier
+    except ImportError:  # pragma: no cover - optional dependency
+        rf_available = False
+    distance_only = (x[~train, 4] * -1.0)
+    distance_only = 1.0 / (1.0 + np.exp(distance_only))
+    if rf_available:
+        rf = RandomForestClassifier(n_estimators=200, random_state=seed, n_jobs=1)
+        rf.fit(x[train], y[train])
+        rf_p = rf.predict_proba(x[~train])[:, 1]
+        rf_metrics = {"auc": float(auc(y[~train], rf_p)),
+                      "brier": float(np.mean((rf_p - y[~train]) ** 2))}
+    else:
+        rf_metrics = {"auc": float("nan"), "brier": float("nan")}
+    baselines = {
+        "distance_only": {"auc": float(auc(y[~train], distance_only)),
+                          "brier": float(np.mean((distance_only - y[~train]) ** 2))},
+        "random_forest": rf_metrics,
+    }
     return {
         "coefficients": [float(b) for b in beta],
         "columns": ["fuel_density", "moisture", "slope_deg",
@@ -78,6 +101,7 @@ def fit_transition(seed: int = 42) -> dict:
         "auc": float(auc(y[~train], p)),
         "brier": float(np.mean((p - y[~train]) ** 2)),
         "base_rate": float(y[~train].mean()),
+        "baselines": baselines,
     }
 
 

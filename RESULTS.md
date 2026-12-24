@@ -8,11 +8,11 @@
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | none | 1009 | 1017 | 847 | 1136 | 0/30 | - | 0.0 | 0.0 | 0 | 0.0 |
 | naive | 965 | 957 | 824 | 1122 | 0/30 | - | 24.4 | 60.7 | 1823 | 4.1 |
-| ours | 740 | 738 | 615 | 859 | 0/30 | - | 24.4 | 49.3 | 5937 | 3.8 |
+| ours | 702 | 688 | 551 | 871 | 0/30 | - | 24.4 | 49.9 | 5617 | 3.9 |
 
-Ours minus none: -270 ha, 95% CI -294 to -244, paired sign-flip p=5e-05, dz=-3.87, 30/30 seeds better.
-Ours minus naive: -226 ha, 95% CI -254 to -197, paired sign-flip p=5e-05, dz=-2.81, 30/30 seeds better.
-Seed-level 95% CI of mean burned ha over 30 seeds: none 969 to 1047, naive 918 to 1008, ours 704 to 775.
+Ours minus none: -308 ha, 95% CI -341 to -274, paired sign-flip p=5e-05, dz=-3.20, 30/30 seeds better.
+Ours minus naive: -263 ha, 95% CI -302 to -225, paired sign-flip p=5e-05, dz=-2.41, 30/30 seeds better.
+Seed-level 95% CI of mean burned ha over 30 seeds: none 969 to 1047, naive 918 to 1008, ours 662 to 741.
 
 ## stress
 
@@ -20,10 +20,10 @@ Seed-level 95% CI of mean burned ha over 30 seeds: none 969 to 1047, naive 918 t
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | none | 1132 | 1142 | 1023 | 1244 | 0/30 | - | 0.0 | 0.0 | 0 | 0.0 |
 | naive | 1027 | 1016 | 905 | 1185 | 0/30 | - | 24.2 | 57.3 | 2590 | 4.1 |
-| ours | 972 | 975 | 896 | 1038 | 0/30 | - | 24.3 | 48.4 | 6160 | 4.0 |
+| ours | 949 | 970 | 835 | 1079 | 0/30 | - | 24.2 | 47.7 | 6100 | 4.1 |
 
-Ours minus none: -160 ha, 95% CI -180 to -139, paired sign-flip p=5e-05, dz=-2.72, 30/30 seeds better.
-Ours minus naive: -55 ha, 95% CI -84 to -26, paired sign-flip p=0.001, dz=-0.68, 23/30 seeds better.
+Ours minus none: -183 ha, 95% CI -205 to -160, paired sign-flip p=5e-05, dz=-2.80, 30/30 seeds better.
+Ours minus naive: -78 ha, 95% CI -106 to -48, paired sign-flip p=0.00015, dz=-0.95, 25/30 seeds better.
 Seed-level 95% CI of mean burned ha over 30 seeds: none 1098 to 1162, naive 985 to 1067, ours 943 to 997.
 
 ## wind_shift_180
@@ -32,17 +32,17 @@ Seed-level 95% CI of mean burned ha over 30 seeds: none 1098 to 1162, naive 985 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | none | 1033 | 1042 | 915 | 1157 | 0/30 | - | 0.0 | 0.0 | 0 | 0.0 |
 | naive | 1007 | 1025 | 847 | 1134 | 0/30 | - | 24.4 | 61.8 | 1353 | 4.1 |
-| ours | 738 | 725 | 582 | 935 | 0/30 | - | 24.3 | 49.6 | 5887 | 4.0 |
+| ours | 636 | 623 | 450 | 874 | 0/30 | - | 24.3 | 51.0 | 5463 | 3.9 |
 
-Ours minus none: -296 ha, 95% CI -329 to -262, paired sign-flip p=5e-05, dz=-3.11, 30/30 seeds better.
-Ours minus naive: -269 ha, 95% CI -304 to -235, paired sign-flip p=5e-05, dz=-2.74, 30/30 seeds better.
-Seed-level 95% CI of mean burned ha over 30 seeds: none 996 to 1068, naive 965 to 1044, ours 688 to 787.
+Ours minus none: -397 ha, 95% CI -439 to -356, paired sign-flip p=5e-05, dz=-3.35, 30/30 seeds better.
+Ours minus naive: -371 ha, 95% CI -412 to -330, paired sign-flip p=5e-05, dz=-3.20, 30/30 seeds better.
+Seed-level 95% CI of mean burned ha over 30 seeds: none 996 to 1068, naive 965 to 1044, ours 577 to 693.
 
 ## Resources and travel
 
 `data/raw/core_reference/resources.csv` is the only source for crew type, base, hub, road and off-road speed, capacity, cooldown and refill time. `fireline.control.crews.validate_resources` rejects a bad sheet.
 
-Standard case, ours: 6 of 6 units used, 49.3 km driven, 5937 m of line cut, 3.8 hub refills per run, 4.5 ha saved per 100 m of firebreak, 7.8 priority cells saved against no action.
+Standard case, ours: 6 of 6 units used, 49.9 km driven, 5617 m of line cut, 3.9 hub refills per run, 5.5 ha saved per 100 m of firebreak, 6.4 priority cells saved against no action.
 
 A step costs road speed on a road cell and off-road speed elsewhere, times up to 1.5 on a steep uphill ghat step. Every crew uses one unit of its load per cell of line, so no crew suppresses without limit. Aerial crews drive to their hub when empty and refill. Hand and dozer crews, whose sheet refill time is zero, refill on the line and then rest for their cooldown.
 
@@ -52,7 +52,7 @@ The planner works in two geometries. When the feasibility check marks the ring c
 
 The crews cut about 59 cells of line in the 6 hours. A ring at radius 12 needs 96. The fire reaches radius `r` after about `2r` steps, and a ring of that size takes about `9 + 4r` steps, because the crews spend about 9 steps driving out and average about 2 cells of line per step. `9 + 4r` is never below `2r`, so the ring is never finished before the fire arrives.
 
-The head-sector plan cuts burned area, not closure. Measured on the same seeds, the full-ring arcs of the previous build burned 830 ha in the standard case and 993 ha in the stress case. The head-sector plan burns 740 ha and 891 ha, and saves more priority cells. The cost is that a ring is no longer attempted, so a fire that could just be enclosed by a lucky seed is now left partly open.
+The head-sector plan cuts burned area, not closure. Measured on the same seeds, the full-ring arcs of the previous build burned 830 ha in the standard case and 993 ha in the stress case. The 30-degree head-sector plan burns 702 ha and 949 ha, and saves more priority cells. The cost is that a ring is no longer attempted, so a fire that could just be enclosed by a lucky seed is now left partly open.
 
 What would change it, largest effect first:
 - More units, or units staged near the fire.

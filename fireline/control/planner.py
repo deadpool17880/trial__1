@@ -78,6 +78,7 @@ class Planner:
         self.breaches = 0
         self.feasible: feasibility.Feasibility | None = None
         self.arrival: np.ndarray | None = None
+        self.mincut_cells: list[Cell] = []
         self.crews: list[Crew] = []
         self.steps = 36
         self.adopted = False
@@ -132,7 +133,7 @@ class Planner:
             spare.append(float(np.hypot(*(flame - crew.position).T).min()) / speed)
         return int(np.clip(np.ceil(min(spare)) + 2, 5, 12))
 
-    arc_span_deg: float = 50.0
+    arc_span_deg: float = 30.0
     """Half-width of the head sector that gets crews; the rest is left to spread."""
 
     def assign_arcs(self, sim: Simulation, radius: int, crews: list[Crew]) -> None:

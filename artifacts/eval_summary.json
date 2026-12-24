@@ -3,11 +3,11 @@
     "fireline": "0.2.0",
     "python": "3.12.3",
     "numpy": "2.5.5",
-    "git_commit": "36b3bac8e07bc211fc49ef010e19d3aa5d966d30"
+    "git_commit": "01a80841308d539360542efef0a4a94110610028"
   },
   "seed": 42,
   "tests": {
-    "passed": 148,
+    "passed": 165,
     "failed": 0,
     "errors": 0
   },
@@ -16,40 +16,40 @@
       "burned_ha": {
         "none": 1009.4333333333333,
         "naive": 965.3,
-        "ours": 739.6333333333333
+        "ours": 701.8333333333334
       },
       "ours_vs": {
         "none": {
-          "mean_diff_ha": -269.8,
+          "mean_diff_ha": -307.6,
           "ci95": [
-            -293.6666666666667,
-            -244.43333333333334
+            -340.9,
+            -273.53166666666687
           ],
           "p_value": 4.999750012499375e-05,
-          "cohen_dz": -3.8673878988137247,
+          "cohen_dz": -3.199637340225609,
           "seeds_ours_better": 30
         },
         "naive": {
-          "mean_diff_ha": -225.66666666666666,
+          "mean_diff_ha": -263.46666666666664,
           "ci95": [
-            -253.90083333333334,
-            -196.7
+            -301.56916666666666,
+            -224.9
           ],
           "p_value": 4.999750012499375e-05,
-          "cohen_dz": -2.8051685308012146,
+          "cohen_dz": -2.411154847213699,
           "seeds_ours_better": 30
         }
       },
       "ours": {
-        "travel_m": 49260.464128716165,
-        "line_m": 5936.666666666667,
-        "water_m": 2843.3333333333335,
-        "refills": 3.8333333333333335,
-        "rotations": 7.0,
+        "travel_m": 49858.49467181113,
+        "line_m": 5616.666666666667,
+        "water_m": 2860.0,
+        "refills": 3.8666666666666667,
+        "rotations": 7.133333333333334,
         "units_used": 6.0,
-        "priority_burned": 19.0,
-        "crew_hours": 24.444444444444446,
-        "ha_saved_per_line_m": 0.04544637843907916
+        "priority_burned": 20.4,
+        "crew_hours": 24.350000000000005,
+        "ha_saved_per_line_m": 0.05476557863501482
       },
       "priority_cells": 116,
       "contained_runs": {
@@ -59,19 +59,19 @@
       },
       "seeds": 30,
       "ring_feasibility": {
-        "feasible_runs": 0,
+        "feasible_runs": 1,
         "example": {
-          "cut_rate_cells_per_step": 2.86,
-          "deficit_cells": 17,
+          "cut_rate_cells_per_step": 2.45,
+          "deficit_cells": 21,
           "radius": 5,
           "perimeter_cells": 40,
-          "arrival_steps": 8.3,
-          "line_steps": 14.0,
-          "travel_steps": 2.9,
-          "budget_cells": 128,
-          "slack_steps": -5.7,
+          "arrival_steps": 8.1,
+          "line_steps": 16.4,
+          "travel_steps": 3.9,
+          "budget_cells": 112,
+          "slack_steps": -8.3,
           "feasible": false,
-          "reason": "ring r=5 can be lined in 14 steps at best, but the fire arrives at step 8"
+          "reason": "ring r=5 can be lined in 16 steps at best, but the fire arrives at step 8"
         },
         "line_budget_cells": 207
       }
@@ -80,40 +80,40 @@
       "burned_ha": {
         "none": 1131.7,
         "naive": 1027.0666666666666,
-        "ours": 972.1
+        "ours": 949.1
       },
       "ours_vs": {
         "none": {
-          "mean_diff_ha": -159.6,
+          "mean_diff_ha": -182.6,
           "ci95": [
-            -180.3,
-            -139.13333333333333
+            -205.30083333333334,
+            -159.63333333333333
           ],
           "p_value": 4.999750012499375e-05,
-          "cohen_dz": -2.7187982943319637,
+          "cohen_dz": -2.8014653362446844,
           "seeds_ours_better": 30
         },
         "naive": {
-          "mean_diff_ha": -54.96666666666667,
+          "mean_diff_ha": -77.96666666666667,
           "ci95": [
-            -83.9675,
-            -26.49916666666674
+            -106.13416666666667,
+            -48.06500000000015
           ],
-          "p_value": 0.000999950002499875,
-          "cohen_dz": -0.6789863965089291,
-          "seeds_ours_better": 23
+          "p_value": 0.00014999250037498125,
+          "cohen_dz": -0.9488032271337438,
+          "seeds_ours_better": 25
         }
       },
       "ours": {
-        "travel_m": 48357.28351085768,
-        "line_m": 6160.0,
-        "water_m": 3100.0,
-        "refills": 4.0,
-        "rotations": 6.533333333333333,
+        "travel_m": 47684.21087914701,
+        "line_m": 6100.0,
+        "water_m": 3190.0,
+        "refills": 4.066666666666666,
+        "rotations": 6.6,
         "units_used": 6.0,
         "priority_burned": 9.566666666666666,
-        "crew_hours": 24.272222222222222,
-        "ha_saved_per_line_m": 0.025909090909090913
+        "crew_hours": 24.216666666666672,
+        "ha_saved_per_line_m": 0.0299344262295082
       },
       "priority_cells": 116,
       "contained_runs": {
@@ -125,15 +125,15 @@
       "ring_feasibility": {
         "feasible_runs": 0,
         "example": {
-          "cut_rate_cells_per_step": 2.34,
+          "cut_rate_cells_per_step": 2.32,
           "deficit_cells": 22,
           "radius": 5,
           "perimeter_cells": 40,
-          "arrival_steps": 7.8,
-          "line_steps": 17.1,
-          "travel_steps": 4.2,
-          "budget_cells": 109,
-          "slack_steps": -9.3,
+          "arrival_steps": 8.1,
+          "line_steps": 17.3,
+          "travel_steps": 4.3,
+          "budget_cells": 108,
+          "slack_steps": -9.2,
           "feasible": false,
           "reason": "ring r=5 can be lined in 17 steps at best, but the fire arrives at step 8"
         },
@@ -144,40 +144,40 @@
       "burned_ha": {
         "none": 1033.2666666666667,
         "naive": 1006.9,
-        "ours": 737.7333333333333
+        "ours": 636.2666666666667
       },
       "ours_vs": {
         "none": {
-          "mean_diff_ha": -295.53333333333336,
+          "mean_diff_ha": -397.0,
           "ci95": [
-            -329.06666666666666,
-            -261.8991666666667
+            -439.13416666666666,
+            -355.96583333333336
           ],
           "p_value": 4.999750012499375e-05,
-          "cohen_dz": -3.1075398169489934,
+          "cohen_dz": -3.352159364617121,
           "seeds_ours_better": 30
         },
         "naive": {
-          "mean_diff_ha": -269.1666666666667,
+          "mean_diff_ha": -370.6333333333333,
           "ci95": [
-            -304.4,
-            -234.63333333333333
+            -412.0025,
+            -330.4991666666667
           ],
           "p_value": 4.999750012499375e-05,
-          "cohen_dz": -2.74355566410064,
+          "cohen_dz": -3.202184158641638,
           "seeds_ours_better": 30
         }
       },
       "ours": {
-        "travel_m": 49575.218818286805,
-        "line_m": 5886.666666666667,
-        "water_m": 2710.0,
-        "refills": 3.966666666666667,
-        "rotations": 6.966666666666667,
+        "travel_m": 51003.66566698519,
+        "line_m": 5463.333333333333,
+        "water_m": 2416.6666666666665,
+        "refills": 3.9,
+        "rotations": 6.8,
         "units_used": 6.0,
-        "priority_burned": 6.9,
-        "crew_hours": 24.316666666666666,
-        "ha_saved_per_line_m": 0.050203850509626266
+        "priority_burned": 7.766666666666667,
+        "crew_hours": 24.3,
+        "ha_saved_per_line_m": 0.07266625991458206
       },
       "priority_cells": 116,
       "contained_runs": {
@@ -187,19 +187,19 @@
       },
       "seeds": 30,
       "ring_feasibility": {
-        "feasible_runs": 0,
+        "feasible_runs": 1,
         "example": {
-          "cut_rate_cells_per_step": 3.99,
-          "deficit_cells": 6,
-          "radius": 16,
-          "perimeter_cells": 128,
-          "arrival_steps": 30.8,
-          "line_steps": 32.1,
-          "travel_steps": 1.8,
-          "budget_cells": 149,
-          "slack_steps": -1.3,
+          "cut_rate_cells_per_step": 2.83,
+          "deficit_cells": 9,
+          "radius": 5,
+          "perimeter_cells": 40,
+          "arrival_steps": 11.2,
+          "line_steps": 14.2,
+          "travel_steps": 3.0,
+          "budget_cells": 128,
+          "slack_steps": -3.0,
           "feasible": false,
-          "reason": "ring r=16 can be lined in 32 steps at best, but the fire arrives at step 31"
+          "reason": "ring r=5 can be lined in 14 steps at best, but the fire arrives at step 11"
         },
         "line_budget_cells": 207
       }
@@ -264,7 +264,7 @@
     {
       "item": "pytest passed",
       "before": 55,
-      "after": 148
+      "after": 165
     },
     {
       "item": "pytest failed",
@@ -309,12 +309,12 @@
     {
       "item": "standard ours burned ha",
       "before": 773,
-      "after": 740
+      "after": 702
     },
     {
       "item": "standard ours - none ha",
       "before": -236,
-      "after": -270
+      "after": -308
     },
     {
       "item": "standard ours - none p",
@@ -324,7 +324,7 @@
     {
       "item": "standard ours - naive ha",
       "before": -174,
-      "after": -226
+      "after": -263
     },
     {
       "item": "standard ours - naive p",
@@ -339,7 +339,7 @@
     {
       "item": "standard line saved per metre (ha)",
       "before": "-",
-      "after": 0.0454
+      "after": 0.0548
     },
     {
       "item": "stress none burned ha",
@@ -354,12 +354,12 @@
     {
       "item": "stress ours burned ha",
       "before": 977,
-      "after": 972
+      "after": 949
     },
     {
       "item": "stress ours - none ha",
       "before": -155,
-      "after": -160
+      "after": -183
     },
     {
       "item": "stress ours - none p",
@@ -369,12 +369,12 @@
     {
       "item": "stress ours - naive ha",
       "before": 17,
-      "after": -55
+      "after": -78
     },
     {
       "item": "stress ours - naive p",
       "before": "0.19",
-      "after": "0.001"
+      "after": "0.00015"
     },
     {
       "item": "stress contained runs (ours)",
@@ -384,7 +384,7 @@
     {
       "item": "stress line saved per metre (ha)",
       "before": "-",
-      "after": 0.0259
+      "after": 0.0299
     },
     {
       "item": "wind_shift_180 benchmark",
@@ -400,9 +400,9 @@
   "blockers": [
     "All data is synthetic. Nothing here is validated against a real fire.",
     "The six supplied units do not contain the fire: 0 held in standard, 0 held in stress, 0 held in wind_shift_180.",
-    "The feasibility check marks the closing ring closable in 0 of 30 standard seeds: ring r=5 can be lined in 14 steps at best, but the fire arrives at step 8.",
+    "The feasibility check marks the closing ring closable in 1 of 30 standard seeds: ring r=5 can be lined in 16 steps at best, but the fire arrives at step 8.",
     "A built line holds the fire only at a lower spread rate: 10 of 10 runs at base rate 0.10 (0.06 cells per step), measured by `make boundary`.",
-    "The stress margin over the naive plan is significant: -55 ha, CI -84 to -26.",
+    "The stress margin over the naive plan is significant: -78 ha, CI -106 to -48.",
     "BLIND01 and BLIND02 have no truth supplied, so they are unscored.",
     "Blackout Brier intervals are bootstrap over held-out cells, not over filter seeds.",
     "The dispatch probe covers 2 CAL01 held-out steps over 3 seeds."

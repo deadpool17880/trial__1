@@ -15,7 +15,7 @@
     "fireline": "0.2.0",
     "python": "3.12.3",
     "numpy": "2.5.5",
-    "git_commit": "36b3bac8e07bc211fc49ef010e19d3aa5d966d30"
+    "git_commit": "adfd8c83890dbc30e9a40f4d0c3c56213f484d22"
   },
   "transition": {
     "coefficients": [
@@ -38,7 +38,17 @@
     "test_rows": 3492,
     "auc": 0.8454284576850347,
     "brier": 0.11304074801577393,
-    "base_rate": 0.1970217640320733
+    "base_rate": 0.1970217640320733,
+    "baselines": {
+      "distance_only": {
+        "auc": 0.45857247122051553,
+        "brier": 0.3171088217184862
+      },
+      "random_forest": {
+        "auc": 0.8219663354676044,
+        "brier": 0.12018876002290951
+      }
+    }
   },
   "method": {
     "model": "logistic fit on the supplied transition table, scenarios split",
