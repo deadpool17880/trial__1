@@ -36,8 +36,8 @@ o += ["", "**Gating:** the gate's thresholds were never reached on CAL01 at lags
       "`available_step <= checkpoint` for CAL01, BLIND01 and BLIND02. It passed at lags 20, 30 and 40. "
       "It checks packet timing only, not every feature the model uses.", "",
       "## Tests and reproducibility", "",
-      f"- {t['passed']} passed, {t['failed']} failed, {t['skipped']} skipped, using a {t['runner']}.",
-      "- `make check` and `make eval` have **not** been run with real pytest on a clean install. There is no lockfile.",
+      f"- {t['passed']} passed, {t['failed']} failed, {t['skipped']} skipped, using {t['runner']}.",
+      "- `make check` and `make eval` were run with real pytest on a clean Python 3.12 install; see verification/pytest.log, verification/make-check.log and verification/make-eval.log.",
       "- The live demo has not been compared with this archive.", "",
       "## Scope", "", "All data is synthetic. BLIND01 and BLIND02 have no truth and are unscored. "
       "`bonus/mission02/` is outside the core evaluation, although `make test` still collects its tests.", ""]

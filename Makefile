@@ -40,7 +40,7 @@ check: test audit
 	$(BIN)/python -m fireline.api.server --help
 
 audit:
-	$(PY) scripts/audit_leakage.py
+	$(BIN)/python scripts/audit_leakage.py
 
 blackout:
 	$(BIN)/python -m fireline.blackout.run --seed $(SEED) --lag-min $(LAG)

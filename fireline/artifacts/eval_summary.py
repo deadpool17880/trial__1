@@ -41,11 +41,12 @@ def pytest_counts() -> dict[str, int]:
         [sys.executable, "-m", "pytest", "-q"], cwd=ROOT,
         capture_output=True, text=True, timeout=1800,
     )
-    counts = {"passed": 0, "failed": 0, "errors": 0}
+    counts = {"passed": 0, "failed": 0, "errors": 0, "skipped": 0}
     for name in counts:
         found = re.search(rf"(\d+) {name}", done.stdout)
         if found:
             counts[name] = int(found.group(1))
+    counts["runner"] = "pytest"
     if done.returncode != 0:
         # Never write a summary that reads as "0 failed" when the tests did not pass or run.
         raise SystemExit((done.stdout + done.stderr)[-2000:])

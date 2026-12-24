@@ -1,0 +1,40 @@
+.venv/bin/python -m pytest -q
+........................................................................ [ 41%]
+........................................................................ [ 83%]
+............................                                             [100%]
+172 passed, 1 skipped in 22.52s
+.venv/bin/python scripts/audit_leakage.py
+CAL01: OK
+BLIND01: OK
+BLIND02: OK
+
+Leakage audit passed for all scenarios.
+.venv/bin/python -m fireline --steps 2
+{
+  "data": "supplied_core_terrain",
+  "seed": 42,
+  "steps": 2,
+  "affected_ha": 8.0,
+  "counts": {
+    "unburned": 4088,
+    "burning": 8,
+    "burned": 0
+  },
+  "spot_fires": 0,
+  "stamp": {
+    "fireline": "0.2.0",
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "git_commit": "2b9509d15d498a23843b05ada4e5da57d163f326"
+  }
+}
+.venv/bin/python -m fireline.api.server --help
+usage: server.py [-h] [--seed SEED] [--port PORT] [--host HOST]
+
+``make run``: a local-only web server using the standard library.
+
+options:
+  -h, --help   show this help message and exit
+  --seed SEED
+  --port PORT
+  --host HOST

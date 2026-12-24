@@ -48,9 +48,14 @@ def _truth_errors(name: str) -> list[str]:
     # Logical containment: burning implies affected.
     if ((truth.burning_now == 1) & (truth.affected_now == 0)).any():
         errors.append(f"{name}: a burning cell is not marked affected")
-    # Newly affected within 60 min implies affected now.
-    if ((truth.new_affected_6 == 1) & (truth.affected_now == 1)).sum() < 0:
-        pass
+    # A cell marked newly affected within 6/3 steps is not affected now.
+    if ((truth.new_affected_6 == 1) & (truth.affected_now == 1)).any():
+        errors.append(f"{name}: a newly affected cell (6-step) is also marked affected now")
+    if ((truth.new_affected_3 == 1) & (truth.affected_now == 1)).any():
+        errors.append(f"{name}: a newly affected cell (3-step) is also marked affected now")
+    # A 3-step newly affected cell is also 6-step newly affected.
+    if ((truth.new_affected_3 == 1) & (truth.new_affected_6 == 0)).any():
+        errors.append(f"{name}: a 3-step newly affected cell is not marked 6-step")
     return errors
 
 

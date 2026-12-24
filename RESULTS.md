@@ -48,7 +48,7 @@ A step costs road speed on a road cell and off-road speed elsewhere, times up to
 
 ## Closing phase: why the fire is still not contained
 
-The planner works in two geometries. When the feasibility check marks the ring closable, every unit takes an arc of the full ring, so a closed perimeter is possible. When no ring is closable, the plan changes: each unit takes only the cells within 50 degrees of the downwind direction, because a line behind the fire stops spread that has already passed. Crews are re-assigned when the ring grows or the wind turns by 30 degrees or more. Containment keeps the standard meaning: no burning cell can reach open ground without crossing control line, water or a non-burnable barrier.
+The planner works in two geometries. When the feasibility check marks the ring closable, every unit takes an arc of the full ring, so a closed perimeter is possible. When no ring is closable, the plan changes: each unit takes only the cells within 30 degrees of the downwind direction, because a line behind the fire stops spread that has already passed. Crews are re-assigned when the ring grows or the wind turns by 30 degrees or more. Containment keeps the standard meaning: no burning cell can reach open ground without crossing control line, water or a non-burnable barrier.
 
 The crews cut about 57 cells of line in the 6 hours. A ring at radius 12 needs 96. The fire reaches radius `r` after about `2r` steps, and a ring of that size takes about `9 + 4r` steps, because the crews spend about 9 steps driving out and average about 2 cells of line per step. `9 + 4r` is never below `2r`, so the ring is never finished before the fire arrives.
 

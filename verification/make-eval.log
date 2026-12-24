@@ -1,0 +1,41 @@
+.venv/bin/python -m fireline.artifacts.eval_summary
+item                                                       before                      after
+pytest passed                                                  55                        172
+pytest failed                                                   0                          0
+resource sheet columns                                          3                          9
+resource sheet validation                                    none     ValueError on bad rows
+missing weights.npz                         silent fallback model          FileNotFoundError
+travel cost                                         distance only road/offroad speed plus ghat factor
+hub refill loop                                      not modelled aerial and dozer crews refill and re-task
+standard none burned ha                                      1009                       1009
+standard naive burned ha                                      948                        965
+standard ours burned ha                                       773                        769
+standard ours - none ha                                      -236                       -241
+standard ours - none p                                      5e-05                      5e-05
+standard ours - naive ha                                     -174                       -197
+standard ours - naive p                                     5e-05                      5e-05
+standard contained runs (ours)                                  0                          0
+standard line saved per metre (ha)                              -                      0.042
+stress none burned ha                                        1132                       1132
+stress naive burned ha                                        960                       1027
+stress ours burned ha                                         977                        996
+stress ours - none ha                                        -155                       -136
+stress ours - none p                                        5e-05                      5e-05
+stress ours - naive ha                                         17                        -31
+stress ours - naive p                                        0.19                      0.042
+stress contained runs (ours)                                    0                          0
+stress line saved per metre (ha)                                -                     0.0224
+wind_shift_180 benchmark                                  not run                   30 seeds
+blackout dispatch effect                             not measured Jaccard 0.32 at lag 20 vs 30, range 0.19-0.48 over 3 seeds
+
+Blockers:
+- All data is synthetic. Nothing here is validated against a real fire.
+- The six supplied units do not contain the fire: 0 held in standard, 0 held in stress, 0 held in wind_shift_180.
+- The feasibility check marks the closing ring closable in 0 of 30 standard seeds: ring r=5 can be lined in 17 steps at best, but the fire arrives at step 8.
+- A built line holds the fire only at a lower spread rate: 10 of 10 runs at base rate 0.10 (0.06 cells per step), measured by `make boundary`.
+- The stress margin over the naive plan is significant: -31 ha, CI -60 to -3.
+- BLIND01 and BLIND02 have no truth supplied, so they are unscored.
+- Blackout Brier intervals are bootstrap over held-out cells, not over filter seeds.
+- The dispatch probe covers 2 CAL01 held-out steps over 3 seeds.
+
+wrote /workspace/chats/652a1242b90d97ae86d70c54/artifacts/eval_summary.json in 153.4s
