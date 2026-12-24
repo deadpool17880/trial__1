@@ -47,7 +47,8 @@ def pytest_counts() -> dict[str, int]:
         if found:
             counts[name] = int(found.group(1))
     if done.returncode != 0:
-        print(done.stdout[-2000:], file=sys.stderr)
+        # Never write a summary that reads as "0 failed" when the tests did not pass or run.
+        raise SystemExit((done.stdout + done.stderr)[-2000:])
     return counts
 
 
@@ -197,11 +198,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--seeds", type=int, default=30)
-    parser.add_argument("--skip-tests", action="store_true", help="reuse the last test run")
+    parser.add_argument("--skip-tests", action="store_true", help="record the tests as not run")
     args = parser.parse_args()
     start = time.time()
     OUT.mkdir(exist_ok=True)
-    tests = {"passed": BEFORE["pytest_passed"], "failed": 0, "errors": 0} if args.skip_tests else pytest_counts()
+    tests = {"passed": None, "failed": None, "errors": None} if args.skip_tests else pytest_counts()
     after = {
         "stamp": run_stamp(),
         "seed": args.seed,

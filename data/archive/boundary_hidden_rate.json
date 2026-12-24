@@ -1,0 +1,349 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "steps": 36,
+  "budget_hours": 24.0,
+  "fixed": "standard terrain, ignition and weather; only base_rate changes",
+  "rates": {
+    "0.10": {
+      "spread_cells_per_step": 0.06,
+      "line_budget_cells": 207,
+      "strategies": {
+        "none": {
+          "burned_ha": 4.6,
+          "burned_ha_ci95": [
+            2.2,
+            7.6
+          ],
+          "contained_runs": 10,
+          "line_contained_runs": 0,
+          "median_contain_min": 115.0,
+          "line_m": 0.0,
+          "crew_hours": 0.0,
+          "travel_km": 0.0,
+          "ring_feasible": false,
+          "ring_slack_steps": null,
+          "ring_perimeter_cells": null
+        },
+        "naive": {
+          "burned_ha": 3.6,
+          "burned_ha_ci95": [
+            1.9,
+            5.8
+          ],
+          "contained_runs": 10,
+          "line_contained_runs": 6,
+          "median_contain_min": 100.0,
+          "line_m": 520.0,
+          "crew_hours": 10.816666666666666,
+          "travel_km": 29.812980489830586,
+          "ring_feasible": false,
+          "ring_slack_steps": null,
+          "ring_perimeter_cells": null
+        },
+        "ours": {
+          "burned_ha": 3.3,
+          "burned_ha_ci95": [
+            1.8,
+            5.1
+          ],
+          "contained_runs": 10,
+          "line_contained_runs": 10,
+          "median_contain_min": 100.0,
+          "line_m": 1730.0,
+          "crew_hours": 19.000000000000004,
+          "travel_km": 48.059632713967645,
+          "ring_feasible": true,
+          "ring_slack_steps": 8.3,
+          "ring_perimeter_cells": 40
+        }
+      }
+    },
+    "0.20": {
+      "spread_cells_per_step": 0.168,
+      "line_budget_cells": 207,
+      "strategies": {
+        "none": {
+          "burned_ha": 34.6,
+          "burned_ha_ci95": [
+            15.895000000000001,
+            53.9
+          ],
+          "contained_runs": 4,
+          "line_contained_runs": 0,
+          "median_contain_min": 50.0,
+          "line_m": 0.0,
+          "crew_hours": 0.0,
+          "travel_km": 0.0,
+          "ring_feasible": false,
+          "ring_slack_steps": null,
+          "ring_perimeter_cells": null
+        },
+        "naive": {
+          "burned_ha": 18.3,
+          "burned_ha_ci95": [
+            5.6,
+            32.7
+          ],
+          "contained_runs": 8,
+          "line_contained_runs": 5,
+          "median_contain_min": 150.0,
+          "line_m": 1430.0,
+          "crew_hours": 15.166666666666668,
+          "travel_km": 38.89378351510914,
+          "ring_feasible": false,
+          "ring_slack_steps": null,
+          "ring_perimeter_cells": null
+        },
+        "ours": {
+          "burned_ha": 6.4,
+          "burned_ha_ci95": [
+            3.5,
+            9.8
+          ],
+          "contained_runs": 10,
+          "line_contained_runs": 10,
+          "median_contain_min": 155.0,
+          "line_m": 2650.0,
+          "crew_hours": 21.5,
+          "travel_km": 53.061735162395316,
+          "ring_feasible": true,
+          "ring_slack_steps": 6.6,
+          "ring_perimeter_cells": 40
+        }
+      }
+    },
+    "0.30": {
+      "spread_cells_per_step": 0.322,
+      "line_budget_cells": 207,
+      "strategies": {
+        "none": {
+          "burned_ha": 125.8,
+          "burned_ha_ci95": [
+            80.6,
+            167.60499999999996
+          ],
+          "contained_runs": 2,
+          "line_contained_runs": 0,
+          "median_contain_min": 105.0,
+          "line_m": 0.0,
+          "crew_hours": 0.0,
+          "travel_km": 0.0,
+          "ring_feasible": false,
+          "ring_slack_steps": null,
+          "ring_perimeter_cells": null
+        },
+        "naive": {
+          "burned_ha": 86.8,
+          "burned_ha_ci95": [
+            48.0,
+            121.90499999999997
+          ],
+          "contained_runs": 3,
+          "line_contained_runs": 2,
+          "median_contain_min": 130.0,
+          "line_m": 2360.0,
+          "crew_hours": 20.55,
+          "travel_km": 51.16916590202538,
+          "ring_feasible": false,
+          "ring_slack_steps": null,
+          "ring_perimeter_cells": null
+        },
+        "ours": {
+          "burned_ha": 80.9,
+          "burned_ha_ci95": [
+            49.59,
+            112.40499999999997
+          ],
+          "contained_runs": 2,
+          "line_contained_runs": 2,
+          "median_contain_min": 105.0,
+          "line_m": 6420.0,
+          "crew_hours": 24.283333333333335,
+          "travel_km": 49.058901115438445,
+          "ring_feasible": true,
+          "ring_slack_steps": 8.7,
+          "ring_perimeter_cells": 40
+        }
+      }
+    },
+    "0.40": {
+      "spread_cells_per_step": 0.454,
+      "line_budget_cells": 207,
+      "strategies": {
+        "none": {
+          "burned_ha": 283.0,
+          "burned_ha_ci95": [
+            229.9975,
+            337.60749999999996
+          ],
+          "contained_runs": 0,
+          "line_contained_runs": 0,
+          "median_contain_min": null,
+          "line_m": 0.0,
+          "crew_hours": 0.0,
+          "travel_km": 0.0,
+          "ring_feasible": false,
+          "ring_slack_steps": null,
+          "ring_perimeter_cells": null
+        },
+        "naive": {
+          "burned_ha": 200.6,
+          "burned_ha_ci95": [
+            130.595,
+            277.305
+          ],
+          "contained_runs": 1,
+          "line_contained_runs": 1,
+          "median_contain_min": 130.0,
+          "line_m": 2590.0,
+          "crew_hours": 23.65,
+          "travel_km": 58.405654352253165,
+          "ring_feasible": false,
+          "ring_slack_steps": null,
+          "ring_perimeter_cells": null
+        },
+        "ours": {
+          "burned_ha": 182.9,
+          "burned_ha_ci95": [
+            145.7975,
+            218.3
+          ],
+          "contained_runs": 0,
+          "line_contained_runs": 0,
+          "median_contain_min": null,
+          "line_m": 6800.0,
+          "crew_hours": 24.449999999999996,
+          "travel_km": 48.68368250243147,
+          "ring_feasible": true,
+          "ring_slack_steps": 0.2,
+          "ring_perimeter_cells": 64
+        }
+      }
+    },
+    "0.55": {
+      "spread_cells_per_step": 0.541,
+      "line_budget_cells": 207,
+      "strategies": {
+        "none": {
+          "burned_ha": 572.1,
+          "burned_ha_ci95": [
+            519.475,
+            615.405
+          ],
+          "contained_runs": 0,
+          "line_contained_runs": 0,
+          "median_contain_min": null,
+          "line_m": 0.0,
+          "crew_hours": 0.0,
+          "travel_km": 0.0,
+          "ring_feasible": false,
+          "ring_slack_steps": null,
+          "ring_perimeter_cells": null
+        },
+        "naive": {
+          "burned_ha": 471.5,
+          "burned_ha_ci95": [
+            378.985,
+            546.4
+          ],
+          "contained_runs": 0,
+          "line_contained_runs": 0,
+          "median_contain_min": null,
+          "line_m": 2860.0,
+          "crew_hours": 24.35,
+          "travel_km": 58.96660889654821,
+          "ring_feasible": false,
+          "ring_slack_steps": null,
+          "ring_perimeter_cells": null
+        },
+        "ours": {
+          "burned_ha": 371.9,
+          "burned_ha_ci95": [
+            325.8975,
+            420.6
+          ],
+          "contained_runs": 0,
+          "line_contained_runs": 0,
+          "median_contain_min": null,
+          "line_m": 6600.0,
+          "crew_hours": 24.46666666666667,
+          "travel_km": 49.8038549418585,
+          "ring_feasible": false,
+          "ring_slack_steps": -1.1,
+          "ring_perimeter_cells": 128
+        }
+      }
+    },
+    "0.80": {
+      "spread_cells_per_step": 0.65,
+      "line_budget_cells": 207,
+      "strategies": {
+        "none": {
+          "burned_ha": 1000.3,
+          "burned_ha_ci95": [
+            961.1,
+            1041.905
+          ],
+          "contained_runs": 0,
+          "line_contained_runs": 0,
+          "median_contain_min": null,
+          "line_m": 0.0,
+          "crew_hours": 0.0,
+          "travel_km": 0.0,
+          "ring_feasible": false,
+          "ring_slack_steps": null,
+          "ring_perimeter_cells": null
+        },
+        "naive": {
+          "burned_ha": 950.1,
+          "burned_ha_ci95": [
+            908.2874999999999,
+            998.1125
+          ],
+          "contained_runs": 0,
+          "line_contained_runs": 0,
+          "median_contain_min": null,
+          "line_m": 2090.0,
+          "crew_hours": 24.516666666666666,
+          "travel_km": 60.01182750955519,
+          "ring_feasible": false,
+          "ring_slack_steps": null,
+          "ring_perimeter_cells": null
+        },
+        "ours": {
+          "burned_ha": 761.9,
+          "burned_ha_ci95": [
+            708.0975,
+            820.3074999999999
+          ],
+          "contained_runs": 0,
+          "line_contained_runs": 0,
+          "median_contain_min": null,
+          "line_m": 5770.0,
+          "crew_hours": 24.300000000000004,
+          "travel_km": 49.74243358562119,
+          "ring_feasible": false,
+          "ring_slack_steps": -9.8,
+          "ring_perimeter_cells": 40
+        }
+      }
+    }
+  },
+  "stamp": {
+    "fireline": "0.2.0",
+    "python": "3.12.3",
+    "numpy": "2.5.5",
+    "git_commit": "01a80841308d539360542efef0a4a94110610028"
+  }
+}

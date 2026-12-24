@@ -231,12 +231,9 @@ class Planner:
                     self.adopted = True
         # Regime-aware dispatch: pick the operating regime from feasibility + map state.
         wui_risk = dispatch.wui_at_risk(self.wui, sim.state == 1)
-        # Classify near-static from the configured base spread rate, which is
-        # comparable to the containment boundary sweep; the instantaneous
-        # observed rate is too noisy in the first steps.
-        base_spread = float(getattr(sim.config, "base_rate", self.spread_rate(sim)))
+        # Near-static is judged from observed spread only, never from the simulator's rate.
         self.regime = dispatch.choose_regime(
-            self.feasible, wui_risk, spread_rate=base_spread).regime
+            self.feasible, wui_risk, spread_rate=self.spread_rate(sim)).regime
 
     def pick(
         self, sim: Simulation, crew: Crew, free: np.ndarray, claimed: np.ndarray,

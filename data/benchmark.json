@@ -232,52 +232,52 @@
         },
         "ours": {
           "burned_ha": {
-            "mean": 701.8333333333334,
-            "median": 687.5,
-            "p10": 550.8,
-            "p90": 870.5,
-            "min": 485.0,
-            "max": 914.0
+            "mean": 768.5666666666667,
+            "median": 772.0,
+            "p10": 632.3000000000001,
+            "p90": 952.5,
+            "min": 542.0,
+            "max": 987.0
           },
           "burned_ha_ci95": [
-            662.2325000000001,
-            741.2358333333333
+            724.2266666666667,
+            809.5041666666666
           ],
           "per_seed_ha": [
-            636.0,
-            627.0,
-            681.0,
+            784.0,
+            639.0,
+            822.0,
+            689.0,
+            848.0,
+            811.0,
+            656.0,
+            952.0,
+            732.0,
+            686.0,
+            557.0,
+            637.0,
+            742.0,
+            758.0,
+            796.0,
+            835.0,
+            987.0,
+            977.0,
+            859.0,
+            542.0,
+            887.0,
+            590.0,
+            850.0,
+            810.0,
+            760.0,
+            718.0,
             816.0,
-            656.0,
-            669.0,
-            574.0,
-            704.0,
-            694.0,
-            648.0,
-            767.0,
-            604.0,
-            540.0,
-            656.0,
-            694.0,
-            552.0,
-            750.0,
-            875.0,
-            842.0,
-            530.0,
-            870.0,
-            485.0,
-            754.0,
-            782.0,
-            799.0,
-            651.0,
-            892.0,
-            914.0,
-            735.0,
-            658.0
+            957.0,
+            657.0,
+            703.0
           ],
           "contained_runs": 0,
           "median_contain_min": null,
-          "ring_held": 0.05237084750976411,
+          "ring_held": 0.05477671848451881,
           "contain_min": [
             null,
             null,
@@ -310,57 +310,57 @@
             null,
             null
           ],
-          "crew_hours": 24.350000000000005,
-          "cost": 97.20000000000002,
-          "distance_km": 49.85849467181114,
-          "travel_m": 49858.49467181113,
-          "line_m": 5616.666666666667,
-          "water_m": 2860.0,
-          "refills": 3.8666666666666667,
-          "rotations": 7.133333333333334,
+          "crew_hours": 24.34444444444444,
+          "cost": 96.89999999999999,
+          "distance_km": 49.64152665915906,
+          "travel_m": 49641.526659159055,
+          "line_m": 5733.333333333333,
+          "water_m": 3000.0,
+          "refills": 4.0,
+          "rotations": 7.3,
           "units_used": 6.0,
-          "priority_burned": 20.4,
-          "priority_cells_saved": 6.433333333333334,
-          "ha_saved_per_line_m": 0.05476557863501482,
-          "ha_saved_per_100m_firebreak": 5.476557863501482
+          "priority_burned": 20.533333333333335,
+          "priority_cells_saved": 6.299999999999997,
+          "ha_saved_per_line_m": 0.042011627906976726,
+          "ha_saved_per_100m_firebreak": 4.201162790697673
         }
       },
       "ring_feasibility": {
-        "feasible_runs": 1,
+        "feasible_runs": 0,
         "example": {
-          "cut_rate_cells_per_step": 2.45,
-          "deficit_cells": 21,
+          "cut_rate_cells_per_step": 2.3,
+          "deficit_cells": 23,
           "radius": 5,
           "perimeter_cells": 40,
-          "arrival_steps": 8.1,
-          "line_steps": 16.4,
-          "travel_steps": 3.9,
-          "budget_cells": 112,
-          "slack_steps": -8.3,
+          "arrival_steps": 7.6,
+          "line_steps": 17.4,
+          "travel_steps": 4.3,
+          "budget_cells": 106,
+          "slack_steps": -9.8,
           "feasible": false,
-          "reason": "ring r=5 can be lined in 16 steps at best, but the fire arrives at step 8"
+          "reason": "ring r=5 can be lined in 17 steps at best, but the fire arrives at step 8"
         },
         "line_budget_cells": 207
       },
       "ours_vs": {
         "none": {
-          "mean_diff_ha": -307.6,
+          "mean_diff_ha": -240.86666666666667,
           "ci95": [
-            -340.9,
-            -273.53166666666687
+            -266.8675,
+            -216.53333333333333
           ],
           "p_value": 4.999750012499375e-05,
-          "cohen_dz": -3.199637340225609,
+          "cohen_dz": -3.365721389380728,
           "seeds_ours_better": 30
         },
         "naive": {
-          "mean_diff_ha": -263.46666666666664,
+          "mean_diff_ha": -196.73333333333332,
           "ci95": [
-            -301.56916666666666,
-            -224.9
+            -222.66833333333332,
+            -170.86666666666667
           ],
           "p_value": 4.999750012499375e-05,
-          "cohen_dz": -2.411154847213699,
+          "cohen_dz": -2.69044702689305,
           "seeds_ours_better": 30
         }
       }
@@ -562,52 +562,52 @@
         },
         "ours": {
           "burned_ha": {
-            "mean": 949.1,
-            "median": 970.0,
-            "p10": 835.2,
-            "p90": 1079.2,
-            "min": 712.0,
-            "max": 1121.0
+            "mean": 996.1666666666666,
+            "median": 993.5,
+            "p10": 867.9,
+            "p90": 1106.6,
+            "min": 854.0,
+            "max": 1169.0
           },
           "burned_ha_ci95": [
-            911.3325,
-            982.835
+            965.8916666666667,
+            1025.2008333333333
           ],
           "per_seed_ha": [
-            839.0,
-            1005.0,
-            1090.0,
-            951.0,
-            772.0,
-            865.0,
-            1003.0,
-            1096.0,
-            969.0,
             999.0,
-            980.0,
-            917.0,
-            1007.0,
-            1008.0,
-            950.0,
-            921.0,
-            1007.0,
-            839.0,
-            995.0,
+            988.0,
+            1169.0,
+            973.0,
+            869.0,
+            854.0,
+            1018.0,
+            1112.0,
+            940.0,
+            1041.0,
+            970.0,
             877.0,
-            1121.0,
-            1059.0,
-            1078.0,
-            918.0,
-            801.0,
-            712.0,
-            1010.0,
-            971.0,
-            847.0,
-            866.0
+            1049.0,
+            1037.0,
+            1038.0,
+            961.0,
+            1118.0,
+            940.0,
+            1044.0,
+            972.0,
+            1056.0,
+            1035.0,
+            1106.0,
+            944.0,
+            857.0,
+            858.0,
+            1063.0,
+            973.0,
+            1080.0,
+            944.0
           ],
           "contained_runs": 0,
           "median_contain_min": null,
-          "ring_held": 0.06588292337934891,
+          "ring_held": 0.07412821202909864,
           "contain_min": [
             null,
             null,
@@ -640,58 +640,58 @@
             null,
             null
           ],
-          "crew_hours": 24.216666666666672,
-          "cost": 95.68888888888888,
-          "distance_km": 47.684210879147,
-          "travel_m": 47684.21087914701,
-          "line_m": 6100.0,
-          "water_m": 3190.0,
-          "refills": 4.066666666666666,
-          "rotations": 6.6,
+          "crew_hours": 24.183333333333334,
+          "cost": 94.8611111111111,
+          "distance_km": 46.952237337277715,
+          "travel_m": 46952.23733727771,
+          "line_m": 6053.333333333333,
+          "water_m": 3390.0,
+          "refills": 4.0,
+          "rotations": 6.233333333333333,
           "units_used": 6.0,
-          "priority_burned": 9.566666666666666,
-          "priority_cells_saved": 7.666666666666668,
-          "ha_saved_per_line_m": 0.0299344262295082,
-          "ha_saved_per_100m_firebreak": 2.99344262295082
+          "priority_burned": 12.866666666666667,
+          "priority_cells_saved": 4.366666666666667,
+          "ha_saved_per_line_m": 0.022389867841409707,
+          "ha_saved_per_100m_firebreak": 2.2389867841409705
         }
       },
       "ring_feasibility": {
         "feasible_runs": 0,
         "example": {
-          "cut_rate_cells_per_step": 2.32,
-          "deficit_cells": 22,
+          "cut_rate_cells_per_step": 2.28,
+          "deficit_cells": 23,
           "radius": 5,
           "perimeter_cells": 40,
-          "arrival_steps": 8.1,
-          "line_steps": 17.3,
-          "travel_steps": 4.3,
-          "budget_cells": 108,
-          "slack_steps": -9.2,
+          "arrival_steps": 7.8,
+          "line_steps": 17.5,
+          "travel_steps": 4.4,
+          "budget_cells": 106,
+          "slack_steps": -9.7,
           "feasible": false,
-          "reason": "ring r=5 can be lined in 17 steps at best, but the fire arrives at step 8"
+          "reason": "ring r=5 can be lined in 18 steps at best, but the fire arrives at step 8"
         },
         "line_budget_cells": 207
       },
       "ours_vs": {
         "none": {
-          "mean_diff_ha": -182.6,
+          "mean_diff_ha": -135.53333333333333,
           "ci95": [
-            -205.30083333333334,
-            -159.63333333333333
+            -153.46666666666667,
+            -117.86666666666666
           ],
           "p_value": 4.999750012499375e-05,
-          "cohen_dz": -2.8014653362446844,
+          "cohen_dz": -2.682156724554272,
           "seeds_ours_better": 30
         },
         "naive": {
-          "mean_diff_ha": -77.96666666666667,
+          "mean_diff_ha": -30.9,
           "ci95": [
-            -106.13416666666667,
-            -48.06500000000015
+            -59.5,
+            -3.1
           ],
-          "p_value": 0.00014999250037498125,
-          "cohen_dz": -0.9488032271337438,
-          "seeds_ours_better": 25
+          "p_value": 0.04224788760561972,
+          "cohen_dz": -0.38601017001501875,
+          "seeds_ours_better": 18
         }
       }
     },
@@ -798,7 +798,7 @@
         },
         "naive": {
           "burned_ha": {
-            "mean": 1006.9,
+            "mean": 1006.5333333333333,
             "median": 1025.0,
             "p10": 847.1,
             "p90": 1134.0,
@@ -806,8 +806,8 @@
             "max": 1176.0
           },
           "burned_ha_ci95": [
-            964.7275,
-            1044.44
+            964.4975,
+            1044.4366666666667
           ],
           "per_seed_ha": [
             1031.0,
@@ -815,7 +815,7 @@
             1073.0,
             1025.0,
             1080.0,
-            1132.0,
+            1121.0,
             991.0,
             1133.0,
             1092.0,
@@ -876,68 +876,68 @@
             null,
             null
           ],
-          "crew_hours": 24.361111111111104,
-          "cost": 97.12222222222222,
-          "distance_km": 61.81190590977474,
-          "travel_m": 61811.905909774745,
-          "line_m": 1353.3333333333333,
-          "water_m": 663.3333333333334,
+          "crew_hours": 24.388888888888882,
+          "cost": 97.24999999999999,
+          "distance_km": 61.85409542393972,
+          "travel_m": 61854.09542393972,
+          "line_m": 1346.6666666666667,
+          "water_m": 676.6666666666666,
           "refills": 4.066666666666666,
           "rotations": 4.133333333333334,
           "units_used": 6.0,
           "priority_burned": 14.2,
           "priority_cells_saved": 0.13333333333333464,
-          "ha_saved_per_line_m": 0.019482758620689662,
-          "ha_saved_per_100m_firebreak": 1.9482758620689662
+          "ha_saved_per_line_m": 0.019851485148514862,
+          "ha_saved_per_100m_firebreak": 1.9851485148514862
         },
         "ours": {
           "burned_ha": {
-            "mean": 636.2666666666667,
-            "median": 622.5,
-            "p10": 450.0,
-            "p90": 874.4000000000001,
-            "min": 209.0,
-            "max": 955.0
+            "mean": 781.2,
+            "median": 791.0,
+            "p10": 605.6,
+            "p90": 959.8000000000001,
+            "min": 432.0,
+            "max": 1043.0
           },
           "burned_ha_ci95": [
-            577.3924999999999,
-            693.0441666666666
+            723.6316666666667,
+            835.3691666666666
           ],
           "per_seed_ha": [
-            502.0,
-            353.0,
-            677.0,
-            766.0,
-            704.0,
-            782.0,
-            590.0,
-            636.0,
-            598.0,
-            736.0,
-            674.0,
-            684.0,
-            590.0,
-            606.0,
-            690.0,
-            541.0,
-            458.0,
-            896.0,
+            718.0,
+            521.0,
+            875.0,
+            689.0,
+            801.0,
+            1043.0,
+            781.0,
+            1030.0,
+            944.0,
+            909.0,
+            646.0,
+            774.0,
+            721.0,
+            707.0,
+            881.0,
+            846.0,
+            650.0,
+            1036.0,
             952.0,
-            209.0,
-            623.0,
-            547.0,
-            622.0,
-            590.0,
-            720.0,
-            596.0,
-            872.0,
-            955.0,
-            541.0,
-            378.0
+            432.0,
+            635.0,
+            711.0,
+            841.0,
+            893.0,
+            843.0,
+            772.0,
+            894.0,
+            828.0,
+            615.0,
+            448.0
           ],
           "contained_runs": 0,
           "median_contain_min": null,
-          "ring_held": 0.04934340478362219,
+          "ring_held": 0.048998690811476855,
           "contain_min": [
             null,
             null,
@@ -970,57 +970,57 @@
             null,
             null
           ],
-          "crew_hours": 24.3,
-          "cost": 96.83333333333336,
-          "distance_km": 51.0036656669852,
-          "travel_m": 51003.66566698519,
-          "line_m": 5463.333333333333,
-          "water_m": 2416.6666666666665,
-          "refills": 3.9,
-          "rotations": 6.8,
+          "crew_hours": 24.28333333333334,
+          "cost": 96.07222222222222,
+          "distance_km": 49.381706072056254,
+          "travel_m": 49381.70607205627,
+          "line_m": 5540.0,
+          "water_m": 2793.3333333333335,
+          "refills": 4.0,
+          "rotations": 7.033333333333333,
           "units_used": 6.0,
-          "priority_burned": 7.766666666666667,
-          "priority_cells_saved": 6.566666666666667,
-          "ha_saved_per_line_m": 0.07266625991458206,
-          "ha_saved_per_100m_firebreak": 7.2666259914582065
+          "priority_burned": 8.533333333333333,
+          "priority_cells_saved": 5.800000000000001,
+          "ha_saved_per_line_m": 0.04549939831528278,
+          "ha_saved_per_100m_firebreak": 4.549939831528278
         }
       },
       "ring_feasibility": {
-        "feasible_runs": 1,
+        "feasible_runs": 0,
         "example": {
-          "cut_rate_cells_per_step": 2.83,
-          "deficit_cells": 9,
+          "cut_rate_cells_per_step": 3.04,
+          "deficit_cells": 11,
           "radius": 5,
           "perimeter_cells": 40,
-          "arrival_steps": 11.2,
-          "line_steps": 14.2,
-          "travel_steps": 3.0,
-          "budget_cells": 128,
-          "slack_steps": -3.0,
+          "arrival_steps": 9.7,
+          "line_steps": 13.2,
+          "travel_steps": 2.6,
+          "budget_cells": 132,
+          "slack_steps": -3.5,
           "feasible": false,
-          "reason": "ring r=5 can be lined in 14 steps at best, but the fire arrives at step 11"
+          "reason": "ring r=5 can be lined in 13 steps at best, but the fire arrives at step 10"
         },
         "line_budget_cells": 207
       },
       "ours_vs": {
         "none": {
-          "mean_diff_ha": -397.0,
+          "mean_diff_ha": -252.06666666666666,
           "ci95": [
-            -439.13416666666666,
-            -355.96583333333336
+            -289.93333333333334,
+            -215.66666666666666
           ],
           "p_value": 4.999750012499375e-05,
-          "cohen_dz": -3.352159364617121,
+          "cohen_dz": -2.374761500151302,
           "seeds_ours_better": 30
         },
         "naive": {
-          "mean_diff_ha": -370.6333333333333,
+          "mean_diff_ha": -225.33333333333334,
           "ci95": [
-            -412.0025,
-            -330.4991666666667
+            -260.8333333333333,
+            -191.4325000000001
           ],
           "p_value": 4.999750012499375e-05,
-          "cohen_dz": -3.202184158641638,
+          "cohen_dz": -2.2693668374253186,
           "seeds_ours_better": 30
         }
       }
@@ -1029,7 +1029,7 @@
   "stamp": {
     "fireline": "0.2.0",
     "python": "3.12.3",
-    "numpy": "2.5.5",
-    "git_commit": "01a80841308d539360542efef0a4a94110610028"
+    "numpy": "2.5.4",
+    "git_commit": "unknown"
   }
 }

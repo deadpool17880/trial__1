@@ -74,16 +74,13 @@ none is feasible the planner logs the reason and changes geometry.
 Geometry when no ring is closable: a line behind the fire stops spread that has
 already passed, so it cannot reduce the final area. The planner therefore gives
 the crews only the ring cells within 50 degrees of the downwind direction, and
-each crew takes a contiguous arc of that sector. This is an ablation, not a
-tuning claim: on the same 30 seeds the full-ring arcs burned 830 ha (standard)
-and 993 ha (stress); the head sector burns 740 ha and 891 ha. The sector is
+each crew takes a contiguous arc of that sector. The sector is
 re-planned when the ring grows or the wind turns by 30 degrees or more.
 
 Predicted arrival time (`control/arrival.py`) is the median time to burn from
 the 30-minute model: with a constant hazard, `lambda = -ln(1 - p30) / 3` and
 `t50 = ln(2) / lambda`. `Planner.intercept` uses it to reject line the fire
-would reach first. It was measured and it burned more area than the ring plan
-(976 ha against 836 ha on 8 seeds), so it is not the default.
+would reach first. It is not the default.
 
 Containment means a closed line: the flood fill from the map edge cannot reach a
 burning cell. Partial firebreaks are not counted.

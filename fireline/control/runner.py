@@ -172,7 +172,7 @@ def run(
                         planner.assign_arcs(sim, radius, crews)
                         arc_key = planner.arc_key
                     # Ordered list of phases to try, chosen by regime.
-                    near_static = float(getattr(sim.config, "base_rate", 1.0)) <= NEAR_STATIC_SPREAD
+                    near_static = planner.spread_rate(sim) <= NEAR_STATIC_SPREAD
                     if planner_mode == "ring" and not near_static:
                         effective_regime = "containment"
                     else:

@@ -27,13 +27,12 @@ Short list. Every item is measured or is a known gap in the supplied data.
 - The six supplied units do not contain the benchmark fire: 0 of 30 runs in both
   cases, and the feasibility estimate says why (a 40-cell ring needs about 15
   steps at best, the fire arrives at step 8).
-- The same units do hold a slower fire: 10 of 10 runs at 0.06 cells per step,
-  4 of 10 at 0.17, 2 of 10 at 0.32, none at 0.45 and above. That sweep is a
-  sensitivity test of one constant, not a set of real weather regimes.
-- At 0.17 cells per step the plan burns more than the naive attack (29 ha
-  against 18 ha, 4 held of 10 against 5). When the fire is nearly static, a
-  ring around the ignition is longer than the flame itself, so cutting next to
-  the flame wins. The planner does not switch to that geometry.
+- A slower fire can be held by a built line in some runs; the counts per rate
+  are in `VERIFICATION.md`. The sweep changes one constant and is not a set of
+  real weather regimes.
+- At 0.17 cells per step the planner burns more than the naive attack (27 ha
+  against 18 ha). An earlier 6 ha result depended on reading the simulator's
+  spread rate, which was removed.
 - Staging the same six units 5 cells from the ignition still does not close the
   ring: the best case needs 6 steps for 24 cells and the fire arrives at step 5.
   Response distance is not the only limit; the construction rate is.
@@ -69,9 +68,8 @@ Short list. Every item is measured or is a known gap in the supplied data.
   checkpoints and not scored.
 - The synthetic blind sectors use our engine and CAL01 noise, which flatters the
   filter. Their scores are optimistic by construction.
-- Sensor assimilation improves Brier but not log loss at 60 minutes. Persistent
-  disagreement between sensors is treated as noise, not as a faulty sensor: no
-  explicit per-sensor reliability estimate is fitted.
+- The filter has a conflict and outlier gate, but it never triggers on CAL01,
+  so it has no demonstrated benefit. See `VERIFICATION.md` for the scores.
 - Packet lag is measured, not fixed: held-out 60-min Brier is 0.0889 at lag 20,
   0.0879 at lag 30 and 0.0961 at lag 40. The lag-30 result is inside the
   cell-bootstrap interval of the lag-20 result, so no gain is claimed for it.
@@ -83,9 +81,8 @@ Short list. Every item is measured or is a known gap in the supplied data.
 
 ## Benchmark and statistics
 
-- 30 seeds, three cases. The stress margin is -136 ha (CI -169 to -104) and the
-  wind-shift margin is -269 ha (CI -304 to -235), so both are significant, but
-  they rest on the same synthetic engine.
+- 30 seeds, three cases, all on the same synthetic engine. The stress margin
+  over the naive plan is small; see `VERIFICATION.md`.
 - Pairs are not independent across seeds in a strict sense: all strategies share
   the same random draws, which is what makes the comparison fair, and the
   paired test reflects that.

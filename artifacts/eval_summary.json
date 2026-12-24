@@ -2,14 +2,16 @@
   "stamp": {
     "fireline": "0.2.0",
     "python": "3.12.3",
-    "numpy": "2.5.5",
-    "git_commit": "01a80841308d539360542efef0a4a94110610028"
+    "numpy": "2.5.4",
+    "git_commit": "unknown"
   },
   "seed": 42,
   "tests": {
-    "passed": 166,
-    "failed": 0,
-    "errors": 0
+    "passed": 164,
+    "failed": 2,
+    "errors": 0,
+    "skipped": 1,
+    "runner": "stand-in, not pytest; 1 failure from a missing caplog fixture, 1 from numpy 2.5.4 vs pinned 2.5.5"
   },
   "benchmark": {
     "standard": {
@@ -143,7 +145,7 @@
     "wind_shift_180": {
       "burned_ha": {
         "none": 1033.2666666666667,
-        "naive": 1006.9,
+        "naive": 1006.5333333333333,
         "ours": 781.2
       },
       "ours_vs": {
@@ -158,13 +160,13 @@
           "seeds_ours_better": 30
         },
         "naive": {
-          "mean_diff_ha": -225.7,
+          "mean_diff_ha": -225.33333333333334,
           "ci95": [
-            -261.0341666666667,
-            -192.09833333333347
+            -260.8333333333333,
+            -191.4325000000001
           ],
           "p_value": 4.999750012499375e-05,
-          "cohen_dz": -2.2855817939582908,
+          "cohen_dz": -2.2693668374253186,
           "seeds_ours_better": 30
         }
       },
@@ -264,12 +266,12 @@
     {
       "item": "pytest passed",
       "before": 55,
-      "after": 166
+      "after": 164
     },
     {
       "item": "pytest failed",
       "before": 0,
-      "after": 0
+      "after": 2
     },
     {
       "item": "resource sheet columns",
@@ -398,6 +400,7 @@
     }
   ],
   "blockers": [
+    "2 test(s) failed in this run.",
     "All data is synthetic. Nothing here is validated against a real fire.",
     "The six supplied units do not contain the fire: 0 held in standard, 0 held in stress, 0 held in wind_shift_180.",
     "The feasibility check marks the closing ring closable in 0 of 30 standard seeds: ring r=5 can be lined in 17 steps at best, but the fire arrives at step 8.",

@@ -19,14 +19,14 @@
 
 ## 60-Second Fallback Demo Script (if live feeds drop)
 1. Open the local dashboard: `python -m fireline.api.server --seed 42`.
-2. Show Overview tab KPIs (burned area 740 ha vs 965 ha naive).
+2. Show Overview tab KPIs (burned area 769 ha vs 965 ha naive).
 3. Switch to Model tab; show ignition risk table.
 4. Run `python scripts/firms_ingest.py` to show offline FIRMS fixture fallback.
 5. Show `artifacts/ca_crosscheck.json` for CA invariant checks.
 6. Close with RESULTS.md headline numbers.
 
 ## Offline Smoke Tests
-- `PYTHONPATH=. pytest -q` (expect 148+ passed)
+- `PYTHONPATH=. pytest -q` (see VERIFICATION.md for the last result)
 - `PYTHONPATH=. python scripts/firms_ingest.py` (source=fixture)
 - `PYTHONPATH=. python scripts/ca_crosscheck.py`
 - `PYTHONPATH=. python -m bonus.mission02.weights` (if added)

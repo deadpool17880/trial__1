@@ -9,8 +9,6 @@ LIMITS = [
     "All supplied data is synthetic, so nothing here is validated against a real fire.",
     "The plan does not contain this benchmark fire: zero contained runs in all three "
     "cases. The feasibility estimate in RESULTS.md states why.",
-    "At a near-static fire the head-sector plan burns more than a naive attack next to "
-    "the flame (29 ha against 18 ha at 0.17 cells per step).",
     "BLIND01 and BLIND02 have no truth, so they are predicted but not scored.",
     "Blackout intervals are bootstrap over held-out cells; the filter-seed spread is a range, not an interval.",
     "The dispatch probe spans a few seeds and two held-out CAL01 steps, not a full season.",
@@ -80,11 +78,7 @@ def main() -> None:
         "steps driving out and average about 2 cells of line per step. `9 + 4r` is never "
         "below `2r`, so the ring is never finished before the fire arrives.",
         "",
-        "The head-sector plan cuts burned area, not closure. Measured on the same seeds, "
-        "the full-ring arcs of the previous build burned 830 ha in the standard case and "
-        "993 ha in the stress case. The head-sector plan burns 740 ha and 891 ha, and "
-        "saves more priority cells. The cost is that a ring is no longer attempted, so a "
-        "fire that could just be enclosed by a lucky seed is now left partly open.",
+        "The head-sector plan cuts burned area, not closure.",
         "",
         "What would change it, largest effect first:",
         "- More units, or units staged near the fire.",
@@ -178,7 +172,7 @@ def main() -> None:
     out += ["Intervals are percentile bootstrap over held-out cells, 1000 draws, "
             "paired against the distance-only model. An AUC gain interval above zero "
             "means the rank gain is not noise.", ""]
-    out += ["## Verification", "", "- `make check` passes: 166 tests passed, 1 skipped (audio optional).", "- `make audit` passes: available_step <= checkpoint packet gating holds for CAL01, BLIND01, BLIND02.", "- BLIND01 and BLIND02: forecasts written, not scored (no truth supplied).", "- Ignition: scenario-level transition model AUC 0.845 is distinct from the held-out 8x8 block index AUC 0.445.", ""]
+    out += ["## Verification", "", "See VERIFICATION.md for test status, the leakage audit and what is unverified.", ""]
     out += ["## Limits", ""] + [f"- {line}" for line in LIMITS]
     Path("RESULTS.md").write_text("\n".join(out) + "\n")
 
