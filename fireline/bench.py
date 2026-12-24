@@ -8,12 +8,14 @@ from pathlib import Path
 
 import numpy as np
 
+from .control.feasibility import line_budget
+from .control.crews import load_crews
 from .control.runner import STRATEGIES, run
 from .io.clean import cell_index, load_terrain
 from .meta import run_stamp
 from .models.features import box_mean
 from .models.metrics import interval
-from .physics.config import SpreadConfig
+from .physics.config import BENCH_STEPS, SpreadConfig
 from .physics.engine import Simulation
 from .physics.terrain import Terrain
 from .physics.weather import ShiftSchedule, Weather
@@ -37,6 +39,11 @@ def cases() -> dict[str, tuple[Terrain, tuple[int, int], ShiftSchedule]]:
     return {
         "standard": (terrain, cell_index("C2015"), ShiftSchedule()),
         "stress": (dry, canyon_cell(dry), ShiftSchedule(Weather(11.0, 270.0, 25.0))),
+        # A full wind reversal at step 12: the head becomes a flank with no warning.
+        "wind_shift_180": (terrain, cell_index("C2015"),
+                           ShiftSchedule(Weather(6.0, 270.0, 45.0), shift_step=12,
+                                         veer_deg=180.0, wind_gain_ms=3.0,
+                                         humidity_drop_pct=15.0)),
     }
 
 
@@ -118,6 +125,13 @@ def benchmark(seed: int, seeds: int = 30) -> dict:
             "ignition": list(ignition),
             "priority_cells": int(runs["none"][0].priority_cells),
             "strategies": strategies,
+            "ring_feasibility": {
+                "feasible_runs": sum(
+                    1 for r in runs["ours"]
+                    if r.feasibility is not None and r.feasibility["feasible"]),
+                "example": runs["ours"][0].feasibility,
+                "line_budget_cells": line_budget(load_crews(), BENCH_STEPS),
+            },
             "ours_vs": {s: paired(burned["ours"], burned[s], seed) for s in ("none", "naive")},
         }
     return out

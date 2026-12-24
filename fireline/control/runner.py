@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from ..io.layers import synthetic_roads, synthetic_wui
+from ..io.layers import synthetic_priority, synthetic_roads
 from ..models.net import load
 from ..physics.config import BENCH_STEPS
 from ..physics.engine import Simulation
@@ -36,6 +36,7 @@ class Result:
     units_used: int = 0
     priority_cells: int = 0
     priority_burned: int = 0
+    feasibility: dict | None = None
 
 
 def mask(cells: list[Cell]) -> np.ndarray:
@@ -119,18 +120,27 @@ def run(
     sim: Simulation, strategy: str, steps: int = BENCH_STEPS, budget_hours: float = 36.0,
     on_step: Callable[[Simulation], None] | None = None,
     priority_mask: np.ndarray | None = None,
+    use_feasibility: bool = True,
+    planner_mode: str = "ring",
+    crews: list[Crew] | None = None,
 ) -> Result:
     """Simulate ``steps`` steps. Contained means a closed line holds the fire in."""
     if strategy not in STRATEGIES:
         raise ValueError(f"unknown strategy {strategy}")
+    if planner_mode not in ("auto", "ring"):
+        raise ValueError(f"unknown planner mode {planner_mode}")
     roads = synthetic_roads()
-    priority = synthetic_wui() if priority_mask is None else priority_mask
-    crews = [] if strategy == "none" else load_crews()
+    # Homes 1.0, tea estates 0.6, ridges 0.4. Same map for every strategy.
+    priority = (synthetic_priority(sim.terrain.elevation) if priority_mask is None
+                else priority_mask)
+    # ``crews`` lets a caller stage the same units closer to the fire. The
+    # benchmark does not do this: it reads the supplied bases from the sheet.
+    crews = [] if strategy == "none" else (load_crews() if crews is None else crews)
     planner = Planner(load(), roads, priority) if strategy == "ours" else None
     decisions: list[Decision] = []
     contained = None
     radius = None
-    ring_version = -1
+    arc_key: object = "unset"
     for step in range(steps):
         if contained is None:
             if not (sim.state == 1).any() or sim.contained():
@@ -153,12 +163,19 @@ def run(
                         planner.prepare(sim)
                         ready = True
                     if radius is None:
-                        radius = planner.suggest_radius(sim, crews)
-                    if planner.ring_version != ring_version:
+                        radius = (planner.plan_ring(sim, crews, steps) if use_feasibility
+                                  else planner.suggest_radius(sim, crews))
+                    if planner.arc_key != arc_key:
                         planner.assign_arcs(sim, radius, crews)
-                        ring_version = planner.ring_version
-                    found = planner.close(sim, crew, claimed, radius)
-                    phase = "close"
+                        arc_key = planner.arc_key
+                    found, phase = None, "close"
+                    if planner_mode == "auto" and planner.feasible is not None \
+                            and not planner.feasible.feasible:
+                        # A ring the crews cannot close is not worth driving to:
+                        # cut where the forecast fire arrives after the crew can.
+                        found, phase = planner.intercept(sim, crew, claimed), "intercept"
+                    if found is None:
+                        found, phase = planner.close(sim, crew, claimed, radius), "close"
                     if found is None:
                         found, phase = planner.choose(sim, crew, claimed), "attack"
                     task, info = found if found else ([], {})
@@ -174,12 +191,18 @@ def run(
                     claimed |= mask(task)
                     if info:
                         row, col = task[0]
-                        verb = "close line" if phase == "close" else "anchor line"
+                        verb = {"close": "close line", "intercept": "intercept fire"}.get(
+                            phase, "anchor line")
                         text = (
                             f"{crew.unit_id} ({crew.kind.name}) {verb} -> cell ({row}, {col}), "
                             f"risk {info['risk']:.2f}, slope {info['slope']:.0f} deg, anchor: "
                             f"{info['anchor']}, {info['wui']} WUI cells within 400 m"
                         )
+                        if "arrival_steps" in info:
+                            text += (f" | fire in {info['arrival_steps']:.0f} steps, "
+                                     f"work {info['work_steps']:.0f} steps")
+                        if phase == "close" and planner.feasible is not None:
+                            text += f" | {planner.feasible.reason}"
                         decisions.append(Decision(
                             step, crew.unit_id, crew.kind.name, phase, (row, col), len(task),
                             info["risk"], info["slope"], info["anchor"], info["wui"], text))
@@ -220,6 +243,8 @@ def run(
         refills=sum(c.refills for c in crews),
         rotations=sum(c.rotations for c in crews),
         units_used=sum(1 for c in crews if c.busy_steps),
-        priority_cells=int(priority.sum()),
-        priority_burned=int((priority & (sim.state != 0)).sum()),
+        priority_cells=int((priority > 0).sum()),
+        priority_burned=int(((priority > 0) & (sim.state != 0)).sum()),
+        feasibility=(planner.feasible.as_dict()
+                    if planner is not None and planner.feasible is not None else None),
     )

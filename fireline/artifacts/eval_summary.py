@@ -67,6 +67,7 @@ def benchmark_block(seed: int, seeds: int) -> dict:
             "priority_cells": case["priority_cells"],
             "contained_runs": {s: v["contained_runs"] for s, v in case["strategies"].items()},
             "seeds": len(result["seeds"]),
+            "ring_feasibility": case.get("ring_feasibility"),
         }
     return cases
 
@@ -124,6 +125,10 @@ def before_after(after: dict) -> list[dict]:
     add("travel cost", "distance only", "road/offroad speed plus ghat factor")
     add("hub refill loop", "not modelled", "aerial and dozer crews refill and re-task")
     for case, block in after["benchmark"].items():
+        if case not in old:
+            # A case added after the archived build has no "before" row.
+            add(f"{case} benchmark", "not run", "30 seeds")
+            continue
         for plan in ("none", "naive", "ours"):
             add(f"{case} {plan} burned ha", round(old[case]["strategies"][plan]["burned_ha"]["mean"]),
                 round(block["burned_ha"][plan]))
@@ -164,6 +169,24 @@ def blockers(after: dict) -> list[str]:
         f"The dispatch probe covers {len(after['dispatch']['held_out_steps'])} CAL01 "
         f"held-out steps over {after['dispatch']['seeds']} seeds.",
     ]
+    feas = after["benchmark"]["standard"].get("ring_feasibility")
+    if feas:
+        out.insert(2, (
+            f"The feasibility check marks the closing ring closable in "
+            f"{feas['feasible_runs']} of {after['benchmark']['standard']['seeds']} standard "
+            f"seeds: {feas['example']['reason']}."))
+    boundary = DATA / "containment_boundary.json"
+    if boundary.exists():
+        block = json.loads(boundary.read_text())
+        for rate, row in block["rates"].items():
+            ours = row["strategies"]["ours"]
+            if ours.get("line_contained_runs", 0) > 0:
+                out.insert(3, (
+                    f"A built line holds the fire only at a lower spread rate: "
+                    f"{ours['line_contained_runs']} of {len(block['seeds'])} runs at base rate "
+                    f"{rate} ({row['spread_cells_per_step']:.2f} cells per step), measured by "
+                    f"`make boundary`."))
+                break
     if after["tests"]["failed"]:
         out.insert(0, f"{after['tests']['failed']} test(s) failed in this run.")
     return out

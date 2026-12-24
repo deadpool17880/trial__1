@@ -80,7 +80,9 @@ def test_crews_do_not_share_a_cell_in_one_step() -> None:
 
 
 def test_aerial_hub_refill_loop_is_used() -> None:
-    result = run(sim(), "ours", steps=12)
+    # The head-sector plan gives each unit fewer cells per task, so a full shift
+    # is needed before a crew uses a whole load and refills.
+    result = run(sim(), "ours", steps=36)
     assert result.refills > 0
     assert result.travel_m > 0 and result.line_m >= 0
 

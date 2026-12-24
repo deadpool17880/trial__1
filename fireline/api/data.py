@@ -101,9 +101,19 @@ def summary() -> dict:
         "wui": synthetic_wui().ravel().tolist(),
         "table": table,
         "tests": {c: v["ours_vs"] for c, v in bench["cases"].items()},
+        "feasibility": {c: v.get("ring_feasibility") for c, v in bench["cases"].items()},
+        "ignition": read("ignition_risk"),
         "blackout": read("blackout_report"),
+        "blackout_lag": {str(lag): read(f"blackout_report_lag{lag}")
+                         for lag in (30, 40)
+                         if (DATA / f"blackout_report_lag{lag}.json").exists()},
         "model": read("model_report")["regimes"],
     }
+
+
+def ignition() -> dict:
+    """Ignition-risk map, its validation and the top cells."""
+    return read("ignition_risk")
 
 
 def brief(case: str, seed: int) -> dict:

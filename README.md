@@ -6,10 +6,18 @@ Wildfire spread, crew dispatch and blind-sector burn probabilities on a 64 × 64
     make setup     # once, needs internet (or a local wheel cache); Python 3.11+
     make check     # tests, a CLI smoke run and the server's --help
     make run       # open http://127.0.0.1:8000
+    make boundary  # containment boundary sweep, writes data/containment_boundary.json
+    make risk      # ignition-risk map and its validation, writes data/ignition_risk.json
     make eval      # writes artifacts/eval_summary.json and prints the before/after table
 
+## Documents
+`docs/ARCHITECTURE.md` (modules and data flow), `docs/METHODOLOGY.md` (the maths),
+`docs/VALIDATION.md` (what each claim rests on), `docs/LIMITATIONS.md`,
+`docs/ENGINEERING_AUDIT.md` (weakness, fix, evidence) and
+`docs/IMPLEMENTATION_ROADMAP.md`.
+
 ## Reproduce
-`make data`, `make train`, `make bench`, `make blackout`, `make band` (BLIND seed range), `make results`, `make eval`. All use `SEED=42` by default. `make bench` covers 6 hours; Blackout covers 12, matching the supplied checkpoints.
+`make data`, `make train`, `make bench`, `make boundary`, `make blackout`, `make band` (BLIND seed range), `make results`, `make eval`. `make bench` runs three cases: standard, stress and a 180-degree wind shift at step 12. `make blackout LAG=30` and `LAG=40` write the lag reports that RESULTS.md reads. The test suite blocks outbound network access with an autouse fixture. All use `SEED=42` by default. `make bench` covers 6 hours; Blackout covers 12, matching the supplied checkpoints.
 
 Pins in `requirements.txt` match the versions in `pyproject.toml` and are tested (`tests/test_packaging.py`): numpy 2.5.5, pandas 3.1.2, pytest 9.2.0, setuptools 80.9.0. The versions in `data/*.json` come from `fireline.meta.run_stamp`.
 
@@ -37,13 +45,16 @@ Caveats, also written into `data/provenance.json`:
 
 `fireline/io/schemas.py` enforces the contract for every supplied table: required columns, 4096 unique cell ids, 0–1 fuel and truth flags, packet arrival not before the event, no duplicate measurement key. `make data` validates first, then audits duplicate rows, nodata sentinels and unit mixes into `data/provenance.json`. A missing raw file logs one warning and uses a deterministic fallback.
 
+## Ignition risk
+`make risk` fits a logistic model on the supplied transition table (AUC 0.845 on 36 held-out scenarios) and blends it with road access and seen detections into a cell risk score. `data/ignition_risk.json` also reports the honest limit: on held-out fire detections in unseen 8 x 8 blocks the index scores AUC 0.445, so it ranks sparks, not spread.
+
 ## Method
-Spread is a Rothermel-inspired cellular automaton, not the Rothermel equations. Dispatch has a closing phase: it freezes a ring two cells past the nearest crew's arrival, gives each unit a fixed arc so the arcs join, and prefers cells that tie into a barrier, a road or line already cut. The model is a small NumPy network; if `weights.npz` is missing it stops with an error that names `make train`. Blackout is a particle filter.
+Spread is a Rothermel-inspired cellular automaton, not the Rothermel equations. `fireline.control.feasibility` estimates from one full work cycle per crew whether a ring can be finished before the fire arrives, and writes the verdict into every closing decision. A closable ring gets a full-perimeter arc per unit. When no ring is closable, each unit gets only the ring cells within 50 degrees of the downwind direction, because line behind the fire cannot reduce the final area; those arcs are re-planned when the ring grows or the wind turns. `fireline.control.arrival` turns the 30-minute model into a predicted arrival time per cell and is used for the optional interception plan. The model is a small NumPy network; if `weights.npz` is missing it stops with an error that names `make train`. Blackout is a particle filter.
 
 ## Limitations
 - Data is synthetic, so nothing here is validated against a real fire.
-- Check RESULTS.md for containment. In the stress case the gap to the naive plan is not significant: its 95% interval includes zero.
-- The closing phase does not contain this fire. The six units cut about 60 cells of line in six hours; a ring at radius 12 needs 96. RESULTS.md shows the arithmetic and the two changes that would win it. Containment is reported with the standard meaning: no burning cell can reach open ground.
+- The plan does not contain this fire. The six units cut about 59 cells of line in six hours; the feasibility estimate needs 40 cells of ring lined in 15 steps while the fire arrives at step 8. RESULTS.md shows the arithmetic, the verdict and `make boundary`, which finds the spread rate where a line does hold (10 of 10 runs at 0.06 cells per step). Containment is reported with the standard meaning: no burning cell can reach open ground.
+- The head-sector plan gives up on closure to cut area. At a near-static fire (0.17 cells per step) it burns more than a naive attack next to the flame: 29 ha against 18 ha.
 - The full-visibility band is wind sensitivity, not a confidence interval. The blind-sector band is the range over three filter seeds, also not a confidence interval.
 - BLIND01/02 are unscored. Sensor assimilation does not always improve log loss.
 - Blackout Brier intervals are bootstrap over held-out cells; the filter-seed spread is a range, not an interval. The dispatch probe covers two held-out CAL01 steps, now over three seeds.

@@ -22,6 +22,8 @@ def route(path: str, q: dict[str, str]) -> dict:
     """Dispatch one API request. Bad input raises KeyError or ValueError."""
     if path == "/api/summary":
         return data.summary()
+    if path == "/api/ignition":
+        return data.ignition()
     if path == "/api/blind":
         if q["sector"] not in ("BLIND01", "BLIND02") or not 0 <= int(q["step"]) <= 72:
             raise ValueError("unknown sector or step")

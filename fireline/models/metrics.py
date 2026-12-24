@@ -24,6 +24,54 @@ def ece(y: np.ndarray, p: np.ndarray, bins: int = 10) -> float:
     return float(total)
 
 
+def pr_auc(y: np.ndarray, p: np.ndarray) -> float:
+    """Average precision: area under the precision-recall curve, step-wise."""
+    y = y.astype(bool)
+    order = np.argsort(-p, kind="stable")
+    y = y[order]
+    if not y.any():
+        return 0.0
+    hits = np.cumsum(y)
+    precision = hits / np.arange(1, len(y) + 1)
+    return float((precision * y).sum() / y.sum())
+
+
+def confusion(y: np.ndarray, p: np.ndarray, threshold: float = 0.5) -> dict[str, float]:
+    """Precision, recall, F1 and the four counts at one probability threshold."""
+    y = y.astype(bool)
+    hit = p >= threshold
+    tp = int((hit & y).sum())
+    fp = int((hit & ~y).sum())
+    fn = int((~hit & y).sum())
+    tn = int((~hit & ~y).sum())
+    precision = tp / max(1, tp + fp)
+    recall = tp / max(1, tp + fn)
+    return {
+        "threshold": float(threshold),
+        "tp": tp, "fp": fp, "fn": fn, "tn": tn,
+        "precision": precision, "recall": recall,
+        "f1": 2 * precision * recall / max(1e-12, precision + recall),
+    }
+
+
+def bss(y: np.ndarray, p: np.ndarray) -> float:
+    """Brier skill score against the climatology forecast (the base rate)."""
+    y = y.astype(float)
+    base = y.mean() * (1 - y.mean())
+    if base <= 0:
+        return 0.0
+    return float(1.0 - np.mean((p - y) ** 2) / base)
+
+
+def false_alarm_rate(y: np.ndarray, p: np.ndarray, threshold: float = 0.5) -> float:
+    """Share of negative cells that the model flags at or above ``threshold``."""
+    y = y.astype(bool)
+    quiet = ~y
+    if not quiet.any():
+        return 0.0
+    return float((p[quiet] >= threshold).mean())
+
+
 def interval(values, seed: int = 0, draws: int = 2000) -> list[float]:
     """95% percentile bootstrap interval of the mean of ``values``."""
     a = np.asarray(values, dtype=float)
@@ -83,8 +131,12 @@ def report(y: np.ndarray, p: np.ndarray) -> dict:
         "n": len(y),
         "base_rate": float(y.mean()),
         "auc": auc(y, p),
+        "pr_auc": pr_auc(y, p),
         "brier": float(np.mean((p - y) ** 2)),
+        "bss": bss(y, p),
+        "far": false_alarm_rate(y, p),
         "ece": ece(y, p),
+        "confusion": confusion(y, p),
         "reliability": float(reliability),
         "resolution": float(resolution),
         "curve": curve,

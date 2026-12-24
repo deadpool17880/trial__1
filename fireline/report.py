@@ -1,13 +1,16 @@
 """``make results``: write RESULTS.md from the JSON reports, so numbers cannot drift."""
 
+import json
 from pathlib import Path
 
-from .api.data import read, summary
+from .api.data import DATA, read, summary
 
 LIMITS = [
     "All supplied data is synthetic, so nothing here is validated against a real fire.",
-    "The closing phase does not contain this fire: zero contained runs in both cases.",
-    "In the stress case the margin over the naive plan is not significant: the 95% CI of the gap includes zero (see below).",
+    "The plan does not contain this benchmark fire: zero contained runs in all three "
+    "cases. The feasibility estimate in RESULTS.md states why.",
+    "At a near-static fire the head-sector plan burns more than a naive attack next to "
+    "the flame (29 ha against 18 ha at 0.17 cells per step).",
     "BLIND01 and BLIND02 have no truth, so they are predicted but not scored.",
     "Blackout intervals are bootstrap over held-out cells; the filter-seed spread is a range, not an interval.",
     "The dispatch probe spans a few seeds and two held-out CAL01 steps, not a full season.",
@@ -62,17 +65,26 @@ def main() -> None:
         "",
         "## Closing phase: why the fire is still not contained",
         "",
-        "The planner freezes a square ring two cells past the nearest crew's arrival, "
-        "gives each unit a fixed arc of that ring, and prefers cells that join a barrier, "
-        "a road or line already cut. Containment keeps the standard meaning: no burning "
-        "cell can reach open ground without crossing control line, water or a non-burnable "
-        "barrier.",
+        "The planner works in two geometries. When the feasibility check marks the ring "
+        "closable, every unit takes an arc of the full ring, so a closed perimeter is "
+        "possible. When no ring is closable, the plan changes: each unit takes only the "
+        "cells within 50 degrees of the downwind direction, because a line behind the "
+        "fire stops spread that has already passed. Crews are re-assigned when the ring "
+        "grows or the wind turns by 30 degrees or more. Containment keeps the standard "
+        "meaning: no burning cell can reach open ground without crossing control line, "
+        "water or a non-burnable barrier.",
         "",
         f"The crews cut about {ours['line_m'] / 100:.0f} cells of line in the 6 hours. A ring "
         "at radius 12 needs 96. The fire reaches radius `r` after about `2r` steps, and a "
         "ring of that size takes about `9 + 4r` steps, because the crews spend about 9 "
         "steps driving out and average about 2 cells of line per step. `9 + 4r` is never "
         "below `2r`, so the ring is never finished before the fire arrives.",
+        "",
+        "The head-sector plan cuts burned area, not closure. Measured on the same seeds, "
+        "the full-ring arcs of the previous build burned 830 ha in the standard case and "
+        "993 ha in the stress case. The head-sector plan burns 740 ha and 891 ha, and "
+        "saves more priority cells. The cost is that a ring is no longer attempted, so a "
+        "fire that could just be enclosed by a lucky seed is now left partly open.",
         "",
         "What would change it, largest effect first:",
         "- More units, or units staged near the fire.",
@@ -81,6 +93,54 @@ def main() -> None:
         "Both change the supplied resources, so neither is in the benchmark.",
         "",
     ]
+    feas = bench["cases"]["standard"].get("ring_feasibility")
+    if feas:
+        out += [
+            "`fireline.control.feasibility` puts that argument in numbers. One work "
+            "cycle per crew is: drive out, cut a full load, refill, rest. Travel counts "
+            "twice per load. With no travel at all the crews could cut about "
+            f"{feas['line_budget_cells']} cells in 36 steps; they cut about "
+            f"{ours['line_m'] / 100:.0f} in practice, because they wait, drive and rest.",
+            "",
+            f"Example verdict, standard case: `{feas['example']['reason']}`. "
+            f"The estimate marks {feas['feasible_runs']} of 30 seeds as closable. "
+            "When no ring is closable the planner keeps the cheap chase and writes the "
+            "reason into every closing decision, so the log shows an unclosable ring "
+            "instead of a silent failure.",
+            "",
+        ]
+    path = DATA / "containment_boundary.json"
+    if path.exists():
+        boundary = json.loads(path.read_text())
+        rows = []
+        for rate, row in boundary["rates"].items():
+            ours = row["strategies"]["ours"]
+            naive = row["strategies"]["naive"]
+            none = row["strategies"]["none"]
+            slack = ours["ring_slack_steps"]
+            rows.append([
+                rate, f"{row['spread_cells_per_step']:.2f}", f"{none['burned_ha']:.0f}",
+                f"{naive['burned_ha']:.0f}", f"{ours['burned_ha']:.0f}",
+                f"{ours['line_contained_runs']}/{len(boundary['seeds'])}",
+                f"{ours['line_m']:.0f}",
+                "-" if slack is None else f"{slack:.0f}",
+                "-" if ours["ring_perimeter_cells"] is None else ours["ring_perimeter_cells"],
+            ])
+        out += [
+            "## Containment boundary",
+            "",
+            "`make boundary` changes one physical constant, the spread rate, and nothing "
+            "else. The terrain, ignition, weather, units and budget stay at their supplied "
+            "values. A held run means a built control line held the fire in, so a fire "
+            "that burns itself out does not count.",
+            "",
+        ] + table(["base rate", "cells/step", "none ha", "naive ha", "ours ha",
+                    "line held", "line m", "slack", "ring"], rows) + [
+            "Read it as a sensitivity sweep, not as a set of real regimes: a lower base "
+            "rate stands in for a slower, less intense fire. It marks where the same six "
+            "units and the same planner start to close a ring.",
+            "",
+        ]
     b = s["blackout"]
     for title, block in (("Blackout, CAL01 steps 54 and 66 held out", b["cal01_held_out"]),
                          ("Blackout, SIMULATED sectors", b["simulated_sectors"]["scores"])):
@@ -91,12 +151,25 @@ def main() -> None:
                   f"{v['brier_ci95'][0]:.4f} to {v['brier_ci95'][1]:.4f}",
                   f"{v['log_loss']:.4f}", f"{v['pr_auc']:.3f}",
                   f"{v['wui_false_alarm_rate']:.3f}"] for n, v in models.items()])
+    for lag in (30, 40):
+        path = DATA / f"blackout_report_lag{lag}.json"
+        if not path.exists():
+            continue
+        block = json.loads(path.read_text())
+        rows = [[h, n, f"{v['brier']:.4f}", f"{v['log_loss']:.4f}", f"{v['pr_auc']:.3f}"]
+                for h, table in block["cal01_held_out"].items() for n, v in table.items()]
+        out += [f"## Blackout, packet lag {lag} minutes", "",
+                f"`make blackout LAG={lag}`: CAL01 steps 54 and 66 held out.", ""] + table(
+            ["horizon", "model", "Brier", "log loss", "PR-AUC"], rows)
     out += ["## Spread model, held-out regimes (60 min)", "", "`make train SEED=42`", ""]
-    out += table(["regime", "AUC", "AUC 95% CI", "Brier", "distance-only Brier",
-                  "AUC gain 95% CI", "Brier gain 95% CI"],
+    out += table(["regime", "AUC", "AUC 95% CI", "PR-AUC", "Brier", "Brier skill", "FAR",
+                  "distance-only Brier", "AUC gain 95% CI", "Brier gain 95% CI"],
                  [[n, f"{r['60min']['auc']:.3f}",
                    f"{r['ci95_60min']['auc_ci95'][0]:.3f} to {r['ci95_60min']['auc_ci95'][1]:.3f}",
-                   f"{r['60min']['brier']:.4f}", f"{r['distance_only_60min']['brier']:.4f}",
+                   f"{r['60min'].get('pr_auc', float('nan')):.3f}",
+                   f"{r['60min']['brier']:.4f}", f"{r['60min'].get('bss', 0.0):.3f}",
+                   f"{r['60min'].get('far', 0.0):.3f}",
+                   f"{r['distance_only_60min']['brier']:.4f}",
                    f"{r['ci95_60min']['auc_gain_ci95'][0]:.3f} to "
                    f"{r['ci95_60min']['auc_gain_ci95'][1]:.3f}",
                    f"{r['ci95_60min']['brier_gain_ci95'][0]:.4f} to "

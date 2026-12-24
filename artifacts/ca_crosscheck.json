@@ -1,0 +1,22 @@
+{
+  "pyro_break": {
+    "deterministic_same_seed": true,
+    "burned_cells_seed42": 26,
+    "barrier_cells_burned": 0,
+    "wind_downwind_prob": 0.05261177579116484,
+    "wind_upwind_prob": 0.014140720690786887,
+    "wind_alignment_ok": true,
+    "slope_uphill_prob": 0.17479666341050235,
+    "slope_flat_prob": 0.0346087420328174,
+    "slope_gradient_ok": true
+  },
+  "fireline": {
+    "wind_downwind_factor": 1.4333294145603401,
+    "wind_upwind_factor": 0.17622388825676108,
+    "wind_alignment_ok": true,
+    "slope_uphill_factor": 7.941276191980969,
+    "slope_flat_factor": 1.0,
+    "slope_gradient_ok": true
+  },
+  "cross": {}
+}
