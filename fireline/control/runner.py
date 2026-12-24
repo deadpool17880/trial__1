@@ -10,7 +10,7 @@ from ..models.net import load
 from ..physics.config import BENCH_STEPS
 from ..physics.engine import Simulation
 from .crews import Cell, Crew, load_crews
-from .dispatch import arc_span_for
+from .dispatch import NEAR_STATIC_SPREAD, arc_span_for
 from .planner import Decision, Planner
 from .routing import route
 
@@ -172,13 +172,20 @@ def run(
                         planner.assign_arcs(sim, radius, crews)
                         arc_key = planner.arc_key
                     # Ordered list of phases to try, chosen by regime.
-                    effective_regime = "containment" if planner_mode == "ring" else planner.regime
+                    near_static = float(getattr(sim.config, "base_rate", 1.0)) <= NEAR_STATIC_SPREAD
+                    if planner_mode == "ring" and not near_static:
+                        effective_regime = "containment"
+                    else:
+                        effective_regime = planner.regime
                     if effective_regime == "containment":
                         order = [("close", "close"), ("choose", "attack")]
                     elif planner.regime == "intercept":
                         order = [("intercept", "intercept"), ("close", "close"), ("choose", "attack")]
                     elif planner.regime == "wui_triage":
                         order = [("choose", "attack"), ("close", "close"), ("intercept", "intercept")]
+                    elif near_static:
+                        # Near-static fires: direct attack next to the flame first.
+                        order = [("direct", "attack"), ("choose", "attack"), ("close", "close")]
                     else:  # flank
                         order = [("close", "close"), ("intercept", "intercept"), ("choose", "attack")]
                     found, phase = None, "close"

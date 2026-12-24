@@ -25,6 +25,7 @@ class ParticleFilter:
         self.feed, self.temper = feed, temper
         self.gate = gate
         self.last_conflict_rate = 0.0
+        self.last_outlier_rate = 0.0
         self.log_like = np.log(likelihood)
         self.log_weight = np.zeros(members)
         self.now = 0
@@ -55,12 +56,17 @@ class ParticleFilter:
         conflict_rate = float(np.mean(value_class != ensemble_class)) if value_class.size else 0.0
         self.last_conflict_rate = conflict_rate
         like = self.log_like[kind, bins] - self.log_like[0, bins]
+        # Per-packet outlier check: a packet whose ensemble-mean likelihood
+        # strongly favours "unburned" over its observed class is an outlier.
+        member_like = np.asarray(like).mean(axis=0) if np.asarray(like).ndim > 1 else np.asarray(like)
+        outlier_rate = float(np.mean(member_like < -2.0)) if member_like.size else 0.0
+        self.last_outlier_rate = outlier_rate
         temper = self.temper
-        if self.gate and conflict_rate > 0.6:
-            # Conflicting packets: down-weight instead of forcing assimilation.
+        if self.gate and (conflict_rate > 0.6 or outlier_rate > 0.2):
+            # Conflicting or outlier packets: down-weight instead of forcing assimilation.
             temper = self.temper * 0.5
-        if self.gate and conflict_rate > 0.9:
-            # Near-total conflict: skip assimilation this step.
+        if self.gate and (conflict_rate > 0.9 or outlier_rate > 0.5):
+            # Near-total conflict or too many outliers: skip assimilation this step.
             return
         self.log_weight += temper * (like * rows.quality_hint.to_numpy()).sum(1)
 

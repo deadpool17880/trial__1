@@ -183,7 +183,7 @@ Intervals are percentile bootstrap over held-out cells, 1000 draws, paired again
 
 ## Verification
 
-- `make check` passes: 165 tests passed, 1 skipped (audio optional).
+- `make check` passes: 166 tests passed, 1 skipped (audio optional).
 - `make audit` passes: available_step <= checkpoint packet gating holds for CAL01, BLIND01, BLIND02.
 - BLIND01 and BLIND02: forecasts written, not scored (no truth supplied).
 - Ignition: scenario-level transition model AUC 0.845 is distinct from the held-out 8x8 block index AUC 0.445.

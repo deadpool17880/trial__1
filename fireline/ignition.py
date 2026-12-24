@@ -184,27 +184,32 @@ def report(seed: int = 42, cutoff: int = 42) -> dict:
     risk, _ = ignition_risk(cutoff, prior_blocks=train)
     later = detection_counts(cutoff=None, blocks=test)
     held = np.argwhere(later > 0)
+    transition = fit_transition()
     if not len(held):
         return {"held_out_cells": 0, "auc": None, "top10_capture": None,
-                "layers": list(WEIGHTS), "weights": WEIGHTS}
+                "layers": list(WEIGHTS), "weights": WEIGHTS,
+                "scenario_level_auc": float(transition["auc"]),
+                "block_index_auc": None}
     labels = np.zeros((GRID, GRID), dtype=bool)
     labels[held[:, 0], held[:, 1]] = True
     open_cells = risk > 0
     y = labels[open_cells]
     p = risk[open_cells]
     cut = np.quantile(p, 0.9)
+    block_auc = float(auc(y, p))
     return {
         "task": "spark_ranking",
         "scope": "ranks where a spark is likely to catch; not a spread forecast",
         "scoring_note": (
-            "0.845 is the scenario-level transition model AUC (fit_transition); "
-            "0.445 is this held-out 8x8 block index AUC. They are separate metrics."
+            "scenario_level_auc is the transition model AUC (fit_transition); "
+            "block_index_auc is this held-out 8x8 block index AUC. They are "
+            "separate metrics and are not comparable."
         ),
         "held_out_cells": int(len(held)),
         "held_out_detections": int((later[held[:, 0], held[:, 1]]).sum()),
-        "auc": float(auc(y, p)),
-        "block_index_auc": float(auc(y, p)),
-        "scenario_level_auc": None,
+        "auc": block_auc,
+        "block_index_auc": block_auc,
+        "scenario_level_auc": float(transition["auc"]),
         "top10_capture": float((p[y] >= cut).sum() / max(1, int(y.sum()))),
         "top10_share": 0.10,
         "weights": WEIGHTS,

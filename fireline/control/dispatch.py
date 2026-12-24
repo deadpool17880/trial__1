@@ -79,15 +79,18 @@ def choose_regime(
 
     near_static = spread_rate is not None and float(spread_rate) <= NEAR_STATIC_SPREAD
 
-    if feasible_flag:
-        return RegimeDecision("containment", "ring closable: full perimeter")
-    # Near-static / non-closable fires: never take the head-sector penalty.
+    # Near-static fires: never take the head-sector penalty or a full ring, even
+    # when the feasibility estimate calls the ring closable. Closure does not pay
+    # off on a slow fire; direct/flank lines or asset triage do.
     if near_static:
         if wui_risk:
             return RegimeDecision("wui_triage", "near-static fire, WUI/asset cells at risk")
         if flank_available:
-            return RegimeDecision("flank", "near-static fire, flank/anchor lines")
+            return RegimeDecision("flank", "near-static fire, direct/flank lines")
         return RegimeDecision("wui_triage", "near-static fire, asset protection")
+
+    if feasible_flag:
+        return RegimeDecision("containment", "ring closable: full perimeter")
     if wui_risk:
         return RegimeDecision("wui_triage", "closure infeasible, WUI/asset cells at risk")
     if flank_available:

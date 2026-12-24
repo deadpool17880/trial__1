@@ -231,8 +231,12 @@ class Planner:
                     self.adopted = True
         # Regime-aware dispatch: pick the operating regime from feasibility + map state.
         wui_risk = dispatch.wui_at_risk(self.wui, sim.state == 1)
+        # Classify near-static from the configured base spread rate, which is
+        # comparable to the containment boundary sweep; the instantaneous
+        # observed rate is too noisy in the first steps.
+        base_spread = float(getattr(sim.config, "base_rate", self.spread_rate(sim)))
         self.regime = dispatch.choose_regime(
-            self.feasible, wui_risk, spread_rate=self.spread_rate(sim)).regime
+            self.feasible, wui_risk, spread_rate=base_spread).regime
 
     def pick(
         self, sim: Simulation, crew: Crew, free: np.ndarray, claimed: np.ndarray,
@@ -347,7 +351,59 @@ class Planner:
             return None
         return self.pick(sim, crew, free, claimed, joined, self.p30)
 
-    def choose(self, sim: Simulation, crew: Crew, claimed: np.ndarray) -> tuple[list[Cell], dict] | None:
+    def direct(
+        self, sim: Simulation, crew: Crew, claimed: np.ndarray
+    ) -> tuple[list[Cell], dict] | None:
+        """Direct attack next to the flame for near-static fires.
+
+        Adjacent unburned cells are cut first, but they are ordered so that
+        high-value (WUI/asset) cells and anchored cells are handled before
+        low-value ground. This keeps the plan from leaving the assets that
+        matter most to burn while it chases the flame.
+        """
+        flames = np.argwhere(sim.state == 1)
+        if not len(flames):
+            return None
+        order = np.argsort(np.hypot(*(flames - crew.position).T))
+        solid = sim.barrier | sim.line | claimed | (sim.wet > 0)
+        cells: list[Cell] = []
+        for idx in order:
+            flame = flames[idx]
+            nbrs = [
+                (int(flame[0]) + r, int(flame[1]) + c)
+                for r in (-1, 0, 1) for c in (-1, 0, 1)
+                if 0 <= flame[0] + r < GRID and 0 <= flame[1] + c < GRID
+            ]
+            nbrs = [c for c in nbrs if sim.state[c] == 0 and not solid[c] and c not in cells]
+            nbrs.sort(key=lambda c: (-(self.value[c] if hasattr(self, "value") else 0.0),
+                                     (c[0] - crew.position[0]) ** 2 + (c[1] - crew.position[1]) ** 2))
+            for cell in nbrs:
+                if cell in cells:
+                    continue
+                cells.append(cell)
+                if len(cells) >= crew.load:
+                    break
+            if len(cells) >= crew.load:
+                break
+        if not cells:
+            return None
+        cells = cells[: crew.load]
+        first = cells[0]
+        near = {"road": self.roads, "barrier": sim.barrier, "control line": sim.line | claimed}
+        anchor = next((k for k, m in near.items() if any(m[c] for c in cells)), "none")
+        reach = np.zeros((GRID, GRID), dtype=bool)
+        for cell in cells:
+            reach[max(cell[0] - 4, 0):cell[0] + 5, max(cell[1] - 4, 0):cell[1] + 5] = True
+        return cells, {
+            "risk": float(max(self.p30[c] for c in cells)) if hasattr(self, "p30") else 0.0,
+            "slope": float(self.slope[first]) if hasattr(self, "slope") else 0.0,
+            "anchor": anchor,
+            "wui": int((reach & (self.wui > 0)).sum()) if hasattr(self, "wui") else 0,
+        }
+
+    def choose(
+        self, sim: Simulation, crew: Crew, claimed: np.ndarray
+    ) -> tuple[list[Cell], dict] | None:
         """Best segment for one crew, searched over contour distances and start cells."""
         solid = sim.barrier | sim.line | claimed | (sim.wet > 0)
         allowed = (sim.state == 0) & ~solid & (self.distance >= 2)

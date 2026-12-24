@@ -7,7 +7,7 @@
   },
   "seed": 42,
   "tests": {
-    "passed": 165,
+    "passed": 166,
     "failed": 0,
     "errors": 0
   },
@@ -264,7 +264,7 @@
     {
       "item": "pytest passed",
       "before": 55,
-      "after": 165
+      "after": 166
     },
     {
       "item": "pytest failed",

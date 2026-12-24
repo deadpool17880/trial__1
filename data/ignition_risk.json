@@ -1,7 +1,7 @@
 {
   "task": "spark_ranking",
   "scope": "ranks where a spark is likely to catch; not a spread forecast",
-  "scoring_note": "0.845 is the scenario-level transition model AUC (fit_transition); 0.445 is this held-out 8x8 block index AUC. They are separate metrics.",
+  "scoring_note": "scenario_level_auc is the transition model AUC (fit_transition); block_index_auc is this held-out 8x8 block index AUC. They are separate metrics and are not comparable.",
   "held_out_cells": 1745,
   "held_out_detections": 9965,
   "auc": 0.4451440501359759,
